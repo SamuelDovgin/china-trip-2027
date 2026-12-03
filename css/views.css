@@ -29,3 +29,6 @@
 
 /* source lines straight after a table */
 #beijing .scroll-x + .srcs, #guide .scroll-x + .srcs { margin-top: 0.6rem; }
+
+/* the three levels of help share their rows, so price, notes and "What it buys" start level in all three */
+#gd-levels .grid.three > .panel { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0.7rem; }

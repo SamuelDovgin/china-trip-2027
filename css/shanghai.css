@@ -48,4 +48,5 @@
 #shanghai .sh-after { margin-top: 0.6rem; }
 
 #shanghai .srcs { margin-top: 0.15rem; }
+#shanghai .scroll-x + .srcs { margin-top: 0.6rem; }
 #shanghai .srcs > span { font-weight: 600; }

@@ -2,7 +2,7 @@
    Reads window.TRIP (data.js) and window.TripModel (model.js); app.js calls TripBudget.render(state) after every pick. */
 (function () {
   "use strict";
-  var T = window.TRIP, M = window.TripModel;
+  var T = window.TRIP, M = window.TripModel, Settings = window.TripSettings;
   var $ = function (id) { return document.getElementById(id); };
   var local = location.protocol === "file:";
 
@@ -111,7 +111,9 @@
   function renderInputs() {
     var el = $("budget-inputs-body");
     if (!el) return;
-    var B = T.cost.basis || [];
+    var B = (T.cost.basis || []).filter(function (b) {
+      return Settings.showContent([b.what, b.value, b.url, b.dir]);
+    });
     if (!B.length) { el.innerHTML = "<p class=\"muted\">The list of inputs is being prepared.</p>"; return; }
     var order = M.LINES.map(function (l) { return l[0]; }).concat(["fx"]);
     B.forEach(function (b) { if (order.indexOf(b.line) < 0) order.push(b.line); });
@@ -120,7 +122,8 @@
       if (!rows.length) return "";
       return "<tr class=\"budget-group\"><th colspan=\"5\">" + esc(lineName(key)) + "</th></tr>" + rows.map(function (b) {
         /* data-label: on a phone the table stacks into one block per input, and each cell shows its column name. */
-        return "<tr><td>" + esc(b.what) + "</td><td class=\"n\" data-label=\"Value\"><strong>" + esc(b.value) + "</strong></td><td data-label=\"Where it comes from\">" + esc(b.how) + "</td>" +
+        var how = Settings.text(b.how);
+        return "<tr><td>" + esc(b.what) + "</td><td class=\"n\" data-label=\"Value\"><strong>" + esc(b.value) + "</strong></td><td data-label=\"Where it comes from\">" + esc(how) + "</td>" +
           "<td class=\"num\" data-label=\"Checked\" style=\"white-space:nowrap\">" + esc(b.seen || "") + "</td><td class=\"small\" data-label=\"Source\">" + sourceCell(b) + "</td></tr>";
       }).join("");
     }).join("");
@@ -131,8 +134,13 @@
   function render(state) {
     if (!$("budget-now-body")) return;
     var picks = M.clean(state), rec = M.defaults(), r = M.compute(picks);
-    renderNow(r, picks, rec);
-    renderLines(r);
+    if (Settings.showPath(picks.path)) {
+      renderNow(r, picks, rec);
+      renderLines(r);
+    } else {
+      $("budget-now-body").innerHTML = '<p>Choose a visible route on the <a href="#decide">Start page</a> to see its estimate.</p>';
+      $("budget-lines-body").innerHTML = "";
+    }
     renderScenarios(picks, rec);
     renderInputs();
   }

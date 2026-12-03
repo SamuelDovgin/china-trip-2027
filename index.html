@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China 2027 Trip Hub</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2731%27 fill=%27%23b5301c%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27PingFang SC,Noto Sans SC,sans-serif%27%3E%E4%BA%AC%3C/text%3E%3C/svg%3E">
+<!-- Home-screen icon and link preview, drawn by tools/make_share_images.py. Beijing and Shanghai only (CLAUDE.md, rule 7). -->
+<meta name="description" content="Beijing 北京 and Shanghai 上海 in spring 2027: where we'll stay, eat, shop and wander, and the plan for each day.">
+<meta name="apple-mobile-web-app-title" content="China 2027">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="China 2027">
+<meta property="og:title" content="Our China trip, spring 2027">
+<meta property="og:description" content="Beijing 北京 and Shanghai 上海 in spring 2027: where we'll stay, eat, shop and wander, and the plan for each day.">
+<meta property="og:url" content="https://samueldovgin.github.io/china-trip-2027/">
+<meta property="og:image" content="https://samueldovgin.github.io/china-trip-2027/brand/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cartoon panda peeking out of a bamboo steamer under red lanterns, with the words China, here we come! Spring 2027, Beijing and Shanghai.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23e8492e'/%3E%3Ccircle cx='16.5' cy='19' r='8.6' fill='%232a2130'/%3E%3Ccircle cx='47.5' cy='19' r='8.6' fill='%232a2130'/%3E%3Cellipse cx='32' cy='36.5' rx='21.5' ry='19' fill='%23ffffff'/%3E%3Cellipse cx='24.4' cy='37' rx='5.8' ry='7.4' fill='%232a2130' transform='rotate(28 24.4 37)'/%3E%3Cellipse cx='39.6' cy='37' rx='5.8' ry='7.4' fill='%232a2130' transform='rotate(-28 39.6 37)'/%3E%3Ccircle cx='25.6' cy='34.8' r='2.3' fill='%23ffffff'/%3E%3Ccircle cx='38.4' cy='34.8' r='2.3' fill='%23ffffff'/%3E%3Cellipse cx='32' cy='44' rx='3.1' ry='2.2' fill='%232a2130'/%3E%3Cellipse cx='16.4' cy='43' rx='3.4' ry='2' fill='%23ff8fa6'/%3E%3Cellipse cx='47.6' cy='43' rx='3.4' ry='2' fill='%23ff8fa6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
@@ -29,10 +44,11 @@
       <a href="#guide">Guide and driver</a>
       <a href="#ready">Getting ready</a>
       <a href="#shanghai">Shanghai</a>
-      <a href="#hongkong">Hong Kong</a>
+      <a href="#hongkong" data-hong-kong>Hong Kong</a>
       <a href="#budget">Budget</a>
       <a href="#sources">Sources</a>
       <a href="#brief">One-page brief</a>
+      <a class="tab-settings" href="#settings" aria-label="Settings" title="Settings"><span>Settings</span></a>
     </nav>
   </div>
 </header>
@@ -44,7 +60,7 @@
 <div class="wrap">
 <header class="view-head">
   <div class="eyebrow">Planning hub &middot; <span data-meta="draft"></span> &middot; <span data-meta="updated"></span></div>
-  <h1>China, spring 2027 <span class="zh" lang="zh-Hans" style="font-size:.6em;color:var(--muted)">北京 &middot; 上海 &middot; 香港</span></h1>
+  <h1>China, spring 2027 <span class="zh" lang="zh-Hans" style="font-size:.6em;color:var(--muted)">北京 &middot; 上海<span data-hong-kong> &middot; 香港</span></span></h1>
   <div class="note"><strong>How to use this page</strong><span>Go down the seven decisions in order and pick an option at each; the running estimate below them follows your picks, and the other tabs hold the detail behind each choice. Every option, our pick at each step and every dollar figure come from pages saved and checked on 2 and 3 December 2026, listed under <a href="#sources">Sources</a>. Fares and hotel rates move, so check again before paying. Three things are still estimates: guide prices (no company has quoted for six yet), insurance (published averages, not quotes) and late-March hotel rates.</span></div>
   <dl class="facts">
     <div><dt>Who</dt><dd>Six adults traveling together</dd></div>
@@ -58,14 +74,14 @@
 <section id="cities">
   <div class="section-head">
     <h2>Which city feels like us?</h2>
-    <p>The three cities side by side: what each is like, what it is best for, how many day cards and hotels we have found there, and the lowest hotel rate seen. Open one for its top picks and hotels, or start planning days there.</p>
+    <p>Compare the cities, from top picks and hotel prices to the number of day cards in the planner.</p>
   </div>
   <div data-city-compare></div>
 </section>
 
 <section id="paths-sec">
   <div class="section-head">
-    <h2>Five ways the trip could run</h2>
+    <h2>Ways the trip could run</h2>
     <p>Each line is one shape for the trip. The top row is the four who leave first, the bottom row is the two who stay two weeks. Solid stretches are nights in a city, drawn to scale; dashed stretches are the flights and the train.</p>
   </div>
   <div class="paths" id="paths"></div>
@@ -88,7 +104,7 @@
   <div class="grid three next-cards">
     <a class="panel" href="#plan"><h3>Plan the days</h3><p>Build each day from cards: breakfast, the day's one plan, a district to wander, dinner and the evening, with photos, costs and metro or car for each.</p></a>
     <a class="panel" href="#beijing"><h3>Beijing <span class="zh" lang="zh-Hans">北京</span></h3><p>Where to stay, a draft day plan, the Great Wall day, what to book and when, shopping, food and evenings.</p></a>
-    <a class="panel" href="#hongkong"><h3>Hong Kong <span class="zh" lang="zh-Hant">香港</span></h3><p>Path E: a first week there for all six, the two's route on to Beijing, hotels, shopping, food and evenings.</p></a>
+    <a class="panel" href="#hongkong" data-hong-kong><h3>Hong Kong <span class="zh" lang="zh-Hant">香港</span></h3><p>Path E: a first week there for all six, the two's route on to Beijing, hotels, shopping, food and evenings.</p></a>
     <a class="panel" href="#guide"><h3>Guide and driver</h3><p>Three levels of help and what each costs for six, what recent travelers did, and the companies to ask.</p></a>
     <a class="panel" href="#ready"><h3>Getting ready</h3><p>A dated checklist from now to the flight home: visas, money apps, phones, health, insurance and luggage.</p></a>
     <a class="panel" href="#shanghai"><h3>Shanghai <span class="zh" lang="zh-Hans">上海</span></h3><p>The second week for the two: hotels, shopping districts, food, day trips and a draft week.</p></a>
@@ -147,15 +163,21 @@
      from js/data.js. Extra styles: css/views.css.
      Figures checked against the saved pages on 2 December 2026; 1 USD = 6.662 CNY. -->
 <header class="view-head" data-city-hero="beijing" data-hotels-link="bj-hotels">
-  <div class="eyebrow">Beijing <span class="zh" lang="zh-Hans">北京</span> &middot; about eight nights for all six</div>
+  <div class="eyebrow">Beijing <span class="zh" lang="zh-Hans">北京</span> &middot; <span data-stay-eyebrow="beijing">Path A &middot; eight nights for all six</span></div>
   <h1>Beijing</h1>
   <p>Where to stay, what to book and when, the Great Wall day, a draft day plan, and where to shop, eat and spend the evenings. Prices are in US dollars at 6.662 yuan to the dollar, with yuan wherever you will pay in yuan. They were read on 2 December 2026 and will move.</p>
-  <dl class="facts">
+  <!-- Who, Nights, In and out and Rooms follow the path picked on the Start page (app.js applyPath). -->
+  <dl class="facts" data-stay-city="beijing">
+    <div><dt>Who</dt><dd data-stay="who">All six</dd></div>
+    <div><dt>Nights</dt><dd data-stay="nights">8, Saturday to Sunday</dd></div>
+    <div><dt>In and out</dt><dd data-stay="move">Fly in; the four fly home, the two take the train to Shanghai</dd></div>
+    <div><dt>Rooms</dt><dd data-stay="rooms" data-rate="about $100 to $490 a night">Three twin rooms, about $100 to $490 a night each</dd></div>
     <div><dt>Base</dt><dd>Central Dongcheng <span class="zh" lang="zh-Hans">东城</span></dd></div>
-    <div><dt>Rooms</dt><dd>Three twins, about $100 to $490 a night each</dd></div>
-    <div><dt>Getting around</dt><dd>Subway, two taxis, a van for the Wall</dd></div>
+    <div data-path-only="A B D"><dt>Getting around</dt><dd>Subway, two taxis, a van for the Wall</dd></div>
+    <div data-path-only="C E" hidden><dt>Getting around</dt><dd>Subway and taxis, a hired car for the Wall</dd></div>
     <div><dt>Mondays</dt><dd>Most sights shut, so that is the Wall day</dd></div>
-    <div><dt>Book first</dt><dd>Forbidden City, 7 days ahead at 07:00 Chicago</dd></div>
+    <div data-path-only="A B D"><dt>Book first</dt><dd>Forbidden City, 7 days ahead at 07:00 Chicago</dd></div>
+    <div data-path-only="C E" hidden><dt>Book first</dt><dd>Forbidden City, 7 days ahead at 20:00 Beijing time</dd></div>
   </dl>
   <ul class="jump" aria-label="On this page">
     <li><a href="#bj-picks">Top picks</a></li>
@@ -428,8 +450,12 @@
     <h2>A draft eight-night plan</h2>
     <p>Saturday to Sunday, for example 10 to 18 April or 8 to 16 May 2027, built from the day cards above: the four S days, three A days and three evenings. The Wall goes on the Monday, when most sights close; the Forbidden City goes midweek, when it is calmer; the weekend days take cards that cope with crowds. It is a draft to argue over, not a booking list.</p>
   </div>
+  <div class="note pick" data-path-only="B" hidden><strong>On path B: five nights here</strong><span>All six follow days 1 to 4 below, then the Drum Tower and the hutongs or 798 on day 5, and take the morning train to Shanghai on the Thursday. The later days are for path A.</span></div>
+  <div class="note pick" data-path-only="C" hidden><strong>On path C: six nights for the two</strong><span>The two come up on the Sunday train after eight nights in Shanghai. The Sunday afternoon suits Wudaoying Hutong <span class="zh" lang="zh-Hans">五道营胡同</span> from day 2; then days 3 to 7 below from the Monday, and the flight home on the Saturday.</span></div>
+  <div class="note pick" data-path-only="D" hidden><strong>On path D: four nights here</strong><span>All six follow days 1 to 4 below, which keep the Wall on the Monday and the Forbidden City on the Tuesday, then take the morning train to Shanghai on the Wednesday. The later days are for path A.</span></div>
+  <div class="note pick" data-path-only="E" hidden><strong>On path E: seven nights for the two</strong><span>The two arrive from Hong Kong on the Saturday evening, so days 1 to 7 below work as written, a day shorter: they fly home on the Saturday in place of day 8 at 798.</span></div>
   <div class="days" id="days"></div>
-  <p class="small muted" style="margin-top:.8rem">For a five-night stay: days 1 to 4 as above, then 798 or the Drum Tower and the hutongs on day 5. Any day can be swapped for another card above, as long as Monday closings are kept in mind.</p>
+  <p class="small muted" style="margin-top:.8rem">Any day can be swapped for another card above, as long as Monday closings are kept in mind.</p>
 </section>
 
 <!-- ============ SHOPPING ============ -->
@@ -1561,14 +1587,18 @@
      Every figure was checked on 2 December 2026 against the saved copy (page.txt) of the page linked beside it,
      or against data/prices/shanghai_in_depth.csv. Yuan are converted at 1 USD = 6.662 CNY. -->
 <header class="view-head" data-city-hero="shanghai" data-hotels-link="sh-hotels">
-  <div class="eyebrow">Week two &middot; for the two who stay on &middot; checked against saved pages, 2 Dec 2026</div>
+  <div class="eyebrow"><span data-stay-eyebrow="shanghai">Path A &middot; six nights for the two staying on</span> &middot; checked against saved pages, 2 Dec 2026</div>
   <h1>Shanghai <span class="zh" lang="zh-Hans">上海</span></h1>
-  <p>About six nights for the two travelers who carry on after Beijing: the fast train down, one planned thing around midday, a district to wander after it, and the flight home from Shanghai. The first part also helps the whole group decide whether Shanghai belongs in the plan.</p>
-  <dl class="facts">
-    <div><dt>Who</dt><dd>The two who stay two weeks</dd></div>
-    <div><dt>Nights</dt><dd>About 6, after 8 in Beijing</dd></div>
-    <div><dt>In and out</dt><dd>Train from Beijing, fly home from Shanghai</dd></div>
-    <div><dt>Room</dt><dd>One twin room</dd></div>
+  <!-- The intro, the facts and the notes marked data-path-only follow the path picked on the Start page (app.js applyPath). -->
+  <p data-path-only="A">The second week, for the two travelers who carry on after Beijing: the fast train down, one planned thing around midday, a district to wander after it, and the flight home from Shanghai. The first part also helps the whole group decide whether Shanghai belongs in the plan.</p>
+  <p data-path-only="B D" hidden>All six come down from Beijing on the fast train. The four fly home after a few days here, and the two stay on to the end of the second week and fly home from Shanghai. Each day has one planned thing around midday and a district to wander after it.</p>
+  <p data-path-only="C" hidden>The first week, for all six: one planned thing around midday, a district to wander after it, and Suzhou <span class="zh" lang="zh-Hans">苏州</span> half an hour away by fast train for a day trip. The four fly home from Shanghai; the two take the fast train to Beijing for their second week.</p>
+  <p data-path-only="E" hidden>Shanghai is not on path E, which starts in Hong Kong. The page stays for comparison: on paths A, B and D the group comes here from Beijing by fast train, and on path C all six start here.</p>
+  <dl class="facts" data-stay-city="shanghai">
+    <div><dt>Who</dt><dd data-stay="who">The two staying on</dd></div>
+    <div><dt>Nights</dt><dd data-stay="nights">6, after 8 in Beijing</dd></div>
+    <div><dt>In and out</dt><dd data-stay="move">Train from Beijing, fly home from Shanghai</dd></div>
+    <div><dt>Rooms</dt><dd data-stay="rooms">One twin room</dd></div>
     <div><dt>Exchange rate</dt><dd>1 USD = 6.662 CNY</dd></div>
   </dl>
   <nav class="sh-toc" aria-label="On this page">
@@ -1581,7 +1611,7 @@
     <a href="#sh-shop">Shopping</a>
     <a href="#sh-eat">Eating</a>
     <a href="#sh-cards">Day cards</a>
-    <a href="#sh-week">A week for the two</a>
+    <a href="#sh-week">Week plan</a>
     <a href="#sh-daytrips">Day trips</a>
     <a href="#sh-other">Other options</a>
   </nav>
@@ -1646,13 +1676,13 @@
 
   <div class="sh-sub">
     <h3>What is on in each date window</h3>
-    <p>The two arrive on the Sunday train after eight nights in Beijing and fly home the next Saturday, so the weekdays are the same in every window.</p>
+    <p><span data-stay-when="shanghai">The two arrive on the Sunday train after eight nights in Beijing and fly home the next Saturday</span>, so the weekdays are the same in every window.</p>
     <div class="scroll-x"><table class="tbl wide">
-      <thead><tr><th>Window</th><th>The two in Shanghai</th><th>Events and holidays</th><th>Weather (average high / low)</th></tr></thead>
+      <thead><tr><th>Window</th><th>In Shanghai</th><th>Events and holidays</th><th>Weather (average high / low)</th></tr></thead>
       <tbody>
-        <tr><td><strong>Late March</strong></td><td class="num">Sun 28 Mar to Sat 3 Apr</td><td>No holiday until Qingming <span class="zh" lang="zh-Hans">清明</span>, 3 to 5 April, which starts on the day they fly home. Cherry blossom: the 2026 festival at Gucun Park <span class="zh" lang="zh-Hans">顾村公园</span> gave the peak as 21 March to 9 April (2027 dates not found).</td><td>March: 15&nbsp;&deg;C / 8&nbsp;&deg;C (59 / 46&nbsp;&deg;F), rain on 12.7 days of the month</td></tr>
-        <tr><td><strong>Mid-April</strong></td><td class="num">Sun 18 to Sat 24 Apr</td><td>Formula 1 Chinese Grand Prix, 16 to 18 April, at Shanghai International Circuit in Jiading <span class="zh" lang="zh-Hans">嘉定</span>; the race is on the Sunday they arrive. Auto Shanghai at the National Exhibition and Convention Center <span class="zh" lang="zh-Hans">国家会展中心</span>, by the Hongqiao transport hub: media days 23 to 24 April, trade days 25 to 26 April, public days 27 April to 2 May (about 1.01 million visits in 2025). Hotel prices: see the answer below.</td><td>April: 21&nbsp;&deg;C / 13&nbsp;&deg;C (70 / 55&nbsp;&deg;F), rain on 11.3 days</td></tr>
-        <tr><td><strong>Mid-May</strong></td><td class="num">Sun 16 to Sat 22 May</td><td>No event found. The Labour Day holiday <span class="zh" lang="zh-Hans">劳动节</span>, 1 to 5 May, is over before they arrive.</td><td>May: 26&nbsp;&deg;C / 18&nbsp;&deg;C (78 / 64&nbsp;&deg;F), rain on 11.2 days</td></tr>
+        <tr><td><strong>Late March</strong></td><td class="num" data-stay-dates="shanghai mar">Sun 28 Mar to Sat 3 Apr</td><td>No holiday until Qingming <span class="zh" lang="zh-Hans">清明</span>, 3 to 5 April, which starts on the day the two fly home. Cherry blossom: the 2026 festival at Gucun Park <span class="zh" lang="zh-Hans">顾村公园</span> gave the peak as 21 March to 9 April (2027 dates not found).</td><td>March: 15&nbsp;&deg;C / 8&nbsp;&deg;C (59 / 46&nbsp;&deg;F), rain on 12.7 days of the month</td></tr>
+        <tr><td><strong>Mid-April</strong></td><td class="num" data-stay-dates="shanghai apr">Sun 18 to Sat 24 Apr</td><td>Formula 1 Chinese Grand Prix, 16 to 18 April, at Shanghai International Circuit in Jiading <span class="zh" lang="zh-Hans">嘉定</span>; the race is on Sunday 18 April. Auto Shanghai at the National Exhibition and Convention Center <span class="zh" lang="zh-Hans">国家会展中心</span>, by the Hongqiao transport hub: media days 23 to 24 April, trade days 25 to 26 April, public days 27 April to 2 May (about 1.01 million visits in 2025). Hotel prices: see the answer below.</td><td>April: 21&nbsp;&deg;C / 13&nbsp;&deg;C (70 / 55&nbsp;&deg;F), rain on 11.3 days</td></tr>
+        <tr><td><strong>Mid-May</strong></td><td class="num" data-stay-dates="shanghai may">Sun 16 to Sat 22 May</td><td>No event found. The Labour Day holiday <span class="zh" lang="zh-Hans">劳动节</span>, 1 to 5 May, is over before the trip starts.</td><td>May: 26&nbsp;&deg;C / 18&nbsp;&deg;C (78 / 64&nbsp;&deg;F), rain on 11.2 days</td></tr>
       </tbody>
     </table></div>
     <p class="small muted">In April and May the sky is overcast or mostly cloudy about 55% of the time, which matters for the observation decks.</p>
@@ -1667,7 +1697,7 @@
         <li><strong>Same room, both weeks.</strong> 53 five-star hotels were priced for the same room on 18&ndash;24 April and on 16&ndash;22 May. The median April price was 1.01 times the May price. Across all 159 hotels with a same-room pair, the median was 1.00.</li>
         <li><strong>Where the premium is real.</strong> 5 of those 53 cost 25% or more extra in April: THE ONE Shanghai Downtown (+65%), Grand Millennium HongQiao (+64%), The Sukhothai (+34%), Andaz Xintiandi (+34%) and Grand Mercure Hongqiao (+34%). Comparing each hotel's cheapest room instead, 10 of 72 five-star hotels were 25% or more dearer, among them Hyatt on the Bund (+51%), Waldorf Astoria (+41%) and Conrad (+25%). So the research notes' 25&ndash;65% holds for these hotels, not for the market.</li>
         <li><strong>Mid-range hotels barely moved.</strong> Most value and comfortable hotels on this page changed by 0 to 5% for the same room; the Grand Kempinski rose 12%. Single nights agree: on Saturday 17 April, the night before the race, the median five-star hotel cost 6% more than on Saturday 10 April on the Bund <span class="zh" lang="zh-Hans">外滩</span> and 12% more at Hongqiao.</li>
-        <li><strong>For the two:</strong> the April prices on this page can be used as they are. Staying central rather than at Hongqiao avoids the hotels that rise most that week.</li>
+        <li><strong>In short:</strong> the April prices on this page can be used as they are. Staying central rather than at Hongqiao avoids the hotels that rise most that week.</li>
       </ul>
       <div class="scroll-x"><table class="tbl sh-mid">
         <thead><tr><th>Hotel (same room both weeks)</th><th class="n">18–24 Apr</th><th class="n">16–22 May</th><th class="n">Change</th></tr></thead>
@@ -1692,7 +1722,9 @@
 <section id="sh-travel">
   <div class="section-head">
     <h2>Getting there and home</h2>
-    <p>Down by fast train <span class="zh" lang="zh-Hans">高铁</span> from Beijing, home by air from Shanghai on a ticket that flies into Beijing and out of Shanghai (an "open jaw").</p>
+    <p data-path-only="A E">Down by fast train <span class="zh" lang="zh-Hans">高铁</span> from Beijing, home by air from Shanghai on a ticket that flies into Beijing and out of Shanghai (an "open jaw").</p>
+    <p data-path-only="B D" hidden>All six come down by fast train <span class="zh" lang="zh-Hans">高铁</span> from Beijing, and everyone flies home from Shanghai on a ticket that flies into Beijing and out of Shanghai (an "open jaw").</p>
+    <p data-path-only="C" hidden>All six fly into Shanghai. The four fly home from here; the two take the fast train <span class="zh" lang="zh-Hans">高铁</span> to Beijing and fly home from there, on a ticket into Shanghai and out of Beijing (an "open jaw"). The train facts below work in either direction.</p>
   </div>
 
   <div class="grid two">
@@ -1756,7 +1788,7 @@
   </div>
 
   <div class="scroll-x"><table class="tbl wide">
-    <thead><tr><th>Area</th><th>What it is like</th><th>Metro</th><th>For the two</th></tr></thead>
+    <thead><tr><th>Area</th><th>What it is like</th><th>Metro</th><th>For us</th></tr></thead>
     <tbody>
       <tr><td><strong>The Bund and East Nanjing Road</strong> <span class="zh" lang="zh-Hans">外滩 / 南京东路</span></td><td>One guide's pick for a first visit: the river, the skyline at night, heritage hotels. Busy and touristy, especially at weekends.</td><td>East Nanjing Road (2, 10)</td><td>Closest to the sights. The same guide suggests the People's Square side for quieter nights.</td></tr>
       <tr><td><strong>People's Square</strong> <span class="zh" lang="zh-Hans">人民广场</span></td><td>The central hub, next to East Nanjing Road.</td><td>People's Square (1, 2, 8)</td><td>Good: three metro lines, and Line 2 runs direct from Hongqiao station.</td></tr>
@@ -1805,7 +1837,7 @@
   </div>
 
   <div class="sh-sub">
-    <h3>Notes for the two</h3>
+    <h3>Notes for us</h3>
     <ul>
       <li><strong>Twin rooms</strong> are widely available in every tier.</li>
       <li><strong>Breakfast is usually extra.</strong> At CNY 188–336 a person, the hotel buffet adds $339 to $605 for two over six nights. Hotel Chalet's is CNY 38. Several of the pan-fried bun shops under <a href="#sh-eat">Eating</a> open at 6:30 or 7:00.</li>
@@ -1832,7 +1864,7 @@
   </div>
 
   <div class="scroll-x"><table class="tbl wide">
-    <thead><tr><th>District</th><th>Good for</th><th>Hours, metro</th><th>For the two</th></tr></thead>
+    <thead><tr><th>District</th><th>Good for</th><th>Hours, metro</th><th>For us</th></tr></thead>
     <tbody>
       <tr>
         <td><strong>West Nanjing Road</strong> <span class="zh" lang="zh-Hans">南京西路</span>, Zhangyuan <span class="zh" lang="zh-Hans">张园</span>, Yongyuan Road <span class="zh" lang="zh-Hans">永源路</span></td>
@@ -1842,7 +1874,7 @@
       </tr>
       <tr>
         <td><strong>Huaihai Road</strong> <span class="zh" lang="zh-Hans">淮海中路</span> and <strong>Xintiandi</strong> <span class="zh" lang="zh-Hans">新天地</span></td>
-        <td>2.2 km of malls: IAPM, TX Huaihai, K11, Hong Kong Plaza. HAI550 leases short-term to young brands, so about half its tenants change within a year; Musinsa's first China store and House of H&amp;M are here too. Songmont <span class="zh" lang="zh-Hans">山下有松</span> bags cost CNY 1,000–3,000 ($150–450); PANE shoes CNY 880–980 ($132–147), with a half-hour queue reported; at Haus Nowhere, Gentle Monster's concept store, glasses are CNY 1,700–2,500 ($255–375). Xintiandi adds the Xintiandi Style malls of designer labels.</td>
+        <td>2.2 km of malls: IAPM, TX Huaihai and K11<span data-hong-kong>, plus Hong Kong Plaza</span>. HAI550 leases short-term to young brands, so about half its tenants change within a year; Musinsa's first China store and House of H&amp;M are here too. Songmont <span class="zh" lang="zh-Hans">山下有松</span> bags cost CNY 1,000–3,000 ($150–450); PANE shoes CNY 880–980 ($132–147), with a half-hour queue reported; at Haus Nowhere, Gentle Monster's concept store, glasses are CNY 1,700–2,500 ($255–375). Xintiandi adds the Xintiandi Style malls of designer labels.</td>
         <td>Xintiandi (10, 13), Exit 6 for the Style malls</td>
         <td>Mostly indoor malls. Coffee in Xintiandi runs CNY 45–65 ($7–10).</td>
       </tr>
@@ -1935,12 +1967,15 @@
   <div class="tiers" data-daycards="shanghai"></div>
 </section>
 
-<!-- ============ 6. A WEEK FOR THE TWO ============ -->
+<!-- ============ 6. A DRAFT WEEK IN SHANGHAI ============ -->
 <section id="sh-week">
   <div class="section-head">
-    <h2>A week for the two</h2>
+    <h2>A draft week in Shanghai</h2>
     <p>Built from the day cards above: five S days and Suzhou, with a rooftop or a karaoke room most evenings. Dates are for mid-April; the weekdays are the same in late March and mid-May.</p>
   </div>
+  <div class="note pick" data-path-only="B" hidden><strong>On path B: all six from Thursday, the two to the Saturday after</strong><span>All six arrive on the Thursday train, so day 1 below is the Thursday; give the days to Sunday to the cards the four most want, since they fly home on the Monday. The two then have the rest of the cards and Suzhou for their last days. The dates below are path A's.</span></div>
+  <div class="note pick" data-path-only="C" hidden><strong>On path C: the first week, for all six</strong><span>All six land on Saturday evening and start with the days below from the Sunday, with Suzhou as the day trip. The four fly home on the second Sunday, when the two take the train to Beijing. The dates below are path A's.</span></div>
+  <div class="note pick" data-path-only="D" hidden><strong>On path D: all six from Wednesday, the two to the Saturday after</strong><span>All six arrive on the Wednesday train, so day 1 below is the Wednesday; give Thursday to Saturday to the cards the four most want, since they fly home on the Sunday. The two then have the rest of the cards and Suzhou for their last days. The dates below are path A's.</span></div>
   <div class="note warn sh-draft"><strong>A draft to argue over, not a booked plan</strong><span>Monday takes Jing'an, which opens every day, because Yu Garden, M50 and most museums close on Mondays. The skyline day goes wherever the first clear morning falls, and any day can be swapped for another card.</span></div>
 
   <div class="days">
@@ -2048,14 +2083,14 @@
 <section id="sh-daytrips">
   <div class="section-head">
     <h2>Day trips</h2>
-    <p>Suzhou suits the two best: a short train, one famous garden and a museum. Hangzhou is a long day. Zhujiajiao is the easy water town; Wuzhen is better with a night.</p>
+    <p>Suzhou suits us best: a short train, one famous garden and a museum. Hangzhou is a long day. Zhujiajiao is the easy water town; Wuzhen is better with a night.</p>
   </div>
 
   <div class="scroll-x"><table class="tbl wide">
     <thead><tr><th>Trip</th><th>Getting there</th><th>Costs</th><th>Crowds</th><th>Walking</th></tr></thead>
     <tbody>
       <tr>
-        <td><strong>Suzhou</strong> <span class="zh" lang="zh-Hans">苏州</span><span class="small muted">Best fit for the two</span></td>
+        <td><strong>Suzhou</strong> <span class="zh" lang="zh-Hans">苏州</span><span class="small muted">Best fit for us</span></td>
         <td>About 450 trains a day, 21 minutes to about an hour. Shanghai Railway Station is the more convenient end, by one guide. Last train back 23:34.</td>
         <td>Second class CNY 21–52 ($3–8). Humble Administrator's Garden CNY 80 ($12) in April and May; Suzhou Museum free.</td>
         <td>Both need a booking with a passport. The garden's peak weekends can sell out, and the museum's popular dates fill. Master of the Nets, Canglang Pavilion and the Garden of Cultivation <span class="zh" lang="zh-Hans">艺圃</span> draw a fraction of the crowds.</td>
@@ -2092,7 +2127,7 @@
 <section id="sh-other">
   <div class="section-head">
     <h2>Other options for the second week</h2>
-    <p>These were researched less deeply than Shanghai as a second week: only the facts below are confirmed, and Xi'an hotel prices were not looked up. Hong Kong now has its own <a href="#hongkong">page</a>, written for path E, where all six start there.</p>
+    <p>These were researched less deeply than Shanghai as a second week: only the facts below are confirmed, and Xi'an hotel prices were not looked up.<span data-hong-kong> Hong Kong has its own <a href="#hongkong">page</a> for path E.</span></p>
   </div>
   <div class="grid two">
     <div class="panel">
@@ -2106,7 +2141,7 @@
       </ul>
       <p class="srcs"><span>Sources:</span> <a href="https://www.travelchinaguide.com/china-trains/beijing-xian-highspeed.htm" target="_blank" rel="noopener">Beijing–Xi'an trains</a> <a href="https://chinasurvivalkit.com/blog/beijing-to-xian-train" target="_blank" rel="noopener">Beijing–Xi'an stations</a> <a href="https://www.travelchinaguide.com/china-trains/high-speed/xian-shanghai.htm" target="_blank" rel="noopener">Xi'an–Shanghai trains</a> <a href="https://www.chinahighlights.com/travelguide/plan-a-trip-to-beijing-xian-shanghai.htm" target="_blank" rel="noopener">China Highlights</a> <a href="https://www.trip.com/flights/xi-an-to-shanghai/airfares-sia-sha/" target="_blank" rel="noopener">Xi'an–Shanghai flights</a> <a href="https://chinasurvivalkit.com/blog/terracotta-army-tickets" target="_blank" rel="noopener">Terracotta Army tickets</a></p>
     </div>
-    <div class="panel">
+    <div class="panel" data-hong-kong>
       <h3>Finishing in Hong Kong <span class="zh" lang="zh-Hans">香港</span></h3>
       <ul>
         <li><strong>Entry:</strong> US citizens can visit for up to 90 days without a visa.</li>
@@ -2132,15 +2167,17 @@
      copy of each page linked below, or against data/prices/hong_kong_*.csv. Hong Kong dollars are converted at
      1 USD = 7.833 HKD and yuan at 1 USD = 6.662 CNY. Prices are per person unless they say otherwise. -->
 <header class="view-head" data-city-hero="hong_kong" data-hotels-link="hk-hotels">
-  <div class="eyebrow">Path E &middot; a first week for all six &middot; checked against saved pages, 3 Dec 2026</div>
+  <div class="eyebrow"><span data-stay-eyebrow="hong_kong">Path E &middot; seven nights for all six</span> &middot; checked against saved pages, 3 Dec 2026</div>
   <h1>Hong Kong <span class="zh" lang="zh-Hant">香港</span></h1>
+  <!-- The facts and the first paragraph follow the path picked on the Start page (app.js applyPath). -->
+  <p data-path-only="A B C D" hidden>Hong Kong is not on path <span data-path-id>A</span>, the path picked on the Start page. The page stays for comparison.</p>
   <p>Path E on the Start page: all six land in Hong Kong and stay a week, with one planned thing around midday and a district to wander after it. The four fly home from Hong Kong; the two take the fast train to Beijing <span class="zh" lang="zh-Hans">北京</span> for their second week. This page shows what that week looks like, what it costs, and the one rule that decides the two's tickets.</p>
-  <dl class="facts">
-    <div><dt>Who</dt><dd>All six for the first week</dd></div>
-    <div><dt>Nights</dt><dd>7, Saturday to Saturday</dd></div>
-    <div><dt>In and out</dt><dd>The four fly home from Hong Kong; the two go on to Beijing</dd></div>
+  <dl class="facts" data-stay-city="hong_kong">
+    <div><dt>Who</dt><dd data-stay="who">All six</dd></div>
+    <div><dt>Nights</dt><dd data-stay="nights">7, Saturday to Saturday</dd></div>
+    <div><dt>In and out</dt><dd data-stay="move">Fly in; the four fly home, the two go on to Beijing by train or plane</dd></div>
     <div><dt>Entry</dt><dd>US passport, no visa</dd></div>
-    <div><dt>Rooms</dt><dd>Three twin rooms</dd></div>
+    <div><dt>Rooms</dt><dd data-stay="rooms">Three twin rooms</dd></div>
     <div><dt>Exchange rate</dt><dd>1 USD = 7.833 HKD</dd></div>
   </dl>
   <nav class="hk-toc" aria-label="On this page">
@@ -2681,6 +2718,19 @@
 </div>
 </section>
 
+<section class="view no-print" id="settings" hidden>
+<div class="wrap">
+<header class="view-head"><h1>Settings</h1></header>
+<div class="panel settings-panel">
+  <label for="hide-hong-kong">
+    <input id="hide-hong-kong" type="checkbox" role="switch" aria-describedby="hide-hong-kong-help">
+    <strong>Hide Hong Kong</strong>
+  </label>
+  <p id="hide-hong-kong-help" class="small muted">Focus the hub on Beijing and Shanghai. This setting is remembered in this browser.</p>
+</div>
+</div>
+</section>
+
 </main>
 
 <footer class="foot">
@@ -2693,6 +2743,7 @@
 <script src="js/sources.js"></script>
 <script src="js/prices.js"></script>
 <script src="js/model.js"></script>
+<script src="js/settings.js"></script>
 <script src="js/brief.js"></script>
 <script src="js/budget.js"></script>
 <script src="js/app.js"></script>

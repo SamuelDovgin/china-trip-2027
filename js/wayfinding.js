@@ -8,7 +8,8 @@
   var VIEW = {
     start: ["compass", "Start here"], beijing: ["gate", "Beijing"], guide: ["steering", "Guide and driver"],
     ready: ["passport", "Getting ready"], shanghai: ["tower", "Shanghai"], hongkong: ["sail", "Hong Kong"],
-    plan: ["calendar", "Plan the days"], budget: ["wallet", "Budget"], sources: ["book", "Sources"], brief: ["doc", "One-page brief"]
+    plan: ["calendar", "Plan the days"], budget: ["wallet", "Budget"], sources: ["book", "Sources"], brief: ["doc", "One-page brief"],
+    settings: ["settings", "Settings"]
   };
   var CITY = { beijing: "c-beijing", shanghai: "c-shanghai", hongkong: "c-hong_kong" };
   /* Section heading icons: the first rule whose words match the heading wins. */
@@ -67,14 +68,14 @@
     var out = [], hs = view.querySelectorAll("h2");
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i];
-      if (h.closest("dialog, .city-hero, .planner, .no-here, [hidden]:not(.view)")) continue;
+      if (h.closest("dialog, .city-hero, .planner, .brief, .no-here, [hidden]:not(.view), [data-hide-hong-kong] [data-hong-kong]")) continue;
       out.push(h);
     }
     return out;
   }
   function paintHeadings(scope) {
     /* the "on this page" link lists at the top of the views get the same icons as the headings */
-    var jumps = (scope || document).querySelectorAll(".jump a, nav[aria-label='On this page'] a");
+    var jumps = (scope || document).querySelectorAll(".jump a, nav[aria-label='On this page'] a, .r-toc a");
     for (var j = 0; j < jumps.length; j++) {
       if (!jumps[j].querySelector(".ic")) jumps[j].insertAdjacentHTML("afterbegin", icon(jumps[j].getAttribute("data-icon") || secIcon(jumps[j].textContent)));
     }
@@ -161,8 +162,11 @@
   function refresh() { measure(); paintTabs(); paintHeadings(); setup(); }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { measure(); onScroll(); });
+  /* the bar can wrap to a second line, also after web fonts arrive: keep the sticky offsets true */
+  if (window.ResizeObserver && topbar) new ResizeObserver(measure).observe(topbar);
   window.addEventListener("hashchange", function () { setTimeout(refresh, 0); });
   document.addEventListener("trip:daycards", function () { setTimeout(refresh, 0); });
+  document.addEventListener("trip:settings", refresh);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh); else refresh();
   window.TripWayfinding = { refresh: refresh, iconFor: secIcon };
 })();

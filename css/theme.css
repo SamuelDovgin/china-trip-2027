@@ -93,6 +93,31 @@ h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); font-weight: 750; letter-sp
 .tabs a[href="#plan"] { color: var(--seal); }
 .tabs a[href="#plan"][aria-current="page"] { background: var(--seal); color: var(--seal-ink); }
 @media (max-width: 760px) { .tabs { padding-block: 0.25rem 0.5rem; } .tabs a { padding: 0.45rem 0.65rem; } }
+/* wider screens: no section hides off the side. Compact tabs sit beside the name; when they can't all fit
+   there, the whole strip drops to its own line under the name instead of leaving a stray tab behind. */
+@media (min-width: 761px) {
+  .topbar .wrap { flex-wrap: wrap; justify-content: space-between; column-gap: 0.75rem; row-gap: 0.15rem; padding-block: 0.35rem; }
+  .brand { min-height: 2.25rem; }
+  .tabs { flex-wrap: wrap; margin-left: -0.4rem; padding-block: 0; overflow: visible; gap: 0; }
+  .tabs a { gap: 0.25rem; padding: 0.45rem 0.4rem; font-size: 0.775rem; }
+  .tabs a .ic { width: 0.95rem; height: 0.95rem; }
+}
+/* tablets and narrow windows: the names alone fit on one line */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .tabs { margin-left: -0.32rem; }
+  .tabs a { padding-inline: 0.32rem; }
+  .tabs a:not(.tab-settings) > .ic { display: none; }
+}
+/* narrower still, the settings gear moves up beside the title so it never ends up alone on a line */
+@media (min-width: 761px) and (max-width: 899px) {
+  .topbar .wrap { position: relative; }
+  .tabs { flex-basis: 100%; margin-left: -0.25rem; }
+  .tabs a { padding-inline: 0.25rem; font-size: 0.75rem; }
+  .tabs .tab-settings:has(> .ic) { position: absolute; top: 0.35rem; right: max(8px, env(safe-area-inset-right, 0px)); width: 2.25rem; height: 2.25rem; }
+}
+.tabs .tab-settings:has(> .ic) { flex: 0 0 2.25rem; justify-content: center; padding-inline: 0; }
+.tabs .tab-settings > .ic + span { display: none; }
+.tabs .tab-settings:focus-visible { outline-offset: -2px; }
 
 /* surfaces */
 .panel, .path, .opt-body, .board, .scroll-x, details, .note, .brief, .day, .dcard, .map, .district { border-radius: var(--radius); }
@@ -101,6 +126,9 @@ h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); font-weight: 750; letter-sp
 .note { background: var(--city-soft, var(--wash)); border: 0; border-left: 4px solid var(--city, var(--seal)); border-radius: var(--radius); }
 .note.warn { border-left-color: var(--amber); background: color-mix(in srgb, var(--amber) 9%, var(--surface)); }
 .note.pick { border-left-color: var(--seal); }
+/* a note beside a panel starts its heading on the same line as the panel's */
+.grid > .note { align-content: start; padding: 1.2rem 1.25rem 1.2rem calc(1.25rem - 4px); }
+.grid > .note > strong:first-child { font-size: var(--step-1); line-height: 1.15; }
 .facts { border: 0; background: var(--surface); border-radius: var(--radius); padding: 0.9rem 1.1rem; box-shadow: var(--shadow-1); }
 .chip { background: var(--surface); border-color: var(--line); }
 .chip.pick { background: color-mix(in srgb, var(--seal) 10%, var(--surface)); }
@@ -125,14 +153,25 @@ details > summary { border-radius: var(--radius); }
 .next-cards a.panel:hover { box-shadow: 0 0 0 2px var(--city, var(--seal)), var(--shadow-2); }
 footer.foot { border-top: 0; background: var(--wash); }
 
-/* section headings carry an icon (wayfinding.js adds it) */
-.sec-ic { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-right: 0.55rem; border-radius: 10px; vertical-align: -0.35rem;
+/* section headings carry an icon (wayfinding.js adds it). The icon sits in a left gutter, centred on the
+   heading's first line, and a heading that wraps lines up beside it. */
+h2:has(> .sec-ic) { position: relative; padding-left: 2.75rem; }
+.sec-ic { position: absolute; left: 0; top: calc(0.575em - 1.05rem); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 10px;
   background: color-mix(in srgb, var(--city, var(--seal)) 13%, var(--surface)); color: var(--city, var(--seal)); }
 .sec-ic .ic { width: 1.2rem; height: 1.2rem; }
+@media (max-width: 640px) {
+  h2:has(> .sec-ic) { padding-left: 2.4rem; }
+  .sec-ic { top: calc(0.575em - 0.9rem); width: 1.8rem; height: 1.8rem; border-radius: 9px; }
+  .sec-ic .ic { width: 1.05rem; height: 1.05rem; }
+}
 
 /* "on this page" links carry their section's icon (wayfinding.js) */
-.view .jump a, .view nav[aria-label="On this page"] a { display: inline-flex; align-items: center; gap: 0.35rem; }
-.view .jump a .ic, .view nav[aria-label="On this page"] a .ic { width: 1rem; height: 1rem; flex: none; color: var(--city, var(--seal)); }
+.view .jump a, .view nav[aria-label="On this page"] a, .view .r-toc a { display: inline-flex; align-items: center; gap: 0.35rem; }
+.view .jump a .ic, .view nav[aria-label="On this page"] a .ic, .view .r-toc a .ic { width: 1rem; height: 1rem; flex: none; color: var(--city, var(--seal)); }
+/* under a city's photo header: facts, then the page links, then the first section, each with its own space */
+.view .wrap > .city-hero + .facts { margin-top: -0.75rem; }
+.view .wrap > .facts + :is(.jump, .sh-toc, .hk-toc) { margin-top: 0.9rem; }
+.view .wrap > :is(.jump, .sh-toc, .hk-toc) + section { margin-top: 2.5rem; }
 
 /* "you are here" bar (wayfinding.js) */
 .here { position: sticky; top: var(--top-h, 3.4rem); z-index: 15; height: 0; overflow: visible; pointer-events: none; }

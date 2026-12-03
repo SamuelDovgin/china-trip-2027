@@ -13,7 +13,7 @@ window.TRIP = {
   /* Trip shapes [paths; fhr; sights section 4]. Nights must match cost.nights below. */
   paths: [
     {
-      id: "A", line: "l1", name: "Beijing together, then Shanghai for two", pick: true, tag: "",
+      id: "A", line: "l1", name: "Beijing together, then Shanghai for two", pick: false, tag: "",
       blurb: "All six land in Beijing 北京 on Saturday night and stay eight nights in one hotel, with one sight around midday and an afternoon in a district each day. The four fly home on the second Sunday; the two take the fast train to Shanghai 上海 for six more nights.",
       short: [{ city: "Beijing", zh: "北京", nights: 8 }],
       long: [{ city: "Beijing", zh: "北京", nights: 8 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 6 }],
@@ -59,7 +59,7 @@ window.TRIP = {
       ]
     },
     {
-      id: "D", line: "l5", name: "Both cities in eight nights", pick: false, tag: "Tight",
+      id: "D", line: "l5", name: "Both cities in eight nights", pick: true, tag: "Tight",
       blurb: "Four nights in Beijing, then the train to Shanghai for four more, all inside the same Friday-to-Sunday dates; the two stay on in Shanghai for ten nights.",
       short: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 4 }],
       long: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 10 }],
@@ -91,33 +91,34 @@ window.TRIP = {
     }
   ],
 
-  /* The seven decisions. "rec" marks our pick; app.js shows "why" as "Why it matters" and "by" as "Decide by". */
+  /* The seven decisions. "rec" marks our pick; app.js shows "why" as "Why it matters" and "by" as "Decide by".
+     A date window's "land" is the Saturday the group lands; the city pages and the planner count days from it. */
   decisions: [
     {
       id: "dates", title: "When to go", ask: "Which window works for all six?", by: "Mid-December 2026",
       why: "The window sets the fares, the weather and the crowds, and when visas can be filed, since applications open 90 days before arrival.",
       more: "#ready", moreLabel: "Season and holidays",
       options: [
-        { id: "mar", title: "Late March: 19 to 28 March", short: "Late March",
+        { id: "mar", land: "2027-03-20", title: "Late March: 19 to 28 March", short: "Late March",
           note: "Low crowds and Shanghai's cherry blossom, but highs of 13°C (55°F) in Beijing, a high dust risk and Two Sessions dates still unknown. Chicago fares are $168 more each for a similar connection, and hotels about 10% less. Visa applications open about 20 December, before the $140 fee's stated end. On path E the Hong Kong week meets Art Basel (23 to 27 March) and Easter (26 to 29 March)." },
-        { id: "apr", title: "Mid-April: 9 to 18 April", short: "Mid-April, 9 to 18 April", rec: true,
-          note: "Highs of 21°C (70°F) in both cities, but catkin fluff and dust in Beijing, and the two reach Shanghai on Formula 1 race day (18 April), so book their room early. Our pick: Chicago seats cost $121 less than in mid-May for the same connection, and mild days suit a midday sight and an afternoon on foot. On path E, Hong Kong is warmer (highs of 26°C, 78°F) and the Hong Kong Sevens rugby fills the city on 9 to 11 April." },
-        { id: "may", title: "Mid-May: 7 to 16 May", short: "Mid-May",
+        { id: "apr", land: "2027-04-10", title: "Mid-April: 9 to 18 April", short: "Mid-April, 9 to 18 April", rec: true,
+          note: "Highs of 21°C (70°F) in both cities, but catkin fluff and dust in Beijing, and the Shanghai Formula 1 weekend ends on 18 April, so book early if your stay overlaps. Our pick: Chicago seats cost $121 less than in mid-May for the same connection, and mild days suit a midday sight and an afternoon on foot. On path E, Hong Kong is warmer (highs of 26°C, 78°F) and the Hong Kong Sevens rugby fills the city on 9 to 11 April." },
+        { id: "may", land: "2027-05-08", title: "Mid-May: 7 to 16 May", short: "Mid-May",
           note: "The warmest, with highs of 27°C (81°F), past the Labour Day 劳动节 crowds and the catkin peak, with no events in Shanghai. Chicago fares are $121 more each for the same connection (the same price only with a 15-hour layover), and Saturday 8 May is a working day in China. On path E, Hong Kong is hot and wet by May (highs of 29°C, 84°F, and nearly twice April's rain), though its hotels are 13% cheaper and the fare from Chicago only $39 more." }
       ]
     },
     {
       id: "path", title: "The shape of the trip", ask: "One city for the four, or two?", by: "Mid-December 2026",
       why: "It decides which tickets to buy (a round trip, or into one city and home from another), how many hotel moves and train days there are, and which cities the four see.",
-      more: "#shanghai", moreLabel: "Shanghai for the two",
+      more: "#shanghai", moreLabel: "Shanghai details",
       options: [
-        { id: "A", title: "A: Beijing together, Shanghai for two", short: "A: Beijing, then Shanghai for two", rec: true,
-          note: "Eight nights in Beijing 北京 for all six; the two then take the train to Shanghai 上海 for six. Our pick: it keeps the four to ten days door to door, with one hotel, one sight a day and no train day, though the four miss Shanghai. If the four can take an eleventh day, B adds Shanghai for about $1,550 more for the group." },
+        { id: "A", title: "A: Beijing together, Shanghai for two", short: "A: Beijing, then Shanghai for two",
+          note: "Eight nights in Beijing 北京 for all six; the two then take the train to Shanghai 上海 for six. It keeps the four to ten days door to door, with one hotel, one sight a day and no train day, though the four miss Shanghai. If the four can take an eleventh day, B adds Shanghai for about $1,550 more for the group." },
         { id: "B", title: "B: Both cities for everyone", short: "B: both cities, nine nights",
           note: "Beijing five nights, then Shanghai four for the four (home on a Monday) and nine for the two. The trip-shape research rates it the best fit for a shopping-first group if the four have nine nights; their Monday ticket home from Shanghai was the same $1,016 from Chicago, but they pay for a ninth night, a train and a second hotel." },
         { id: "C", title: "C: Shanghai for the four", short: "C: Shanghai for the four",
           note: "Eight nights in Shanghai, the easier city with the most shopping; the two go on to Beijing for six. The four miss the Great Wall and the Forbidden City, and the two end in the harder city." },
-        { id: "D", title: "D: Both cities in eight nights", short: "D: both cities in eight nights",
+        { id: "D", title: "D: Both cities in eight nights", short: "D: both cities in eight nights", rec: true,
           note: "Beijing four nights and Shanghai four inside the same eight nights; the two stay on in Shanghai. Both cities with no extra day off, but only three full Beijing days and a train day in the middle." },
         { id: "E", title: "E: Hong Kong together, Beijing for two", short: "E: Hong Kong first",
           note: "Seven nights in Hong Kong 香港 for all six; the four fly home from there and the two take the fast train to Beijing 北京 for seven more. The four need no visa and stay in the easiest city for English and cards, but never see the mainland. With the other picks as suggested the group pays about $750 more than A: the four about the same (their dearer flight is offset by no visa and a night fewer), the two about $550 more." }
@@ -144,6 +145,7 @@ window.TRIP = {
         { id: "visa", title: "Tourist visa for all six", short: "Visas for all six", rec: true,
           note: "$185 each (the reduced $140 is confirmed only to 31 December 2026), filed online and handed in at the Chicago consulate from about 10 January for mid-April; ready in about four business days. Our pick: it costs about the same as a transit routing, keeps everyone on the cheapest tickets and removes the check-in risk. On path E only the two need one, and visas let them take Cathay Pacific's $1,222 ticket with the Chicago nonstop." },
         { id: "mixed", title: "Visa-free transit for the four", short: "Transit for the four",
+          mainlandNote: "The four could apply for up to 10 days of visa-free transit on a qualifying onward itinerary. The Chicago routing via Seoul and Amman cost $179 more than the round trip when checked. Separate onward tickets can cause check-in problems. The two still need tourist visas for the longer stay.",
           note: "The four enter without a visa for up to 10 days, flying in via Seoul and home via Amman or Hong Kong 香港 on separate tickets: $179 more from Chicago and $194 from New York, with 26 to 37 hours home. Airlines have refused boarding over separate onward tickets; the two still need visas. On path E it is the two who use transit, entering Beijing from Hong Kong on their normal tickets, as long as the flight home does not connect in Hong Kong; the four need nothing." }
       ]
     },
@@ -153,10 +155,13 @@ window.TRIP = {
       more: "#beijing", moreLabel: "Where to stay",
       options: [
         { id: "value", title: "Good value", short: "Good value",
+          mainlandNote: "About $100 a twin room a night in Beijing and $105 in Shanghai, with $50 a day each for food, tickets and transport. The estimate uses second-class train seats.",
           note: "About $100 a twin room a night in Beijing, often at Chongwenmen 崇文门 (Xinqiao, New World) or in Wangfujing (Sunworld, Peace Hotel), and $105 in Shanghai, $104 in Hong Kong; $50 a day each for food, tickets and getting around ($55 in Hong Kong); second-class train. Some are dated, and the cheapest Xinqiao room has only an indoor window." },
         { id: "mid", title: "Comfortable", short: "Comfortable", rec: true,
+          mainlandNote: "About $150 a twin room in Wangfujing 王府井 and $175 in Shanghai, with $80 a day each for food, tickets and transport. The estimate uses first-class train seats.",
           note: "About $150 a twin room in Wangfujing 王府井 (Manxin, Sunworld Dynasty, Prime, Regent) and $175 in Shanghai; $165 for a four-star in Hong Kong; $80 a day each ($100 in Hong Kong); first-class train. Our pick: modern hotels with lifts and car access in the base area the research favours, about 15 minutes' walk from the Forbidden City." },
         { id: "splurge", title: "Splurge", short: "Splurge",
+          mainlandNote: "About $490 a room in Beijing and $355 in Shanghai, with $180 a day each for food, tickets and transport. The estimate uses business-class train seats. Usual deposits are $225 to $300 (CNY 1,500 to 2,000).",
           note: "About $490 a room in Beijing (The PuXuan, Waldorf Astoria, Rosewood, The Peninsula) and $355 in Shanghai (Bellagio, Fairmont Peace Hotel), $272 in Hong Kong (Kowloon Shangri-La, The Langham); $180 a day each ($225 in Hong Kong); business-class train. Deposits of $225 to $300 (CNY 1,500 to 2,000) a night or a room are usual." }
       ]
     },
@@ -165,7 +170,7 @@ window.TRIP = {
       why: "Hotels charge by the room, not the person, so sharing halves each person's hotel bill; every passport is scanned at check-in, and each room carries its own deposit.",
       options: [
         { id: "three", title: "Three twin rooms", short: "Three twin rooms", rec: true,
-          note: "Two to a room: three rooms in Beijing and one in Shanghai for the two. Our pick: it halves everyone's hotel bill, and a search for six adults in three rooms priced each at the normal room rate; ask for two beds, since many rooms have one king." },
+          note: "Two to a room: three rooms while all six are together, then one room for the two. Our pick: it halves everyone's hotel bill, and a search for six adults in three rooms priced each at the normal room rate; ask for two beds, since many rooms have one king." },
         { id: "four", title: "Four rooms", short: "Four rooms",
           note: "Two twin rooms for the four, and a room each for the two who stay on. Hotels cost about a third more in Beijing, and twice as much for the two in Shanghai." },
         { id: "six", title: "A room each", short: "Six rooms",
@@ -445,13 +450,13 @@ window.TRIP = {
 
   brief: {
     title: "China, spring 2027: what we need to decide",
-    summary: "Six of us: five flying from Chicago and one from New York; four stay eight nights and two stay fourteen. We suggest mid-April; all six in Beijing 北京, with the two going on to Shanghai 上海; economy via Seoul; tourist visas for everyone; comfortable hotels in Wangfujing 王府井, two to a room; and a guide for the Great Wall and Forbidden City days.",
+    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and two stay on. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, and a guide for the Great Wall and Forbidden City days.",
     timeline: [
       { when: "Mid-December", what: "Settle dates, trip shape, cabin and visas, then book flights; six economy seats held one price on 2 December." },
       { when: "Late December", what: "Check the visa fee notices: $140 is confirmed only to 31 December 2026, and we budget $185." },
       { when: "By early January", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
-      { when: "January", what: "Book hotels (most cancel free), the two's Shanghai room first; ask guide companies to quote for six." },
+      { when: "January", what: "Book hotels (most cancel free), including Shanghai; ask guide companies to quote for six." },
       { when: "Late March", what: "Book the Great Wall van or guide (deposit about two weeks ahead); Mutianyu tickets open 15 to 30 days ahead." },
       { when: "From 3 April", what: "Train tickets to Shanghai go on sale; Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
       { when: "Before flying", what: "Set up Alipay and WeChat Pay with a US card, an eSIM and DiDi on three phones; fill in the arrival card online (free)." }

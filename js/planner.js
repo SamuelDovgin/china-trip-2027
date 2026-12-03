@@ -3,7 +3,7 @@
    The plan lives in this browser (localStorage) and can be saved to and loaded from a plan file. */
 (function () {
   "use strict";
-  var P = window.TRIP_PLANNER;
+  var P = window.TRIP_PLANNER, Settings = window.TripSettings;
   var root = document.getElementById("planner");
   if (!P || !root) return;
   var icon = window.TripIcon || function () { return ""; };
@@ -38,25 +38,44 @@
     rooftop: "building", cocktails: "cocktail", view: "eye", boat: "boat", nature: "leaf", photo: "camera",
     hanfu: "fan", karaoke: "mic", "live-music": "music", character: "sparkle", festival: "party", temple: "temple",
     history: "temple", guided: "flag", "rainy-day": "umbrella", "monday-ok": "calendar", "late-night": "moon",
-    "local-favourite": "star", touristy: "people"
+    "local-favourite": "star", touristy: "people", chiikawa: "sparkle", snoopy: "sparkle", jewelry: "gem",
+    speakeasy: "cocktail", "craft-beer": "cup"
   };
   var TAG_LABEL = {
     "night-market": "Night market", "food-crawl": "Food crawl", "rainy-day": "Rainy day", "monday-ok": "Open Mondays",
-    "late-night": "Late night", "local-favourite": "Local favourite", "live-music": "Live music"
+    "late-night": "Late night", "local-favourite": "Local favourite", "live-music": "Live music",
+    chiikawa: "Chiikawa", snoopy: "Snoopy", jewelry: "Jewelry markets", "craft-beer": "Craft beer"
   };
   var PICK = {
     metro: { label: "Metro", icon: "train" }, car: { label: "Taxi or DiDi", icon: "car" }, either: { label: "Metro or taxi", icon: "route" },
     driver: { label: "Hired driver", icon: "steering" }, walk: { label: "Walk", icon: "walk" }, ferry: { label: "Ferry", icon: "ferry" }
   };
   var CITY_ICON = { beijing: "gate", shanghai: "tower", hong_kong: "sail" };
-  var ROUTES = [
-    { id: "bj-sh", label: "Beijing together, then Shanghai for two", legs: [["beijing", 8, "All six"], ["shanghai", 6, "The two who stay"]] },
-    { id: "hk-bj", label: "Hong Kong together, then Beijing for two", legs: [["hong_kong", 7, "All six"], ["beijing", 7, "The two who stay"]] },
-    { id: "sh-bj", label: "Shanghai together, then Beijing for two", legs: [["shanghai", 8, "All six"], ["beijing", 6, "The two who stay"]] },
+  /* Routes A to E are the Start page's paths (js/data.js), each city's nights counted as its days, and they follow
+     the path picked there (window.TripPicks, from app.js) both ways. "hk-sh" and "custom" are the planner's own. */
+  var T = window.TRIP || { paths: [] };
+  var CITY_OF = { "Beijing": "beijing", "Shanghai": "shanghai", "Hong Kong": "hong_kong" };
+  function pathLegs(p) {
+    var four = p.short.filter(function (l) { return !l.move; });
+    return p.long.filter(function (l) { return !l.move; }).map(function (l, i) {
+      var f = four[i] && four[i].city === l.city ? four[i] : null;
+      return [CITY_OF[l.city], l.nights, !f ? "The two who stay" : f.nights === l.nights ? "All six" : "All six for " + f.nights + " days, then the two"];
+    });
+  }
+  var ROUTES = (T.paths || []).map(function (p) { return { id: p.id, label: p.id + ": " + p.name, legs: pathLegs(p) }; }).concat([
     { id: "hk-sh", label: "Hong Kong together, then Shanghai for two", legs: [["hong_kong", 7, "All six"], ["shanghai", 7, "The two who stay"]] },
     { id: "custom", label: "My own mix", legs: null }
-  ];
-  var CITY_KEYS = Object.keys(P.cities);
+  ]);
+  var OLD_ROUTE = { "bj-sh": "A", "sh-bj": "C", "hk-bj": "E" };   // route ids before the paths were linked
+  function isPath(id) { return (T.paths || []).some(function (p) { return p.id === id; }); }
+  var Picks = window.TripPicks || null;
+  function showCity(city) { return !Settings || Settings.showCity(city); }
+  function availableCities() { return Object.keys(P.cities).filter(showCity); }
+  function showRoute(route) { return !Settings || Settings.showPath(route.id); }
+  function contentVisible(parts) { return !Settings || Settings.showContent(parts); }
+  function visibleCard(id) { var c = byId[id]; return c && showCity(c.city) ? c : null; }
+  function cardText(c, field) { return Settings ? Settings.cardText(c, field) : c[field]; }
+  function eventDates(c) { return Settings ? Settings.cardText(c, "event_dates", c.event.dates) : c.event.dates; }
   var byId = {};
   P.cards.forEach(function (c) { byId[c.id] = c; });
 
@@ -134,7 +153,8 @@
     return (r.legs || ROUTES[0].legs).map(function (l) { return { city: l[0], days: l[1], who: l[2] }; });
   }
   function defaults() {
-    return { v: 1, route: "bj-sh", start: "2027-04-10", legs: freshLegs("bj-sh"), plans: {}, base: {}, saved: [], deckCity: null, deckType: "", deckTag: "", deckPrice: "", deckSaved: false };
+    var route = Picks && isPath(Picks.get().path) ? Picks.get().path : ROUTES[0].id;
+    return { v: 1, route: route, start: (Picks && Picks.land()) || "2027-04-10", legs: freshLegs(route), plans: {}, base: {}, saved: [], deckCity: null, deckType: "", deckTag: "", deckPrice: "", deckSaved: false };
   }
   function clean(s) {
     var d = defaults();
@@ -143,7 +163,9 @@
     out.legs = list(out.legs).filter(function (l) { return l && P.cities[l.city]; }).map(function (l) {
       return { city: l.city, days: Math.max(1, Math.min(21, parseInt(l.days, 10) || 1)), who: String(l.who || "") };
     });
-    if (!out.legs.length) out.legs = freshLegs("bj-sh");
+    if (OLD_ROUTE[out.route]) out.route = OLD_ROUTE[out.route];
+    if (!ROUTES.some(function (r) { return r.id === out.route; })) out.route = "custom";
+    if (!out.legs.length) out.legs = freshLegs(out.route);
     if (typeof out.plans !== "object" || !out.plans) out.plans = {};
     Object.keys(out.plans).forEach(function (city) {
       if (!P.cities[city] || !Array.isArray(out.plans[city])) { delete out.plans[city]; return; }
@@ -160,8 +182,29 @@
   }
   var state = defaults();
   try { state = clean(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) { /* storage unavailable */ }
-  function save() {
+  /* Follow the Start page: a path route switches to the picked path, and an arrival day on one of the three date
+     windows moves to the picked window. "My own mix", "hk-sh" and an arrival day of your own stay as they are.
+     Day plans are kept per city, so switching back finds them again. */
+  function follow(path, land) {
+    var changed = false;
+    if (isPath(state.route) && isPath(path) && state.route !== path) { state.route = path; state.legs = freshLegs(path); changed = true; }
+    if (land && state.start !== land && Picks && Picks.lands().indexOf(state.start) >= 0) { state.start = land; changed = true; }
+    if (changed && state.deckCity && state.legs.map(function (l) { return l.city; }).indexOf(state.deckCity) < 0) state.deckCity = state.legs[0].city;
+    return changed;
+  }
+  if (Picks) follow(Picks.get().path, Picks.land());
+  document.addEventListener("trip:path", function (e) {
+    var d = e.detail || {};
+    if (follow(d.path, d.land)) { save(); render(); }
+  });
+  document.addEventListener("trip:settings", function () {
+    if (current && !showCity(current.city) && dlg.open) closeDialog(dlg);
+    if (picker && picker.open) closeDialog(picker);
+    render();
+  });
+  function save(notifyPlan) {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    if (notifyPlan === false) return;
     try { document.dispatchEvent(new CustomEvent("trip:plan")); } catch (e) { /* very old browsers */ }
   }
   function dayPlan(city, i) {
@@ -174,7 +217,7 @@
     var out = [], n = 0, start = parseDate(state.start);
     state.legs.forEach(function (leg, li) {
       for (var i = 0; i < leg.days; i++) {
-        out.push({ city: leg.city, i: i, n: n + 1, date: addDays(start, n), leg: li, first: i === 0, last: i === leg.days - 1 });
+        if (showCity(leg.city)) out.push({ city: leg.city, i: i, n: n + 1, date: addDays(start, n), leg: li, first: i === 0, last: i === leg.days - 1 });
         n++;
       }
     });
@@ -193,6 +236,13 @@
       return "<span class=\"pl-tag\">" + icon(TAG_ICON[tg] || "dot") + esc(TAG_LABEL[tg] || (tg.charAt(0).toUpperCase() + tg.slice(1))) + "</span>";
     }).join("");
   }
+  function favoriteButton(c, classes, withText) {
+    var saved = state.saved.indexOf(c.id) >= 0;
+    var label = "Favorite " + c.title;
+    return "<button type=\"button\" class=\"" + classes + " pl-heart" + (saved ? " is-on" : "") +
+      "\" data-heart=\"" + esc(c.id) + "\" aria-pressed=\"" + saved + "\" title=\"" + esc(label) +
+      "\" aria-label=\"" + esc(label) + "\">" + icon("heart") + (withText ? "Favorite" : "") + "</button>";
+  }
   function cardHTML(c, opts) {
     opts = opts || {};
     var anchor = opts.anchor, d = anchor ? km(anchor, c) : null;
@@ -200,23 +250,23 @@
     var actions = opts.choose
       ? "<button type=\"button\" class=\"btn pl-choose\" data-choose=\"" + esc(c.id) + "\">" + icon("plus") + "Choose</button>"
       : "<button type=\"button\" class=\"pl-iconbtn pl-add\" data-add=\"" + esc(c.id) + "\" title=\"Add to a day\" aria-label=\"Add " + esc(c.title) + " to a day\">" + icon("plus") + "</button>";
-    var saved = state.saved.indexOf(c.id) >= 0;
+    var hook = cardText(c, "hook");
     return "<article class=\"pl-card t-" + esc(c.type) + " c-" + esc(c.city) + "\" data-card=\"" + esc(c.id) + "\"" + (opts.choose ? "" : " data-drag") + ">" +
       img(c) +
       "<div class=\"pl-cbody\">" +
         "<div class=\"pl-kicker\">" + icon(TYPES[c.type].icon) + "<span>" + esc(TYPES[c.type].label) + "</span>" + (districtName(c) ? "<span class=\"pl-dot\"></span><span>" + t(c, districtName(c)) + "</span>" : "") +
           (c.featured ? "<span class=\"pl-top\">" + icon("star") + "Top pick</span>" : "") + "</div>" +
         "<h4><button type=\"button\" class=\"pl-open\" data-open=\"" + esc(c.id) + "\">" + t(c, c.title) + "</button>" + zhTag(c.zh, c.city) + "</h4>" +
-        (c.hook ? "<p class=\"pl-hook\">" + t(c, c.hook) + "</p>" : "") +
+        (hook ? "<p class=\"pl-hook\">" + t(c, hook) + "</p>" : "") +
         "<div class=\"pl-meta\">" + priceLevel(c.price_level) +
           (c.time_needed ? "<span>" + icon("clock") + esc(c.time_needed) + "</span>" : "") +
           (pick ? "<span>" + icon(pick.icon) + esc(pick.label) + "</span>" : "") +
           (d != null ? "<span title=\"Straight-line distance from " + esc(anchor.name) + "\">" + icon("pin") + kmText(d) + " km" + (anchor.hotel ? " from base" : "") + "</span>" : "") +
-          (c.type === "event" && c.event ? "<span>" + icon("calendar") + esc(c.event.dates) + "</span>" : "") +
+          (c.type === "event" && c.event ? "<span>" + icon("calendar") + esc(eventDates(c)) + "</span>" : "") +
         "</div>" +
       "</div>" +
       "<div class=\"pl-cact\">" + actions +
-        "<button type=\"button\" class=\"pl-iconbtn pl-heart" + (saved ? " is-on" : "") + "\" data-heart=\"" + esc(c.id) + "\" aria-pressed=\"" + saved + "\" title=\"Save to your shortlist\" aria-label=\"Save " + esc(c.title) + "\">" + icon("heart") + "</button>" +
+        favoriteButton(c, "pl-iconbtn") +
         (opts.choose ? "" : "<span class=\"pl-grip\" data-grip title=\"Drag onto a day\" aria-hidden=\"true\">" + icon("grip") + "</span>") +
       "</div>" +
     "</article>";
@@ -228,16 +278,18 @@
     days.forEach(function (d) {
       var p = dayPlan(d.city, d.i);
       SLOTS.forEach(function (s) {
-        var c = byId[p.slots[s.id]];
+        var c = visibleCard(p.slots[s.id]);
         if (!c) return;
         filled++;
         var m = usdMid(c);
         if (m == null) unknown++; else spend += m;
       });
     });
-    var routeOpts = ROUTES.map(function (r) { return "<option value=\"" + r.id + "\"" + (r.id === state.route ? " selected" : "") + ">" + esc(r.label) + "</option>"; }).join("");
+    var currentRoute = ROUTES.find(function (r) { return r.id === state.route; });
+    var routeOpts = ROUTES.filter(showRoute).map(function (r) { return "<option value=\"" + r.id + "\"" + (r.id === state.route ? " selected" : "") + ">" + esc(r.label) + "</option>"; }).join("");
+    if (currentRoute && !showRoute(currentRoute)) routeOpts = '<option value="" selected disabled>Current route hidden</option>' + routeOpts;
     var strip = days.map(function (d) {
-      var p = dayPlan(d.city, d.i), c = byId[p.slots.midday] || byId[p.slots.afternoon];
+      var p = dayPlan(d.city, d.i), c = visibleCard(p.slots.midday) || visibleCard(p.slots.afternoon);
       return "<a class=\"pl-strip-day c-" + d.city + (c ? " has" : "") + "\" href=\"#pl-day-" + d.n + "\" data-jump=\"" + d.n + "\" title=\"Day " + d.n + ", " + fmtDate(d.date) + (c ? ": " + esc(c.title) : "") + "\">" +
         (c && c.photo && c.photo.file ? "<img src=\"" + esc(BASE + c.photo.file) + "\" alt=\"\" loading=\"lazy\" data-fallback=\"" + esc(c.type) + "\">" : icon(c ? TYPES[c.type].icon : CITY_ICON[d.city])) +
         "<b>" + d.n + "</b><small>" + DAYS[d.date.getUTCDay()] + "</small></a>";
@@ -262,7 +314,7 @@
   /* ---------- itinerary ---------- */
   function legHeader(leg, li, days) {
     var city = P.cities[leg.city], first = days[0], last = days[days.length - 1];
-    var cityOpts = CITY_KEYS.map(function (k) { return "<option value=\"" + k + "\"" + (k === leg.city ? " selected" : "") + ">" + esc(P.cities[k].name) + "</option>"; }).join("");
+    var cityOpts = availableCities().map(function (k) { return "<option value=\"" + k + "\"" + (k === leg.city ? " selected" : "") + ">" + esc(P.cities[k].name) + "</option>"; }).join("");
     var hotels = P.cards.filter(function (c) { return c.city === leg.city && c.type === "hotel"; });
     var tiers = [["brand", "Big brands"], ["boutique", "Boutique"], ["value", "Best value"]];
     var hotelOpts = "<option value=\"\">Not chosen yet (distances from " + esc(city.ref ? city.ref.name : "the centre") + ")</option>" + tiers.map(function (tr) {
@@ -289,8 +341,8 @@
     "</header>";
   }
   function slotHTML(d, s, p, prev) {
-    var id = p.slots[s.id], c = byId[id], drop = d.city + "|" + d.i + "|" + s.id;
-    var mid = byId[p.slots.midday];
+    var id = p.slots[s.id], c = visibleCard(id), drop = d.city + "|" + d.i + "|" + s.id;
+    var mid = visibleCard(p.slots.midday);
     if (!c && s.id === "afternoon" && mid && mid.type === "trip") {
       return "<div class=\"pl-slot is-trip\" data-drop=\"" + drop + "\"><div class=\"pl-slot-label\">" + icon(s.icon) + s.label + "</div><p>The day trip carries on.</p></div>";
     }
@@ -343,7 +395,7 @@
     var p = dayPlan(d.city, d.i), prev = null, spend = 0, any = false;
     var slots = SLOTS.map(function (s) {
       var html = slotHTML(d, s, p, prev);
-      var c = byId[p.slots[s.id]];
+      var c = visibleCard(p.slots[s.id]);
       if (c) { prev = c; any = true; var m = usdMid(c); if (m != null) spend += m; }
       return html;
     }).join("");
@@ -369,12 +421,14 @@
   function renderTrip() {
     var days = tripDays(), html = "";
     state.legs.forEach(function (leg, li) {
+      if (!showCity(leg.city)) return;
       var ld = days.filter(function (d) { return d.leg === li; });
       html += "<section class=\"pl-leg c-" + leg.city + "\">" + legHeader(leg, li, ld) + "<div class=\"pl-days\">" + ld.map(dayHTML).join("") + "</div></section>";
     });
+    if (!days.length) html = "<p>There are no visible days on this route.</p>";
     if (state.route === "custom") {
       html += "<div class=\"pl-leg-add\">" + (state.legs.length < 4 ? "<button type=\"button\" class=\"btn quiet\" data-act=\"add-leg\">" + icon("plus") + "Add another city</button>" : "") +
-        (state.legs.length > 1 ? "<button type=\"button\" class=\"btn quiet\" data-act=\"drop-leg\">" + icon("x") + "Remove the last city</button>" : "") + "</div>";
+        (state.legs.length > 1 && showCity(state.legs[state.legs.length - 1].city) ? "<button type=\"button\" class=\"btn quiet\" data-act=\"drop-leg\">" + icon("x") + "Remove the last city</button>" : "") + "</div>";
     }
     document.getElementById("pl-trip").innerHTML = html;
   }
@@ -382,19 +436,21 @@
   /* ---------- deck ---------- */
   function deckCity() {
     var c = state.deckCity;
-    if (!c || !P.cities[c]) c = state.legs[0].city;
+    if (!c || !P.cities[c] || !showCity(c)) {
+      var leg = state.legs.find(function (item) { return showCity(item.city); });
+      c = leg ? leg.city : availableCities()[0];
+    }
     return c;
   }
   function matches(c, f) {
     if (c.city !== f.city) return false;
     if (f.types && f.types.indexOf(c.type) < 0) return false;
     if (f.type && c.type !== f.type) return false;
-    if (!f.type && !f.types && c.type === "hotel") return false;
+    if (!f.type && !f.types && !f.saved && c.type === "hotel") return false;
     if (f.tag && list(c.tags).indexOf(f.tag) < 0) return false;
     if (f.price && c.price_level !== f.price) return false;
-    if (f.saved && state.saved.indexOf(c.id) < 0) return false;
     if (f.q) {
-      var hay = [c.title, c.zh, c.hook, c.area_name, districtName(c), list(c.tags).join(" "), c.why_popular].join(" ").toLowerCase();
+      var hay = [c.title, c.zh, cardText(c, "hook"), c.area_name, districtName(c), list(c.tags).join(" "), cardText(c, "why_popular")].join(" ").toLowerCase();
       if (hay.indexOf(f.q) < 0) return false;
     }
     return true;
@@ -413,15 +469,22 @@
   var deckQ = "", deckSort = "top";
   function renderDeck() {
     var city = deckCity(), all = P.cards.filter(function (c) { return c.city === city; });
+    var savedCounts = {};
+    state.saved.forEach(function (id) {
+      var savedCity = byId[id].city;
+      savedCounts[savedCity] = (savedCounts[savedCity] || 0) + 1;
+    });
+    var collection = state.deckSaved ? all.filter(function (c) { return state.saved.indexOf(c.id) >= 0; }) : all;
     var counts = {};
-    all.forEach(function (c) { counts[c.type] = (counts[c.type] || 0) + 1; });
+    collection.forEach(function (c) { counts[c.type] = (counts[c.type] || 0) + 1; });
     var tags = {};
-    all.forEach(function (c) { list(c.tags).forEach(function (tg) { tags[tg] = (tags[tg] || 0) + 1; }); });
+    collection.forEach(function (c) { list(c.tags).forEach(function (tg) { tags[tg] = (tags[tg] || 0) + 1; }); });
     var f = { city: city, type: state.deckType || "", tag: state.deckTag, price: state.deckPrice, saved: state.deckSaved, q: deckQ.toLowerCase() };
     var anchor = anchorOf(city);
-    var hit = sorted(all.filter(function (c) { return matches(c, f); }), deckSort, anchor);
-    var cityTabs = CITY_KEYS.map(function (k) {
-      return "<button type=\"button\" class=\"pl-ctab c-" + k + "\" data-deck-city=\"" + k + "\" aria-pressed=\"" + (k === city) + "\">" + icon(CITY_ICON[k]) + esc(P.cities[k].name) + "</button>";
+    var hit = sorted(collection.filter(function (c) { return matches(c, f); }), deckSort, anchor);
+    var cityTabs = availableCities().map(function (k) {
+      return "<button type=\"button\" class=\"pl-ctab c-" + k + "\" data-deck-city=\"" + k + "\" aria-pressed=\"" + (k === city) + "\">" + icon(CITY_ICON[k]) + esc(P.cities[k].name) +
+        (f.saved ? " <small>" + (savedCounts[k] || 0) + "</small>" : "") + "</button>";
     }).join("");
     var typeChips = "<button type=\"button\" class=\"pl-chip\" data-deck-type=\"\" aria-pressed=\"" + !f.type + "\">All</button>" + TYPE_ORDER.filter(function (k) { return counts[k]; }).map(function (k) {
       return "<button type=\"button\" class=\"pl-chip t-" + k + "\" data-deck-type=\"" + k + "\" aria-pressed=\"" + (f.type === k) + "\">" + icon(TYPES[k].icon) + esc(TYPES[k].plural) + " <small>" + counts[k] + "</small></button>";
@@ -437,6 +500,10 @@
       "<div class=\"pl-deck-head\">" +
         "<h3>" + icon("bag") + "Card deck</h3>" +
         "<p>Drag a card onto a day, or tap <b>+</b>. Tap a name for photos, tips and how to get there.</p>" +
+        "<div class=\"pl-chips pl-deck-views\" role=\"group\" aria-label=\"Card view\">" +
+          "<button type=\"button\" class=\"pl-chip\" data-deck-view=\"all\" aria-pressed=\"" + !f.saved + "\">All cards</button>" +
+          "<button type=\"button\" class=\"pl-chip\" data-deck-view=\"favorites\" aria-pressed=\"" + !!f.saved + "\">" + icon("heart") + "Favorites <small>" + (savedCounts[city] || 0) + "</small></button>" +
+        "</div>" +
         "<div class=\"pl-ctabs\" role=\"group\" aria-label=\"City\">" + cityTabs + "</div>" +
         "<div class=\"pl-chips\" role=\"group\" aria-label=\"Card type\">" + typeChips + "</div>" +
         "<div class=\"pl-filters\">" +
@@ -444,12 +511,12 @@
           "<select id=\"pl-tag\" aria-label=\"Tag\">" + tagOpts + "</select>" +
           "<select id=\"pl-price\" aria-label=\"Price\">" + priceOpts + "</select>" +
           "<select id=\"pl-sort\" aria-label=\"Sort\">" + sortOpts + "</select>" +
-          "<button type=\"button\" class=\"pl-chip\" data-deck-saved aria-pressed=\"" + !!f.saved + "\">" + icon("heart") + "Saved <small>" + state.saved.filter(function (id) { return byId[id] && byId[id].city === city; }).length + "</small></button>" +
         "</div>" +
       "</div>" +
       "<div class=\"pl-deck-drop\" data-drop=\"deck\"><span>" + icon("trash") + "Drop here to take a card off the plan</span></div>" +
       "<div class=\"pl-cards\">" + (hit.length ? hit.map(function (c) { return cardHTML(c, { anchor: anchor }); }).join("") :
-        "<p class=\"pl-none\">No cards match. Clear a filter or search for something else.</p>") + "</div>";
+        "<p class=\"pl-none\">" + (f.saved && !savedCounts[city] ? "No favorites in " + esc(P.cities[city].name) +
+          " yet. Tap the heart on any card to save it here." : "No cards match. Clear a filter or search for something else.") + "</p>") + "</div>";
   }
 
   function render() { renderBar(); renderTrip(); renderDeck(); bindImages(root); }
@@ -483,14 +550,14 @@
   var current = null;
   function factRow(ic, label, html) { return html ? "<div class=\"pl-fact\"><dt>" + icon(ic) + label + "</dt><dd>" + html + "</dd></div>" : ""; }
   function linkList(c) {
-    return list(c.links).map(function (l) {
+    return list(c.links).filter(function (l) { return contentVisible([l.title, l.url]); }).map(function (l) {
       return "<li><a href=\"" + esc(l.url) + "\" target=\"_blank\" rel=\"noopener\">" + icon("link") + t(c, l.title) + "</a>" +
         (l.kind ? " <span class=\"pl-kind\">" + esc(l.kind) + "</span>" : "") +
         (LOCAL && l.archive ? " <a class=\"pl-saved\" href=\"" + esc((window.PLANNER_ARCHIVE || "../") + l.archive + "/page.txt") + "\">" + icon("doc") + "saved copy</a>" : "") + "</li>";
     }).join("");
   }
   function sourceList(c) {
-    return list(c.sources).map(function (s) {
+    return list(c.sources).filter(function (s) { return contentVisible([s.title, s.url, s.claim]); }).map(function (s) {
       return "<li><span class=\"pl-kind\">" + esc(s.label || "") + "</span> " + t(c, s.claim || "") + " <a href=\"" + esc(s.url) + "\" target=\"_blank\" rel=\"noopener\">" + t(c, s.title || s.url) + "</a>" + (s.date ? ", " + esc(s.date) : "") +
         (LOCAL && s.archive ? " <a class=\"pl-saved\" href=\"" + esc((window.PLANNER_ARCHIVE || "../") + s.archive + "/page.txt") + "\">saved copy</a>" : "") + "</li>";
     }).join("");
@@ -506,7 +573,7 @@
     }).join("");
   }
   function pairList(c) {
-    return list(c.pairs_with).filter(function (id) { return byId[id]; }).map(function (id) {
+    return list(c.pairs_with).filter(function (id) { return visibleCard(id); }).map(function (id) {
       var o = byId[id];
       return "<li><button type=\"button\" class=\"pl-linkbtn\" data-open=\"" + esc(id) + "\">" + icon(TYPES[o.type].icon) + t(o, o.title) + "</button></li>";
     }).join("");
@@ -515,11 +582,26 @@
     var photos = list(c.photos).filter(function (p) { return p.file; });
     if (!photos.length && c.photo && c.photo.file) photos = [c.photo];
     if (!photos.length) return "<div class=\"pl-gallery is-empty t-" + esc(c.type) + "\">" + icon(TYPES[c.type].icon) + "<span>No photo yet</span></div>";
-    return "<div class=\"pl-gallery\">" + photos.slice(0, 3).map(function (ph, i) {
-      return "<figure class=\"" + (i === 0 ? "is-main" : "") + "\"><img src=\"" + esc(BASE + ph.file) + "\" alt=\"" + esc(ph.alt || c.title) + "\" data-fallback=\"" + esc(c.type) + "\">" +
+    return "<div class=\"pl-gallery\" data-gallery><div class=\"pl-gallery-track\" tabindex=\"0\" aria-label=\"Photos of " + esc(c.title) + "\">" + photos.map(function (ph, i) {
+      return "<figure class=\"pl-gallery-slide\"><img src=\"" + esc(BASE + ph.file) + "\" alt=\"" + esc(ph.alt || c.title) + "\" data-fallback=\"" + esc(c.type) + "\">" +
         "<figcaption>" + (ph.caption ? "<span class=\"pl-cap\">" + esc(ph.caption) + "</span>" : "") +
         "<span class=\"pl-credit\">" + icon("camera") + (ph.page ? "<a href=\"" + esc(ph.page) + "\" target=\"_blank\" rel=\"noopener\">" + esc(ph.credit || "Photo") + "</a>" : esc(ph.credit || "Photo")) + (ph.licence ? ", " + esc(ph.licence) : "") + "</span></figcaption></figure>";
-    }).join("") + "</div>";
+    }).join("") + "</div>" + (photos.length > 1 ?
+      "<button type=\"button\" class=\"pl-gallery-nav is-prev\" data-gallery-nav=\"-1\" aria-label=\"Previous photo\" disabled><span aria-hidden=\"true\">‹</span></button>" +
+      "<button type=\"button\" class=\"pl-gallery-nav is-next\" data-gallery-nav=\"1\" aria-label=\"Next photo\"><span aria-hidden=\"true\">›</span></button>" +
+      "<span class=\"pl-gallery-count\" aria-live=\"polite\" data-gallery-count>1 / " + photos.length + "</span>" : "") + "</div>";
+  }
+  function bindGallery(galleryEl) {
+    var track = galleryEl && galleryEl.querySelector(".pl-gallery-track");
+    if (!track || track.dataset.galleryBound) return;
+    track.dataset.galleryBound = "true";
+    track.addEventListener("scroll", function () {
+      var total = track.children.length, index = Math.round(track.scrollLeft / track.clientWidth);
+      var count = galleryEl.querySelector("[data-gallery-count]"), prev = galleryEl.querySelector('[data-gallery-nav="-1"]'), next = galleryEl.querySelector('[data-gallery-nav="1"]');
+      if (count) count.textContent = (index + 1) + " / " + total;
+      if (prev) prev.disabled = index <= 0;
+      if (next) next.disabled = index >= total - 1;
+    }, { passive: true });
   }
   function addControls(c) {
     if (c.type === "hotel") {
@@ -536,11 +618,11 @@
       "<button type=\"button\" class=\"btn\" data-addto=\"" + esc(c.id) + "\">" + icon("plus") + "Add to plan</button></div>";
   }
   function openDetail(id) {
-    var c = byId[id];
+    var c = visibleCard(id);
     if (!c || !dlg) return;
     current = c;
     var g = c.getting_there || {}, pick = PICK[g.pick] || null;
-    var saved = state.saved.indexOf(c.id) >= 0;
+    var hook = cardText(c, "hook");
     var map = (c.lat != null) ? "<a class=\"pl-map\" href=\"https://maps.apple.com/?ll=" + c.lat + "," + c.lon + "&q=" + encodeURIComponent(c.title) + "\" target=\"_blank\" rel=\"noopener\" data-map-link>" + icon("pin") + "Open in Apple Maps</a>" : "";
     var h = c.hotel, ev = c.event;
     var hotelBlock = h ? "<section class=\"pl-sec\"><h4>" + icon("bed") + "The hotel</h4><dl class=\"pl-facts\">" +
@@ -555,12 +637,15 @@
         (list(h.cons).length ? "<div><h5>" + icon("warn") + "Watch out</h5><ul>" + list(h.cons).map(function (x) { return "<li>" + t(c, x) + "</li>"; }).join("") + "</ul></div>" : "") + "</div>" : "") +
       "</section>" : "";
     var eventBlock = ev ? "<section class=\"pl-sec\"><h4>" + icon("calendar") + "When</h4><dl class=\"pl-facts\">" +
-      factRow("calendar", "Dates", esc(ev.dates) + " <span class=\"pl-kind\">" + esc({ confirmed: "2027 dates published", pattern: "2027 dates not out yet", permanent: "always there" }[ev.date_status] || ev.date_status || "") + "</span>") +
+      factRow("calendar", "Dates", esc(eventDates(c)) + " <span class=\"pl-kind\">" + esc({ confirmed: "2027 dates published", pattern: "2027 dates not out yet", permanent: "always there" }[ev.date_status] || ev.date_status || "") + "</span>") +
       factRow("pin", "Where", ev.where ? t(c, ev.where) : "") + factRow("ticket", "Tickets", ev.ticket ? t(c, ev.ticket) : "") + "</dl></section>" : "";
-    var why = (c.why_popular ? "<section class=\"pl-sec pl-why\"><h4>" + icon("people") + "Why people rate it</h4><p>" + t(c, c.why_popular) + "</p></section>" : "") +
-      (c.why_go ? "<section class=\"pl-sec pl-why\"><h4>" + icon("star") + "Why it's worth a slot</h4><p>" + t(c, c.why_go) + "</p></section>" : "");
-    var todo = list(c.what_to_do).length ? "<section class=\"pl-sec\"><h4>" + icon("flag") + "What to do there</h4><ul>" + list(c.what_to_do).map(function (x) { return "<li>" + t(c, x) + "</li>"; }).join("") + "</ul></section>" : "";
-    var tips = list(c.tips).length ? "<section class=\"pl-sec\"><h4>" + icon("info") + "Tips</h4><ul>" + list(c.tips).map(function (x) { return "<li>" + t(c, x) + "</li>"; }).join("") + "</ul></section>" : "";
+    var popular = cardText(c, "why_popular"), reason = cardText(c, "why_go");
+    var activities = list(c.what_to_do).filter(function (x) { return contentVisible([x]); });
+    var advice = list(c.tips).filter(function (x) { return contentVisible([x]); });
+    var why = (popular ? "<section class=\"pl-sec pl-why\"><h4>" + icon("people") + "Why people rate it</h4><p>" + t(c, popular) + "</p></section>" : "") +
+      (reason ? "<section class=\"pl-sec pl-why\"><h4>" + icon("star") + "Why it's worth a slot</h4><p>" + t(c, reason) + "</p></section>" : "");
+    var todo = activities.length ? "<section class=\"pl-sec\"><h4>" + icon("flag") + "What to do there</h4><ul>" + activities.map(function (x) { return "<li>" + t(c, x) + "</li>"; }).join("") + "</ul></section>" : "";
+    var tips = advice.length ? "<section class=\"pl-sec\"><h4>" + icon("info") + "Tips</h4><ul>" + advice.map(function (x) { return "<li>" + t(c, x) + "</li>"; }).join("") + "</ul></section>" : "";
     var getting = (g.metro || g.car) ? "<section class=\"pl-sec pl-getting\"><h4>" + icon("route") + "Getting there</h4>" +
       (pick ? "<p class=\"pl-pick\">" + icon(pick.icon) + "<b>Best: " + esc(pick.label) + "</b>" + (g.why ? " " + t(c, g.why) : "") + "</p>" : "") +
       "<dl class=\"pl-facts\">" + factRow("train", "Metro", g.metro ? t(c, g.metro) : "") + factRow("car", "By car", g.car ? t(c, g.car) : "") + "</dl>" + map + "</section>" : (map ? "<section class=\"pl-sec\">" + map + "</section>" : "");
@@ -582,10 +667,10 @@
       "<div class=\"pl-dbody\">" +
         "<div class=\"pl-kicker\">" + icon(TYPES[c.type].icon) + "<span>" + esc(TYPES[c.type].label) + "</span><span class=\"pl-dot\"></span>" + icon(CITY_ICON[c.city]) + "<span>" + esc(P.cities[c.city].name) + "</span>" + (districtName(c) ? "<span class=\"pl-dot\"></span><span>" + t(c, districtName(c)) + "</span>" : "") + "</div>" +
         "<h2 id=\"pl-dtitle\">" + t(c, c.title) + zhTag(c.zh, c.city) + "</h2>" +
-        (c.hook ? "<p class=\"pl-dhook\">" + t(c, c.hook) + "</p>" : "") +
+        (hook ? "<p class=\"pl-dhook\">" + t(c, hook) + "</p>" : "") +
         "<div class=\"pl-tags\">" + priceLevel(c.price_level) + tagChips(c) + (c.confidence === "low" ? "<span class=\"pl-tag is-warn\">" + icon("warn") + "Thin evidence: check before going</span>" : "") + "</div>" +
         "<div class=\"pl-dactions\">" + addControls(c) +
-          "<button type=\"button\" class=\"btn quiet pl-heart" + (saved ? " is-on" : "") + "\" data-heart=\"" + esc(c.id) + "\" aria-pressed=\"" + saved + "\">" + icon("heart") + (saved ? "Saved" : "Save") + "</button></div>" +
+          favoriteButton(c, "btn quiet", true) + "</div>" +
         "<div class=\"pl-dcols\"><div class=\"pl-dmain\">" + why + todo + tips + hotelBlock + eventBlock + "</div>" +
           "<aside class=\"pl-dside\">" + facts + getting +
             (pairs ? "<section class=\"pl-sec\"><h4>" + icon("route") + "Pairs well with</h4><ul class=\"pl-plain\">" + pairs + "</ul></section>" : "") +
@@ -596,6 +681,7 @@
         "<p class=\"pl-kind pl-checked\">Researched " + esc(c.researched || "") + ". Hours and prices change: check before going.</p>" +
       "</div>";
     dlg.setAttribute("aria-labelledby", "pl-dtitle");
+    bindGallery(dlg.querySelector("[data-gallery]"));
     bindImages(dlg);
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
     dlg.scrollTop = 0;
@@ -654,7 +740,7 @@
   /* A slot is open when it is empty and not taken up by a day trip; a day trip also needs the afternoon. */
   function slotOpen(p, sid) {
     if (p.slots[sid]) return false;
-    var mid = byId[p.slots.midday];
+    var mid = visibleCard(p.slots.midday);
     return !(sid === "afternoon" && mid && mid.type === "trip");
   }
   function openFor(c, p) {
@@ -668,7 +754,7 @@
   }
   var lastDay = null;
   function quickAdd(id) {
-    var c = byId[id];
+    var c = visibleCard(id);
     if (!c) return;
     var days = tripDays().filter(function (d) { return d.city === c.city; });
     if (!days.length) { toast(P.cities[c.city].name + " is not on your route yet. Pick a route that includes it at the top."); return; }
@@ -720,7 +806,7 @@
       var p = dayPlan(d.city, d.i);
       lines.push("Day " + d.n + ", " + fmtDate(d.date) + (p.note ? ": " + p.note : ""));
       SLOTS.forEach(function (s) {
-        var c = byId[p.slots[s.id]];
+        var c = visibleCard(p.slots[s.id]);
         if (c) lines.push("  " + s.label + ": " + c.title + (c.zh ? " " + c.zh : "") + (districtName(c) ? " (" + districtName(c) + ")" : ""));
       });
       lines.push("");
@@ -889,19 +975,38 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drag) { onCancel(); } });
 
   /* ---------- events ---------- */
+  function updateFavorite(button) {
+    var id = button.getAttribute("data-heart");
+    if (!visibleCard(id)) return;
+    var index = state.saved.indexOf(id), saved = index < 0;
+    if (saved) state.saved.push(id);
+    else state.saved.splice(index, 1);
+    save(false);
+
+    var deck = document.getElementById("pl-deck");
+    var restoreFocus = deck.contains(button);
+    renderDeck(); bindImages(root);
+    var hearts = document.querySelectorAll('[data-heart="' + CSS.escape(id) + '"]');
+    hearts.forEach(function (heart) {
+      heart.classList.toggle("is-on", saved);
+      heart.setAttribute("aria-pressed", saved);
+    });
+    if (restoreFocus) {
+      var next = deck.querySelector('[data-heart="' + CSS.escape(id) + '"]') || deck.querySelector('[data-deck-view="favorites"]');
+      next.focus({ preventScroll: true });
+    }
+  }
   function onClick(e) {
     if (Date.now() - justDragged < 350) { e.preventDefault(); return; }
     var el;
     if ((el = e.target.closest("[data-close]"))) { closeDialog(el.closest("dialog")); return; }
-    if ((el = e.target.closest("[data-open]"))) { openDetail(el.getAttribute("data-open")); return; }
-    if ((el = e.target.closest("[data-heart]"))) {
-      var hid = el.getAttribute("data-heart"), at = state.saved.indexOf(hid);
-      if (at >= 0) state.saved.splice(at, 1); else state.saved.push(hid);
-      save(); renderDeck(); bindImages(root);
-      if (dlg && dlg.open && current && current.id === hid) openDetail(hid);
-      if (picker && picker.open) renderPicker();
+    if ((el = e.target.closest("[data-gallery-nav]"))) {
+      var galleryEl = el.closest("[data-gallery]"), track = galleryEl && galleryEl.querySelector(".pl-gallery-track");
+      if (track) track.scrollTo({ left: track.scrollLeft + (+el.getAttribute("data-gallery-nav") * track.clientWidth), behavior: "auto" });
       return;
     }
+    if ((el = e.target.closest("[data-open]"))) { openDetail(el.getAttribute("data-open")); return; }
+    if ((el = e.target.closest("[data-heart]"))) { updateFavorite(el); return; }
     if ((el = e.target.closest("[data-add]"))) { quickAdd(el.getAttribute("data-add")); return; }
     if ((el = e.target.closest("[data-choose]"))) {
       if (pickTarget) {
@@ -938,7 +1043,15 @@
     if ((el = e.target.closest("[data-day-clear]"))) { var dc = el.getAttribute("data-day-clear").split("|"); var dp = dayPlan(dc[0], +dc[1]); dp.slots = {}; save(); render(); return; }
     if ((el = e.target.closest("[data-deck-city]"))) { state.deckCity = el.getAttribute("data-deck-city"); state.deckTag = ""; save(); renderDeck(); bindImages(root); return; }
     if ((el = e.target.closest("[data-deck-type]"))) { state.deckType = el.getAttribute("data-deck-type"); save(); renderDeck(); bindImages(root); return; }
-    if ((el = e.target.closest("[data-deck-saved]"))) { state.deckSaved = !state.deckSaved; save(); renderDeck(); bindImages(root); return; }
+    if ((el = e.target.closest("[data-deck-view]"))) {
+      var view = el.getAttribute("data-deck-view"), favorites = view === "favorites";
+      if (state.deckSaved === favorites) return;
+      state.deckSaved = favorites;
+      state.deckType = state.deckTag = state.deckPrice = deckQ = "";
+      save(false); renderDeck(); bindImages(root);
+      root.querySelector('[data-deck-view="' + view + '"]').focus({ preventScroll: true });
+      return;
+    }
     if ((el = e.target.closest("[data-leg-days]"))) {
       var ld = el.getAttribute("data-leg-days").split(":"), leg = state.legs[+ld[0]];
       leg.days = Math.max(1, Math.min(21, leg.days + (+ld[1])));
@@ -991,12 +1104,12 @@
       else if (act === "reset") { ask("Start over? This clears every day in this browser. Save a plan file first if you want to keep it.", "Clear the plan", function () { var keepSaved = state.saved; state = defaults(); state.saved = keepSaved; save(); render(); }); }
       else if (act === "confirm-yes") { var fn = pendingYes; pendingYes = null; closeDialog(io); if (fn) fn(); }
       else if (act === "import-paste") { var msg = importText(document.getElementById("pl-paste").value); if (msg) document.getElementById("pl-io-msg").textContent = msg; }
-      else if (act === "add-leg") { var used = state.legs.map(function (l) { return l.city; }); var next = CITY_KEYS.filter(function (k) { return used.indexOf(k) < 0; })[0] || CITY_KEYS[0]; state.legs.push({ city: next, days: 4, who: "" }); save(); render(); }
+      else if (act === "add-leg") { var used = state.legs.map(function (l) { return l.city; }); var next = availableCities().filter(function (k) { return used.indexOf(k) < 0; })[0] || availableCities()[0]; state.legs.push({ city: next, days: 4, who: "" }); save(); render(); }
       else if (act === "drop-leg") { state.legs.pop(); save(); render(); }
     }
   }
   document.addEventListener("click", function (e) {
-    if (!root.contains(e.target) && !(dlg && dlg.contains(e.target)) && !(picker && picker.contains(e.target)) && !(io && io.contains(e.target)) && !e.target.closest("#pl-toast")) return;
+    if (!root.contains(e.target) && !(dlg && dlg.contains(e.target)) && !(picker && picker.contains(e.target)) && !(io && io.contains(e.target)) && !e.target.closest("#pl-toast, [data-heart]")) return;
     onClick(e);
   });
   [dlg, picker, io].forEach(function (d) {
@@ -1011,6 +1124,7 @@
       if (el.value !== "custom") state.legs = freshLegs(el.value);
       if (state.legs.map(function (l) { return l.city; }).indexOf(state.deckCity) < 0) state.deckCity = state.legs[0].city;
       save(); render();
+      if (Picks && isPath(el.value)) Picks.setPath(el.value);   // the Start page and the city pages follow
     } else if (el.id === "pl-start") {
       if (/^\d{4}-\d{2}-\d{2}$/.test(el.value)) { state.start = el.value; save(); render(); }
     } else if (el.hasAttribute("data-leg-city")) {
@@ -1067,20 +1181,24 @@
     add: quickAdd,
     closedNote: closedNote,
     setBase: function (city, id) {
-      if (!byId[id] || !P.cities[city]) return;
+      if (!visibleCard(id) || !P.cities[city] || !showCity(city)) return;
       state.base[city] = id; save(); render();
       toast("Distances in " + P.cities[city].name + " now start from " + byId[id].title + ".");
     },
     base: function (city) { return state.base[city] || null; },
     isSaved: function (id) { return state.saved.indexOf(id) >= 0; },
+    favoriteButton: favoriteButton,
     inPlan: function (id) {
       return Object.keys(state.plans).some(function (city) {
         return state.plans[city].some(function (d) { return Object.keys(d.slots).some(function (k) { return d.slots[k] === id; }); });
       });
     },
     find: function (city, q, type) {
+      if (!showCity(city)) return;
       if (P.cities[city]) state.deckCity = city;
       deckQ = q || ""; state.deckType = TYPES[type] ? type : "";
+      state.deckSaved = false;
+      state.deckTag = state.deckPrice = "";
       save(); renderDeck(); bindImages(root);
     }
   };

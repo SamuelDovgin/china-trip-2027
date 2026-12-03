@@ -35,7 +35,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--top-h, 3.4rem) + 2rem); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--step-0)/1.55 var(--font-body); }
 img, svg { max-width: 100%; }
 a { color: var(--link); text-underline-offset: 2px; }
@@ -79,13 +79,36 @@ li + li { margin-top: 0.3rem; }
 .view-head { display: grid; gap: 0.6rem; margin-bottom: 1.75rem; }
 .view-head p { max-width: 68ch; color: var(--muted); font-size: var(--step-1); }
 section + section { margin-top: 2.75rem; }
+section.view + section.view { margin-top: 0; } /* every tab starts at the same height, not only the first */
 .section-head { display: grid; gap: 0.35rem; margin-bottom: 1rem; }
 .section-head p { color: var(--muted); max-width: 68ch; }
+/* blocks that follow cards or tables need air of their own when no stack gap separates them */
+section > .grid + .srcs, section > .scroll-x + .srcs, section > .scroll-x + p.small { margin-top: 0.6rem; }
+section > .note + :not(.srcs) { margin-top: 0.9rem; }
 
-.facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; padding: 0.9rem 0; border-block: 1px solid var(--line); }
-.facts div { display: grid; gap: 0.1rem; }
+/* fact lists sit in even columns, so the rows line up instead of wrapping raggedly */
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: 0.9rem 1.75rem; margin: 0; padding: 0.9rem 0; border-block: 1px solid var(--line); }
+@media (min-width: 960px) { .facts:has(> div:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.facts div { display: grid; gap: 0.1rem; align-content: start; }
 .facts dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 0; font-weight: 600; }
+/* Text that follows the path picked on the Start page (app.js applyPath): a hidden row or note stays hidden. */
+.facts > div[hidden], [data-path-only][hidden], [data-stay-city][hidden] { display: none !important; }
+[data-hide-hong-kong] [data-hong-kong] { display: none !important; }
+.settings-panel { max-width: 36rem; }
+.settings-panel label { display: inline-flex; align-items: center; gap: .65rem; cursor: pointer; }
+.settings-panel input {
+  appearance: none; width: 2.5rem; height: 1.45rem; margin: 0; border: 1px solid var(--muted);
+  border-radius: 999px; background: var(--muted); cursor: pointer;
+}
+.settings-panel input::before {
+  content: ""; display: block; width: 1rem; height: 1rem; margin: .16rem;
+  border-radius: 50%; background: white;
+}
+.settings-panel input:checked { background: var(--seal); border-color: var(--seal); }
+.settings-panel input:checked::before { margin-left: 1.18rem; }
+.settings-panel input:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+.settings-panel p { margin-bottom: 0; }
 
 .grid { display: grid; gap: 1rem; }
 .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
@@ -152,7 +175,8 @@ section + section { margin-top: 2.75rem; }
 .opts { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
 .opt { position: relative; display: block; cursor: pointer; min-width: 0; }
 .opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.opt-body { display: grid; gap: 0.3rem; align-content: start; height: 100%; padding: 0.75rem 0.85rem 0.8rem 2.3rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); position: relative; }
+.opt-body { display: flex; flex-direction: column; gap: 0.3rem; height: 100%; padding: 0.75rem 0.85rem 0.8rem 2.3rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); position: relative; }
+.opt-cost { margin-top: auto; padding-top: 0.15rem; } /* the price line sits on one baseline across a row of options */
 .opt-body::before { content: ""; position: absolute; left: 0.8rem; top: 0.85rem; width: 0.95rem; height: 0.95rem; border-radius: 50%; border: 2px solid var(--muted); background: var(--surface); }
 .opt input:checked + .opt-body { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .opt input:checked + .opt-body::before { border-color: var(--ink); background: radial-gradient(circle, var(--ink) 0 45%, var(--surface) 50%); }
@@ -197,7 +221,7 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
 .day-no span { font-size: 0.72rem; color: var(--muted); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
 .day-main { padding: 1rem 1.1rem; display: grid; gap: 0.85rem; min-width: 0; }
 .day-main h3 { font-size: var(--step-1); }
-.day-cols { display: grid; gap: 0.85rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.day-cols { display: grid; gap: 0.85rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); } /* auto-fill: a two-column day lines up with the three-column days */
 .day-cols > div { display: grid; gap: 0.25rem; align-content: start; min-width: 0; }
 .day-cols p { font-size: var(--step--1); }
 @media (max-width: 560px) { .day { grid-template-columns: 1fr; } .day-no { border-right: 0; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 0.6rem; padding: 0.7rem 1rem; } }
@@ -233,6 +257,21 @@ details > div { padding: 0 0.95rem 0.95rem; display: grid; gap: 0.6rem; }
 .filter input, .filter select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.5rem 0.7rem; min-width: 0; }
 .filter input { flex: 1 1 16rem; }
 .count { color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+/* the archive path wraps in a readable column instead of a thin ribbon of letters */
+#src-rows td:last-child { min-width: 17rem; }
+@media (max-width: 640px) {
+  .filter input, .filter select { flex: 1 1 100%; }
+  /* saved pages and prices become one block per row on a phone, so nothing hides off to the side */
+  #pages .tbl.wide, #prices .tbl.wide { min-width: 0; }
+  #pages thead, #prices thead { display: none; }
+  #pages .tbl, #pages .tbl tbody, #pages .tbl tr, #pages .tbl td, #prices .tbl, #prices .tbl tbody, #prices .tbl tr, #prices .tbl td { display: block; }
+  #pages .tbl tr, #prices .tbl tr { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); }
+  #pages .tbl td, #prices .tbl td { padding: 0.12rem 0; border: 0; min-width: 0; white-space: normal !important; text-align: left; }
+  #pages .tbl tr:hover td, #prices .tbl tr:hover td { background: none; }
+  #src-rows td:last-child { min-width: 0; }
+  #price-rows td:nth-child(2), #price-rows td:nth-child(3) { display: inline; margin-right: 0.35rem; font-weight: 600; }
+  #price-rows td:nth-child(3) { font-weight: 400; color: var(--muted); }
+}
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; background: var(--wash); padding: 0.08em 0.35em; border-radius: 3px; overflow-wrap: anywhere; }
 
 footer.foot { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: var(--step--1); }
@@ -244,6 +283,10 @@ footer.foot { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; c
 .brief .tbl th, .brief .tbl td { padding: 0.35rem 0.5rem 0.35rem 0; }
 .brief-cols { display: grid; gap: 1.1rem 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .brief > *, .brief-cols > * { min-width: 0; }
+@media screen {
+  .brief h3 { margin-bottom: 0.45rem; }
+  .brief .tbl th:first-child, .brief .tbl td:first-child { padding-left: 0.5rem; }
+}
 @media (max-width: 640px) { .brief { padding: 1rem 0.9rem; } }
 @media (prefers-reduced-motion: no-preference) { .opt-body, .tabs a { transition: border-color 0.15s, box-shadow 0.15s, color 0.15s; } }
 
@@ -301,12 +344,12 @@ footer.foot { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; c
 .tier-badge { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: var(--radius); background: var(--c); color: var(--surface); font: 700 2rem/1 var(--font-display); }
 .tier-label { font-size: 0.7rem; font-weight: 600; line-height: 1.25; color: var(--muted); }
 .tier-cards { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
-.dcard { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius); padding: 0.85rem 1rem 0.7rem; display: grid; gap: 0.5rem; align-content: start; }
+.dcard { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius); padding: 0.85rem 1rem 0.7rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .dcard h4 { display: grid; gap: 0.1rem; }
 .dcard .dc-then { font: 600 var(--step-0)/1.3 var(--font-body); color: var(--muted); }
 .dcard .dc-link { font-size: var(--step--1); font-weight: 600; color: var(--ink); }
 .dcard .dc-day { font-size: var(--step--1); }
-.dcard details { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; margin-top: 0.15rem; }
+.dcard details { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; margin-top: auto; } /* "more" toggles line up along the bottom of a row */
 .dcard details > summary { padding: 0.45rem 0 0.1rem; font-size: var(--step--1); color: var(--link); }
 .dcard dl { margin: 0.35rem 0 0.2rem; display: grid; gap: 0.55rem; font-size: var(--step--1); }
 .dcard dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }

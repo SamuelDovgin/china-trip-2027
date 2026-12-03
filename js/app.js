@@ -1,7 +1,7 @@
 /* Trip hub behaviour: view routing, paths, decision picks, cost board, itinerary, district map, sources. */
 (function () {
   "use strict";
-  var T = window.TRIP, M = window.TripModel;
+  var T = window.TRIP, M = window.TripModel, Settings = window.TripSettings;
   var KEY = "china27-picks-v1";
   var $ = function (id) { return document.getElementById(id); };
 
@@ -19,6 +19,12 @@
     if (saved) state = M.clean(saved);
   } catch (e) { /* storage unavailable: defaults are fine */ }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+  function loadPicks(picks) {
+    state = picks;
+    save();
+    renderDecisions();
+    refresh();
+  }
 
   /* ---------- paths ---------- */
   /* Flights and the train are dashed stretches with a floor width (site.css) so their labels stay readable.
@@ -43,14 +49,14 @@
   }
 
   function renderPaths() {
-    $("paths").innerHTML = T.paths.map(function (p) {
+    $("paths").innerHTML = T.paths.filter(function (p) { return Settings.showPath(p.id); }).map(function (p) {
       var a = shape(p.short), b = shape(p.long);
       var most = { nights: Math.max(a.nights, b.nights), trains: Math.max(a.trains, b.trains) };
       var r = M.compute(Object.assign({}, state, { path: p.id }));
       var li = function (x) { return "<li>" + esc(x) + "</li>"; };
       return "<article class=\"path" + (state.path === p.id ? " is-picked" : "") + "\" id=\"path-" + p.id + "\" style=\"--c: var(--" + p.line + ")\">" +
         "<div class=\"path-head\"><span class=\"line-badge\">" + esc(p.id) + "</span><h3>" + esc(p.name) + "</h3>" +
-        (p.pick ? "<span class=\"chip pick\">Our pick</span>" : "") + (p.tag ? "<span class=\"chip\">" + esc(p.tag) + "</span>" : "") + "</div>" +
+        (p.id === M.defaults().path ? "<span class=\"chip pick\">Our pick</span>" : "") + (p.tag ? "<span class=\"chip\">" + esc(p.tag) + "</span>" : "") + "</div>" +
         "<p style=\"max-width:72ch\">" + esc(p.blurb) + "</p>" +
         "<div class=\"track\"><div class=\"track-row\"><div class=\"track-who\">" + esc(T.group.shortLabel) + "</div><div class=\"rail\">" + rail(p.short, most) + "</div></div>" +
         "<div class=\"track-row\"><div class=\"track-who\">" + esc(T.group.longLabel) + "</div><div class=\"rail\">" + rail(p.long, most) + "</div></div></div>" +
@@ -63,14 +69,149 @@
     }).join("");
   }
 
+  /* ---------- the picked path on the city pages ---------- */
+  /* The Beijing, Shanghai and Hong Kong pages follow the path picked above, worked out from T.paths:
+       dl.facts[data-stay-city=key]   its dd[data-stay] rows: who, nights, move, rooms (rooms may carry data-rate)
+       [data-stay-eyebrow=key]        the start of the page's eyebrow line
+       [data-stay-when=key]           a sentence on when the group is in the city
+       [data-stay-dates="key win"]    the days in the city in one date window (mar, apr, may)
+       [data-path-only="A B"]         shown on those paths only; [data-path-id] gets the picked path's letter
+     Night 0 is the Saturday the group lands; each leg of a path says how many nights a city gets. */
+  var WEEKDAY = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  var NUMBER = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"];
+  var CITY_NAME = { beijing: "Beijing", shanghai: "Shanghai", hong_kong: "Hong Kong" };
+  var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function num(n) { return NUMBER[n] || String(n); }
+  function wd(night) { return WEEKDAY[night % 7]; }
+  function byWay(via) { return via === "train" ? "train" : "train or flight"; }
+  function pathOf(id) { return T.paths.filter(function (p) { return p.id === id; })[0] || T.paths[0]; }
+  function stops(legs) {
+    var out = [], night = 0, via = "";
+    legs.forEach(function (l) {
+      if (l.move) { via = l.move; return; }
+      var s = { city: l.city, nights: l.nights, from: night, to: night + l.nights, via: via, prev: out[out.length - 1] || null, next: null };
+      if (s.prev) s.prev.next = s;
+      out.push(s);
+      night = s.to; via = "";
+    });
+    return out;
+  }
+  /* One city on path p, or null when the path skips it. kind: "all" (all six, the same nights), "split" (all six
+     arrive and the two stay on after the four fly home) or "two" (only the two come). */
+  function stayIn(p, key) {
+    var name = CITY_NAME[key] || key;
+    var find = function (legs) { return stops(legs).filter(function (s) { return s.city === name; })[0] || null; };
+    var four = find(p.short), two = find(p.long);
+    if (!two) return null;
+    return { four: four, two: two, kind: !four ? "two" : four.to === two.to ? "all" : "split" };
+  }
+  function onward(t) { return t.next.via === "train" ? "take the train to " + t.next.city : "go on to " + t.next.city + " by train or plane"; }
+  var STAY = {
+    who: function (st) { return st.kind === "all" ? "All six" : st.kind === "split" ? "All six, then the two" : T.group.longLabel; },
+    nights: function (st) {
+      var t = st.two;
+      if (st.kind === "all") return t.nights + ", " + wd(t.from) + " to " + wd(t.to);
+      if (st.kind === "split") return st.four.nights + " for the four, " + t.nights + " for the two";
+      return t.nights + ", after " + t.prev.nights + " in " + t.prev.city;
+    },
+    move: function (st) {
+      var t = st.two, arrive = t.prev ? cap(byWay(t.via)) + " from " + t.prev.city : "Fly in";
+      if (st.kind === "split") return arrive + " on " + wd(t.from) + "; the four fly home on " + wd(st.four.to) + ", the two on the " + wd(t.to) + " after";
+      if (st.kind === "all" && t.next) return arrive + "; " + (st.four.next ? "all six take the " + byWay(t.next.via) + " to " + t.next.city + " on " + wd(t.to) : "the four fly home, the two " + onward(t));
+      return arrive + (t.next ? ", then the " + byWay(t.next.via) + " to " + t.next.city : ", fly home from " + t.city);
+    },
+    rooms: function (st) {
+      var all = cap(num((T.group.short + T.group.long) / 2)), two = num(T.group.long / 2);
+      return st.kind === "all" ? all + " twin rooms" : st.kind === "split" ? all + " twin rooms, then " + two : cap(two) + " twin room";
+    }
+  };
+  function eyebrowText(st, p) {
+    var t = st.two, head = "Path " + p.id + " · ";
+    if (st.kind === "all") return head + num(t.nights) + " nights for all six" + (st.four.next ? ", then " + t.next.city : "");
+    if (st.kind === "split") return head + num(st.four.nights) + " nights for all six, " + num(t.nights) + " for the two";
+    return head + num(t.nights) + " nights for the two staying on";
+  }
+  function whenText(st) {
+    var t = st.two, came = t.prev ? " on the " + wd(t.from) + " " + byWay(t.via) + " after " + num(t.prev.nights) + " nights in " + t.prev.city : " on a Saturday";
+    if (st.kind === "two") return "The two arrive" + came + " and fly home the next " + wd(t.to);
+    if (st.kind === "split") return "All six arrive" + came + "; the four fly home on the " + wd(st.four.to) + " and the two on the " + wd(t.to) + " after";
+    var stay = "All six " + (t.prev ? "arrive" : "land") + came + " and stay " + num(t.nights) + " nights";
+    if (!t.next) return stay;
+    return stay + (st.four.next ? ", then all six " + onward(t) : "; the four fly home on the " + wd(t.to) + ", when the two " + onward(t));
+  }
+  function landOf(win) {
+    var d = T.decisions.filter(function (x) { return x.id === "dates"; })[0], o = d && d.options.filter(function (x) { return x.id === win; })[0];
+    return o && o.land;
+  }
+  function dayAfter(land, n) { var d = new Date(land + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d; }
+  function dayText(d, month) { return DOW[d.getUTCDay()] + " " + d.getUTCDate() + (month ? " " + MON[d.getUTCMonth()] : ""); }
+  function datesText(st, land) {
+    var t = st.two, a = dayAfter(land, t.from), b = dayAfter(land, st.kind === "split" ? st.four.to : t.to);
+    var out = dayText(a, a.getUTCMonth() !== b.getUTCMonth()) + " to " + dayText(b, true);
+    return st.kind === "split" ? out + "; the two to " + dayText(dayAfter(land, t.to), true) : out;
+  }
+  /* A city the picked path skips shows the first path that has it, and says so. */
+  function applyPath(notify) {
+    var p = pathOf(state.path), visible = Settings.showPath(p.id);
+    each("[data-stay-city], [data-stay-eyebrow], [data-stay-when], [data-stay-dates]", function (el) { el.hidden = !visible; });
+    each("[data-path-only]", function (el) { el.hidden = !visible || el.getAttribute("data-path-only").split(/\s+/).indexOf(p.id) < 0; });
+    each("[data-path-id]", function (el) { el.textContent = visible ? p.id : ""; });
+    each("dl.facts[data-stay-city]", function (dl) {
+      var st = stayIn(p, dl.getAttribute("data-stay-city"));
+      each("dd[data-stay]", function (dd) {
+        var k = dd.getAttribute("data-stay"), row = dd.parentNode;
+        row.hidden = !st && k !== "who";
+        if (!st) { if (k === "who") dd.textContent = "No one on path " + p.id; return; }
+        var rate = dd.getAttribute("data-rate");
+        dd.textContent = STAY[k](st) + (k === "rooms" && rate ? ", " + rate + (st.kind === "two" ? "" : " each") : "");
+      }, dl);
+    });
+    each("[data-stay-eyebrow]", function (el) {
+      var st = stayIn(p, el.getAttribute("data-stay-eyebrow"));
+      el.textContent = st ? eyebrowText(st, p) : "Not on path " + p.id + " · shown for comparison";
+    });
+    each("[data-stay-when]", function (el) {
+      var key = el.getAttribute("data-stay-when"), st = stayIn(p, key);
+      if (st) { el.textContent = whenText(st); return; }
+      var alt = T.paths.filter(function (x) { return stayIn(x, key); })[0];
+      el.textContent = (CITY_NAME[key] || key) + " is not on path " + p.id + "." + (alt ? " The dates below are path " + alt.id + "'s: " + whenText(stayIn(alt, key)).replace(/^\w/, function (c) { return c.toLowerCase(); }) : "");
+    });
+    each("[data-stay-dates]", function (el) {
+      var arg = el.getAttribute("data-stay-dates").split(" "), land = landOf(arg[1]);
+      var st = stayIn(p, arg[0]) || T.paths.map(function (x) { return stayIn(x, arg[0]); }).filter(Boolean)[0];
+      if (st && land) el.textContent = datesText(st, land);
+    });
+    if (!notify) return;
+    try { document.dispatchEvent(new CustomEvent("trip:path", { detail: { path: p.id, land: landOf(state.dates) } })); } catch (e) { /* very old browsers: no hook */ }
+  }
+  /* The planner reads and sets the path through this. */
+  function setPath(id) {
+    if (!Settings.showPath(id) || !T.paths.some(function (p) { return p.id === id; }) || state.path === id) return;
+    state.path = id;
+    save();
+    var input = $("pick-path-" + id);
+    if (input) input.checked = true;
+    refresh();
+  }
+  window.TripPicks = {
+    get: function () { return Object.assign({}, state); },
+    land: function () { return landOf(state.dates); },
+    lands: function () { return ["mar", "apr", "may"].map(landOf).filter(Boolean); },
+    setPath: setPath
+  };
+
   /* ---------- decisions ---------- */
   function renderDecisions() {
+    var rec = M.defaults();
     $("decisions").innerHTML = T.decisions.map(function (d, i) {
-      var opts = d.options.map(function (o) {
+      var opts = d.options.filter(function (o) { return d.id !== "path" || Settings.showPath(o.id); }).map(function (o) {
         var id = "pick-" + d.id + "-" + o.id;
+        var note = Settings.hidden() ? o.mainlandNote || Settings.text(o.note) : o.note;
         return "<label class=\"opt\" for=\"" + id + "\"><input type=\"radio\" name=\"pick-" + d.id + "\" id=\"" + id + "\" value=\"" + esc(o.id) + "\"" +
           (state[d.id] === o.id ? " checked" : "") + "><span class=\"opt-body\"><span class=\"opt-title\">" + esc(o.title) +
-          (o.rec ? " <span class=\"chip pick\">Our pick</span>" : "") + "</span><span class=\"opt-note\">" + esc(o.note) + "</span>" +
+          (rec[d.id] === o.id ? " <span class=\"chip pick\">Our pick</span>" : "") + "</span><span class=\"opt-note\">" + esc(note) + "</span>" +
           "<span class=\"opt-cost\" data-cost=\"" + esc(d.id) + "|" + esc(o.id) + "\"></span></span></label>";
       }).join("");
       return "<div class=\"decision\" id=\"decide-" + esc(d.id) + "\"><div class=\"station\">" + (i + 1) + "</div><div class=\"decision-body\">" +
@@ -84,6 +225,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-cost]"), function (el) {
       var parts = el.getAttribute("data-cost").split("|"), alt = {};
       alt[parts[0]] = parts[1];
+      if (!Settings.showPath(state.path)) { el.textContent = ""; return; }
       var diff = M.compute(Object.assign({}, state, alt)).total - base;
       if (state[parts[0]] === parts[1]) el.textContent = "Selected";
       else if (Math.abs(diff) < 25) el.textContent = "About the same cost";
@@ -95,6 +237,10 @@
   /* ---------- cost board ---------- */
   var BAR = ["l2", "l1", "l6", "l4", "l5", "l10"];
   function renderBoard() {
+    if (!Settings.showPath(state.path)) {
+      $("board").innerHTML = "<p>Choose a visible route to see its estimate.</p>";
+      return;
+    }
     var r = M.compute(state);
     var segs = M.LINES.map(function (l, i) {
       return "<i style=\"width:" + (100 * r.group[l[0]] / (r.total - r.nycDelta)).toFixed(2) + "%;background:var(--" + BAR[i] + ")\" title=\"" + esc(l[1]) + "\"></i>";
@@ -284,6 +430,12 @@
   /* ---------- sources and prices ---------- */
   var local = location.protocol === "file:";
   var STEP = 100, srcLimit = STEP, priceLimit = STEP;
+  function sourceVisible(r) {
+    return Settings.showContent([r.title, r.domain, r.url, r.dir, r.topics]);
+  }
+  function priceVisible(r) {
+    return Settings.showContent([r.topic, r.currency, r.item, r.vendor, r.basis, r.notes, r.source_url]);
+  }
   function moreButton(name, shown, total) {
     var b = document.querySelector("[data-more=\"" + name + "\"]");
     if (!b) return;
@@ -294,10 +446,11 @@
     var S = window.TRIP_SOURCES;
     if (!S || !$("src-rows")) return;
     var q = $("src-q").value.trim().toLowerCase(), t = $("src-topic").value;
-    var hit = S.rows.filter(function (r) {
+    var all = S.rows.filter(sourceVisible);
+    var hit = all.filter(function (r) {
       return (!t || r.topics.indexOf(t) >= 0) && (!q || (r.title + " " + r.domain + " " + r.url).toLowerCase().indexOf(q) >= 0);
     });
-    $("src-count").textContent = hit.length + " of " + S.rows.length + " pages";
+    $("src-count").textContent = hit.length + " of " + all.length + " pages";
     moreButton("src", Math.min(srcLimit, hit.length), hit.length);
     $("src-rows").innerHTML = hit.slice(0, srcLimit).map(function (r) {
       var dates = (r.published ? " &middot; published " + esc(r.published) : "") + (r.modified ? " &middot; updated " + esc(r.modified) : "");
@@ -312,10 +465,11 @@
     var P = window.TRIP_PRICES;
     if (!P || !$("price-rows")) return;
     var q = $("price-q").value.trim().toLowerCase(), c = $("price-cat").value;
-    var hit = P.filter(function (r) {
+    var all = P.filter(priceVisible);
+    var hit = all.filter(function (r) {
       return (!c || r.category === c) && (!q || (r.item + " " + r.vendor + " " + r.basis + " " + r.notes).toLowerCase().indexOf(q) >= 0);
     });
-    $("price-count").textContent = hit.length + " of " + P.length + " price points";
+    $("price-count").textContent = hit.length + " of " + all.length + " price points";
     moreButton("price", Math.min(priceLimit, hit.length), hit.length);
     $("price-rows").innerHTML = hit.slice(0, priceLimit).map(function (r) {
       var n = parseFloat(String(r.price).replace(/[^0-9.\-]/g, ""));
@@ -328,39 +482,36 @@
   function renderBlocked() {
     var S = window.TRIP_SOURCES, box = $("blocked-note");
     if (!S || !S.failed || !box) return;
-    var F = S.failed, n = F.rows.length;
-    var refused = F.rows.filter(function (r) { return r.reason === "refused automated visits"; }).length;
-    box.innerHTML = "<p>The capture tool could not save " + F.tried + " pages. Most sites refused automated visits; a few pages had moved, timed out or would not connect. " +
-      F.later + " of them were later opened in an ordinary browser and saved as text.</p>" +
+    var F = S.failed, rows = F.rows.filter(sourceVisible), n = rows.length;
+    var refused = rows.filter(function (r) { return r.reason === "refused automated visits"; }).length;
+    box.innerHTML = (Settings.hidden() ? "" : "<p>The capture tool could not save " + F.tried + " pages. Most sites refused automated visits; a few pages had moved, timed out or would not connect. " +
+      F.later + " of them were later opened in an ordinary browser and saved as text.</p>") +
       "<p>Every link on this hub has a saved copy. Where one of the other " + n + " pages mattered, another source was used.</p>" +
       "<details class=\"blocked-list\"><summary>The " + n + " unsaved pages (" + refused + " refused)</summary><ul>" +
-      F.rows.map(function (r) {
+      rows.map(function (r) {
         return "<li><a href=\"" + esc(r.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r.domain) + "</a> <span class=\"muted\">" + esc(r.reason) + ", " + esc(r.date) + "</span></li>";
       }).join("") + "</ul></details>";
   }
-  function setupFilters() {
+  function filterOptions(el, first, keys, label) {
+    var selected = el.value;
+    el.innerHTML = "<option value=\"\">" + first + "</option>" + keys.map(function (key) {
+      return "<option value=\"" + esc(key) + "\">" + esc(label(key)) + "</option>";
+    }).join("");
+    if (keys.indexOf(selected) >= 0) el.value = selected;
+  }
+  function renderFilters() {
     var S = window.TRIP_SOURCES, P = window.TRIP_PRICES;
     if (S && $("src-topic")) {
-      var topics = {};
-      S.rows.forEach(function (r) { r.topics.forEach(function (t) { topics[t] = 1; }); });
-      $("src-topic").innerHTML = "<option value=\"\">All topics</option>" + Object.keys(topics).sort().map(function (t) {
-        return "<option value=\"" + esc(t) + "\">" + esc(S.labels[t] || t) + "</option>";
-      }).join("");
-      var resetSrc = function () { srcLimit = STEP; renderSources(); };
-      $("src-q").addEventListener("input", resetSrc);
-      $("src-topic").addEventListener("change", resetSrc);
-      Array.prototype.forEach.call(document.querySelectorAll("[data-source-count]"), function (el) { el.textContent = S.rows.length; });
+      var rows = S.rows.filter(sourceVisible), topics = {};
+      rows.forEach(function (r) { r.topics.forEach(function (t) { topics[t] = 1; }); });
+      filterOptions($("src-topic"), "All topics", Object.keys(topics).sort(), function (t) { return S.labels[t] || t; });
+      each("[data-source-count]", function (el) { el.textContent = rows.length; });
     }
     if (P && $("price-cat")) {
-      var cats = {};
-      P.forEach(function (r) { if (r.category) cats[r.category] = 1; });
-      $("price-cat").innerHTML = "<option value=\"\">All categories</option>" + Object.keys(cats).sort().map(function (c) {
-        return "<option value=\"" + esc(c) + "\">" + esc(c.replace(/_/g, " ")) + "</option>";
-      }).join("");
-      var resetPrice = function () { priceLimit = STEP; renderPrices(); };
-      $("price-q").addEventListener("input", resetPrice);
-      $("price-cat").addEventListener("change", resetPrice);
-      Array.prototype.forEach.call(document.querySelectorAll("[data-price-count]"), function (el) { el.textContent = P.length; });
+      var prices = P.filter(priceVisible), cats = {};
+      prices.forEach(function (r) { if (r.category) cats[r.category] = 1; });
+      filterOptions($("price-cat"), "All categories", Object.keys(cats).sort(), function (c) { return c.replace(/_/g, " "); });
+      each("[data-price-count]", function (el) { el.textContent = prices.length; });
     }
   }
 
@@ -378,6 +529,10 @@
     var id = (location.hash || "").replace(/^#/, "");
     var target = id ? $(id) : null;
     var view = target ? (target.classList.contains("view") ? target : target.closest(".view")) : null;
+    if (Settings.hidden() && (id === "path-E" || (target && target.closest("#hongkong, [data-hong-kong]")))) {
+      view = null;
+      history.replaceState(null, "", "#start");
+    }
     if (!view) { view = views[0]; target = null; }
     views.forEach(function (v) { v.hidden = v !== view; });
     Array.prototype.forEach.call(document.querySelectorAll(".tabs a"), function (a) {
@@ -391,7 +546,8 @@
     }
   }
 
-  function refresh() {
+  function refresh(notify) {
+    applyPath(notify !== false);
     renderPaths();
     renderBoard();
     updateDeltas();
@@ -402,6 +558,7 @@
   document.addEventListener("change", function (e) {
     var m = e.target && e.target.name && e.target.name.match(/^pick-(.+)$/);
     if (!m) return;
+    if (m[1] === "path") { setPath(e.target.value); return; }
     state[m[1]] = e.target.value;
     save();
     refresh();
@@ -414,19 +571,9 @@
       return;
     }
     var b = e.target.closest && e.target.closest("[data-path]");
-    if (b) {
-      state.path = b.getAttribute("data-path");
-      save();
-      var input = $("pick-path-" + state.path);
-      if (input) input.checked = true;
-      refresh();
-      return;
-    }
+    if (b) { setPath(b.getAttribute("data-path")); return; }
     if (e.target.closest && e.target.closest("[data-reset]")) {
-      state = M.defaults();
-      save();
-      renderDecisions();
-      refresh();
+      loadPicks(M.defaults());
       return;
     }
     /* Budget page: load one scenario's picks (our picks plus the scenario's changes) into the Start page. */
@@ -434,10 +581,7 @@
     if (sc) {
       var scen = T.scenarios[+sc.getAttribute("data-scenario")];
       if (!scen) return;
-      state = M.clean(Object.assign(M.defaults(), scen.picks));
-      save();
-      renderDecisions();
-      refresh();
+      loadPicks(M.clean(Object.assign(M.defaults(), scen.picks)));
     }
   });
   window.addEventListener("hashchange", function () { route(true); });
@@ -446,15 +590,33 @@
   /* Links into the project folder only work when the hub is opened from disk. */
   Array.prototype.forEach.call(document.querySelectorAll("[data-local-only]"), function (el) { el.hidden = !local; });
 
-  renderDecisions();
+  var toggle = $("hide-hong-kong");
+  if (toggle) toggle.addEventListener("change", function () { Settings.setHidden(toggle.checked); });
+  function showSettings() {
+    document.documentElement.toggleAttribute("data-hide-hong-kong", Settings.hidden());
+    if (toggle) toggle.checked = Settings.hidden();
+    renderDecisions();
+    renderFilters();
+    renderSources();
+    renderPrices();
+    renderBlocked();
+    refresh(false);
+    route(false);
+  }
+  document.addEventListener("trip:settings", showSettings);
+
   renderDays();
   renderDayCards();
   renderMaps();
-  setupFilters();
-  renderSources();
-  renderPrices();
-  renderBlocked();
-  refresh();
+  if ($("src-q")) {
+    $("src-q").addEventListener("input", function () { srcLimit = STEP; renderSources(); });
+    $("src-topic").addEventListener("change", function () { srcLimit = STEP; renderSources(); });
+  }
+  if ($("price-q")) {
+    $("price-q").addEventListener("input", function () { priceLimit = STEP; renderPrices(); });
+    $("price-cat").addEventListener("change", function () { priceLimit = STEP; renderPrices(); });
+  }
+  showSettings();
   route(!!location.hash);
   /* The tabs widen once the web fonts arrive, which can push the current tab out of view again. */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealTab);

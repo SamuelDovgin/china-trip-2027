@@ -1,15 +1,18 @@
 /* Getting ready view (#ready). Built only from the tokens in site.css,
    so it follows the light and dark themes. Everything is scoped to #ready. */
 
-#ready .r-toc { margin-top: 0.35rem; }
+/* the same "on this page" pills as the other views */
+#ready .r-toc { margin-top: 0.2rem; gap: 0.4rem; }
 #ready .r-toc .chip {
-  font-size: 0.78rem;
-  padding: 0.22rem 0.7rem;
-  color: var(--link);
+  font-size: var(--step--1);
+  letter-spacing: 0;
+  padding: 0.3rem 0.75rem;
+  color: var(--ink);
   background: var(--surface);
+  text-decoration: none;
   white-space: normal;
 }
-#ready .r-toc .chip:hover { border-color: var(--link); }
+#ready .r-toc .chip:hover { border-color: var(--ink); }
 
 /* Small "Source" links next to a claim */
 #ready a.r-src {

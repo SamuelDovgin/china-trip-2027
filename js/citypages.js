@@ -6,7 +6,7 @@
    Needs js/icons.js, js/planner-data.js and js/planner.js (for the card dialog and "add to a day") first. */
 (function () {
   "use strict";
-  var P = window.TRIP_PLANNER;
+  var P = window.TRIP_PLANNER, Settings = window.TripSettings;
   if (!P) return;
   var icon = window.TripIcon || function () { return ""; };
   var BASE = window.PLANNER_BASE || "";
@@ -17,6 +17,13 @@
     trip: ["mountain", "Day trip"], classic: ["temple", "Classic"], event: ["party", "Event"], hotel: ["bed", "Hotel"]
   };
   var PLURAL = { "do": "Things to do", wander: "Wander and shop", eat: "Food", night: "Evenings", trip: "Day trips", classic: "Classics with a guide", event: "Events", hotel: "Hotels" };
+  var FAVORITES = ["chiikawa", "snoopy", "jewelry"];
+  var NIGHTLIFE = [
+    ["Speakeasies & hidden bars", ["speakeasy"]],
+    ["Rooftop & skyline bars", ["rooftop"]],
+    ["Cocktail bars", ["cocktails"]],
+    ["Live music, karaoke & beer", ["live-music", "karaoke", "craft-beer"]]
+  ];
   var PICK = { metro: ["train", "Metro"], car: ["car", "Taxi or DiDi"], either: ["route", "Metro or taxi"], driver: ["steering", "Hired driver"], walk: ["walk", "Walk"], ferry: ["ferry", "Ferry"] };
   var TIERS = [["brand", "Big brands", "Hilton, Hyatt and the other chains: points, big rooms, predictable."],
     ["boutique", "Boutique", "Smaller places with character, in the lanes and old buildings."],
@@ -26,6 +33,7 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
   function list(a) { return Array.isArray(a) ? a : (a ? [a] : []); }
+  function cardText(c, field) { return Settings ? Settings.cardText(c, field) : c[field]; }
   function lang(city) { return (P.cities[city] && P.cities[city].lang) || "zh-Hans"; }
   function zh(s, city) { return s ? " <span class=\"zh\" lang=\"" + lang(city) + "\">" + esc(s) + "</span>" : ""; }
   function district(c) { var d = ((P.cities[c.city] || {}).districts || {})[c.district]; return d ? d.name : (c.area_name || ""); }
@@ -57,6 +65,7 @@
     return (c.pick ? 100 - c.pick : 0) + (c.featured ? 8 : 0) + (c.confidence === "high" ? 3 : c.confidence === "medium" ? 2 : 0) + (c.photo ? 2 : 0) +
       (list(c.tags).indexOf("local-favourite") >= 0 ? 1 : 0) - (list(c.tags).indexOf("touristy") >= 0 ? 1 : 0);
   }
+  function comparePicks(a, b) { return rank(b) - rank(a) || a.title.localeCompare(b.title); }
   function api() { return window.TripPlanner || null; }
   function usd(s) { var m = /(\d[\d,]*)/.exec(String(s || "")); return m ? parseInt(m[1].replace(/,/g, ""), 10) : null; }
   /* "2026-12-03" -> "3 Dec 2026"; anything else is shown as written */
@@ -92,7 +101,7 @@
 
   /* ---------- the three cities side by side ---------- */
   function compare(el) {
-    var keys = Object.keys(P.cities);
+    var keys = Object.keys(P.cities).filter(function (city) { return !Settings || Settings.showCity(city); });
     el.innerHTML = "<div class=\"city-compare\">" + keys.map(function (key) {
       var city = P.cities[key], cards = P.cards.filter(function (c) { return c.city === key; });
       var n = function (types) { return cards.filter(function (c) { return types.indexOf(c.type) >= 0; }).length; };
@@ -115,19 +124,26 @@
   }
 
   /* ---------- top picks: photo, why people go, and the practical line ---------- */
+  function cardPhoto(c, flag) {
+    var a = api();
+    return "<div class=\"mag-media\">" +
+      "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" +
+      thumb(c, "mag-img") + flag + "</button>" +
+      (a && a.favoriteButton ? a.favoriteButton(c, "pl-iconbtn mag-heart") : "") + "</div>";
+  }
   function magCard(c) {
     var t = TYPES[c.type] || TYPES["do"], pick = c.getting_there && PICK[c.getting_there.pick];
     var a = api(), inPlan = a && a.inPlan && a.inPlan(c.id);
     var shut = a && a.closedNote ? a.closedNote(c) : "";
+    var popular = cardText(c, "why_popular"), reason = cardText(c, "why_go");
     return "<article class=\"mag-card t-" + c.type + " c-" + c.city + "\">" +
-      "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" + thumb(c, "mag-img") +
-      (inPlan ? "<span class=\"mag-flag\">" + icon("check") + "In your plan</span>" : "") + "</button>" +
+      cardPhoto(c, inPlan ? "<span class=\"mag-flag\">" + icon("check") + "In your plan</span>" : "") +
       "<div class=\"mag-body\">" +
       "<p class=\"pl-kicker\">" + icon(t[0]) + "<span>" + t[1] + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
       "<h4><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h4>" +
-      "<p class=\"mag-hook\">" + esc(c.hook || "") + "</p>" +
-      (c.why_popular ? "<p class=\"mag-why\"><b>" + icon("people") + "Why people go</b> " + esc(firstSentence(c.why_popular)) + "</p>" : "") +
-      (c.why_go ? "<p class=\"mag-why\"><b>" + icon("heart") + "Why it suits us</b> " + esc(firstSentence(c.why_go)) + "</p>" : "") +
+      "<p class=\"mag-hook\">" + esc(cardText(c, "hook") || "") + "</p>" +
+      (popular ? "<p class=\"mag-why\"><b>" + icon("people") + "Why people go</b> " + esc(firstSentence(popular)) + "</p>" : "") +
+      (reason ? "<p class=\"mag-why\"><b>" + icon("heart") + "Why it suits us</b> " + esc(firstSentence(reason)) + "</p>" : "") +
       "<div class=\"pl-meta\">" + price(c.price_level) +
       (c.time_needed ? "<span>" + icon("clock") + esc(c.time_needed) + "</span>" : "") +
       (pick ? "<span>" + icon(pick[0]) + pick[1] + "</span>" : "") +
@@ -136,6 +152,10 @@
       "<button type=\"button\" class=\"btn quiet\" data-card-open=\"" + esc(c.id) + "\">" + icon("info") + "Details and photos</button></div>" +
       "</div></article>";
   }
+  function pickGroup(label, cards) {
+    return cards.length ? "<section class=\"mag-pick-group\"><h3>" + esc(label) + "</h3><div class=\"mag-grid\">" + cards.map(magCard).join("") + "</div></section>" : "";
+  }
+  var picksGridCount = 0;
   function picks(el) {
     var key = el.getAttribute("data-city-picks");
     if (!P.cities[key]) return;
@@ -144,26 +164,71 @@
     var ids = (el.getAttribute("data-ids") || "").split(",").filter(Boolean);
     var tag = el.getAttribute("data-tag") || "";
     var chosen = el.getAttribute("data-chosen") || "";
-    var pool = P.cards.filter(function (c) {
-      return c.city === key && (ids.length ? ids.indexOf(c.id) >= 0 : types.indexOf(c.type) >= 0) && (!tag || list(c.tags).indexOf(tag) >= 0) && (!chosen || c.type === chosen);
+    var cards = P.cards.filter(function (c) { return c.city === key; });
+    var hasChips = !ids.length && types.length > 1;
+    var favorites = hasChips && !tag ? cards.filter(function (c) {
+      return FAVORITES.some(function (favorite) { return list(c.tags).indexOf(favorite) >= 0; });
+    }) : [];
+    var nightlife = NIGHTLIFE.map(function () { return []; }), nightlifeCount = 0;
+    if (hasChips && !tag && types.indexOf("night") >= 0) {
+      cards.forEach(function (c) {
+        if (c.type !== "night") return;
+        var tags = list(c.tags);
+        /* A card with multiple tags appears once. Speakeasies and rooftops take priority over general cocktail bars. */
+        var index = NIGHTLIFE.findIndex(function (group) {
+          return group[1].some(function (t) { return tags.indexOf(t) >= 0; });
+        });
+        if (index < 0) return;
+        nightlife[index].push(c);
+        nightlifeCount++;
+      });
+    }
+    function chip(tp, label, ic, count, tone) {
+      return count ? "<button type=\"button\" class=\"pl-chip" + (tone ? " t-" + tone : "") + "\" data-mag-type=\"" + tp + "\" aria-pressed=\"" +
+        (chosen === tp) + "\">" + (ic ? icon(ic) : "") + label + " <small>" + count + "</small></button>" : "";
+    }
+    var chips = hasChips ? "<div class=\"pl-chips mag-chips\" role=\"group\" aria-label=\"City card filters\">" + [""].concat(types).map(function (tp) {
+      var count = cards.filter(function (c) { return (!tag || list(c.tags).indexOf(tag) >= 0) && (!tp ? types.indexOf(c.type) >= 0 : c.type === tp); }).length;
+      var filter = tp ? chip(tp, PLURAL[tp], TYPES[tp][0], count, tp) : chip("", "All", "", count, "all");
+      return tp === "night" ? filter + chip("nightlife", "Nightlife", "cocktail", nightlifeCount, "night") : filter;
+    }).join("") + chip("favorites", "Group favorites", "heart", favorites.length) + "</div>" : "";
+    if (chosen === "favorites" && favorites.length) {
+      favorites.sort(function (a, b) { return (a.type === "event") - (b.type === "event") || comparePicks(a, b); });
+      el.innerHTML = chips + "<div class=\"mag-grid\">" + favorites.map(magCard).join("") + "</div>";
+      return;
+    }
+    if (chosen === "nightlife" && nightlifeCount) {
+      el.innerHTML = chips + NIGHTLIFE.map(function (group, index) {
+        return pickGroup(group[0], nightlife[index].sort(comparePicks));
+      }).join("");
+      return;
+    }
+    var pool = cards.filter(function (c) {
+      return (ids.length ? ids.indexOf(c.id) >= 0 : types.indexOf(c.type) >= 0) && (!tag || list(c.tags).indexOf(tag) >= 0) && (!chosen || c.type === chosen);
     });
-    pool.sort(ids.length ? function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); } : function (a, b) { return rank(b) - rank(a) || a.title.localeCompare(b.title); });
-    var total = pool.length;
+    pool.sort(ids.length ? function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); } : comparePicks);
+    var total = pool.length, expanded = el.hasAttribute("data-mag-expanded");
+    var shown = expanded ? total : limit;
     if (!ids.length && !chosen && types.length > 1) {
       /* "All": the best card of each type in turn, so the first row is a mix rather than six of one kind */
       var byType = types.map(function (tp) { return pool.filter(function (c) { return c.type === tp; }); }), mixed = [];
-      for (var round = 0; mixed.length < limit && byType.some(function (g) { return g.length > round; }); round++) {
-        byType.forEach(function (g) { if (g[round] && mixed.length < limit) mixed.push(g[round]); });
+      for (var round = 0; mixed.length < shown && byType.some(function (g) { return g.length > round; }); round++) {
+        byType.forEach(function (g) { if (g[round] && mixed.length < shown) mixed.push(g[round]); });
       }
       pool = mixed;
     }
-    pool = pool.slice(0, limit);
-    var chips = types.length > 1 && !ids.length ? "<div class=\"pl-chips mag-chips\">" + [""].concat(types).map(function (tp) {
-      var n = P.cards.filter(function (c) { return c.city === key && (!tp ? types.indexOf(c.type) >= 0 : c.type === tp); }).length;
-      return n ? "<button type=\"button\" class=\"pl-chip t-" + (tp || "all") + "\" data-mag-type=\"" + tp + "\" aria-pressed=\"" + (chosen === tp) + "\">" + (tp ? icon(TYPES[tp][0]) + PLURAL[tp] : "All") + " <small>" + n + "</small></button>" : "";
-    }).join("") + "</div>" : "";
-    el.innerHTML = chips + (pool.length ? "<div class=\"mag-grid\">" + pool.map(magCard).join("") + "</div>" : "<p class=\"muted\">Cards for this are still being researched.</p>") +
-      (total > pool.length ? "<p class=\"mag-more\"><a href=\"#plan\" data-plan-city=\"" + key + "\" data-plan-type=\"" + esc(chosen || (types.length === 1 ? types[0] : "")) + "\">" + icon("arrow") + "See all " + total + " in the planner</a></p>" : "");
+    if (!el.dataset.magGrid) el.dataset.magGrid = "mag-grid-" + (++picksGridCount);
+    var gridId = el.dataset.magGrid;
+    var controls = total > limit ? "<div class=\"mag-more\">" +
+      "<button type=\"button\" class=\"btn quiet\" data-mag-toggle aria-controls=\"" + gridId + "\" aria-expanded=\"" + expanded + "\">" +
+      icon("down") + (expanded ? "Show fewer" : "Show all " + total + " here") + "</button>" +
+      "<a href=\"#plan\" data-plan-city=\"" + key + "\" data-plan-type=\"" + esc(chosen || (types.length === 1 ? types[0] : "")) + "\">" +
+      icon("arrow") + "See all " + total + " in the planner</a></div>" : "";
+    var preview = pool.length ? "<div class=\"mag-grid\">" + pool.slice(0, limit).map(magCard).join("") + "</div>" :
+      "<p class=\"muted\">Cards for this are still being researched.</p>";
+    var more = total > limit ? "<div class=\"mag-grid mag-extra\" id=\"" + gridId + "\"" + (expanded ? "" : " hidden") + ">" +
+      (expanded ? pool.slice(limit).map(magCard).join("") : "") + "</div>" : "";
+    el.innerHTML = chips + preview + controls + more;
   }
 
   /* ---------- hotels by tier ---------- */
@@ -174,12 +239,11 @@
     var local = r.local ? (/^\d/.test(String(r.local)) ? (c.city === "hong_kong" ? "HK$" : "CNY ") : "") + r.local : "";
     var rate = r.usd ? "US$" + String(r.usd).replace(/^US\$/, "") + " a room a night" + (local ? ", " + local : "") + (r.observed ? ", checked " + day(r.observed) : "") : "";
     return "<article class=\"hotel-card c-" + c.city + (isBase ? " is-base" : "") + "\">" +
-      "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" + thumb(c, "mag-img") +
-      (isBase ? "<span class=\"mag-flag\">" + icon("pin") + "Our base</span>" : "") + "</button>" +
+      cardPhoto(c, isBase ? "<span class=\"mag-flag\">" + icon("pin") + "Our base</span>" : "") +
       "<div class=\"mag-body\">" +
       "<p class=\"pl-kicker\">" + icon("bed") + "<span>" + esc(h.brand || (h.tier === "boutique" ? "Independent" : "Hotel")) + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
       "<h4><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h4>" +
-      "<p class=\"mag-hook\">" + esc(c.hook || "") + "</p>" +
+      "<p class=\"mag-hook\">" + esc(cardText(c, "hook") || "") + "</p>" +
       "<dl class=\"hotel-facts\">" + fact("coin", "Rate", rate) + fact("train", "Metro", h.metro) +
       fact("walk", "Walk to", h.walkable) + fact("people", "For six", h.rooms_for_six) + fact("cup", "Breakfast", h.breakfast) + fact("star", "Points", h.program) + "</dl>" +
       ((list(h.pros).length || list(h.cons).length) ? "<div class=\"hotel-pc\">" +
@@ -219,13 +283,22 @@
       return;
     }
     if ((el = e.target.closest("[data-plan-city]"))) { if (a) a.find(el.getAttribute("data-plan-city"), "", el.getAttribute("data-plan-type") || ""); return; }
-    if ((el = e.target.closest("[data-mag-type]"))) {
+    if ((el = e.target.closest("[data-mag-type], [data-mag-toggle]"))) {
       var box = el.closest("[data-city-picks]");
-      box.setAttribute("data-chosen", el.getAttribute("data-mag-type"));
+      var type = el.getAttribute("data-mag-type");
+      if (type === null) {
+        box.toggleAttribute("data-mag-expanded");
+      } else {
+        if ((box.getAttribute("data-chosen") || "") === type) return;
+        box.setAttribute("data-chosen", type);
+        box.removeAttribute("data-mag-expanded");
+      }
       picks(box);
+      box.querySelector(type === null ? "[data-mag-toggle]" : '[data-mag-type="' + type + '"]').focus({ preventScroll: true });
     }
   });
   document.addEventListener("trip:plan", function () { each("[data-city-picks]", picks); each("[data-city-hotels]", hotels); });
+  document.addEventListener("trip:settings", draw);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", draw); else draw();
   window.TripCityPages = { draw: draw };
 })();

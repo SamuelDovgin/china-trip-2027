@@ -2,7 +2,7 @@
    inside the hub (#brief) and on the standalone printable page (one-pager.html). */
 (function () {
   "use strict";
-  var T = window.TRIP, M = window.TripModel;
+  var T = window.TRIP, M = window.TripModel, Settings = window.TripSettings;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -22,12 +22,14 @@
       var st = M.clean(Object.assign({}, rec, s.picks));
       return { s: s, r: M.compute(st) };
     });
+    var currentVisible = Settings.showPath(picks.path);
     var cur = M.compute(picks);
 
     var decisionRows = T.decisions.map(function (d, i) {
-      var alts = d.options.filter(function (o) { return !o.rec; }).map(function (o) { return esc(o.short || o.title); }).join(" &middot; ");
+      var alts = d.options.filter(function (o) { return o.id !== rec[d.id] && (d.id !== "path" || Settings.showPath(o.id)); })
+        .map(function (o) { return esc(o.short || o.title); }).join(" &middot; ");
       return "<tr><td class=\"n\">" + (i + 1) + "</td><td><strong>" + esc(d.title) + "</strong><br><span class=\"muted\">" + esc(d.ask) + "</span></td>" +
-        "<td><strong>" + esc(optTitle(d, rec[d.id])) + "</strong>" + (picks[d.id] !== rec[d.id] ? "<br><span class=\"muted\">Your pick: " + esc(optTitle(d, picks[d.id])) + "</span>" : "") + "</td>" +
+        "<td><strong>" + esc(optTitle(d, rec[d.id])) + "</strong>" + (currentVisible && picks[d.id] !== rec[d.id] ? "<br><span class=\"muted\">Your pick: " + esc(optTitle(d, picks[d.id])) + "</span>" : "") + "</td>" +
         "<td class=\"muted\">" + alts + "</td><td class=\"muted\">" + esc(d.by || "") + "</td></tr>";
     }).join("");
 
@@ -45,7 +47,7 @@
     var scenNotes = scen.map(function (x) { return "<strong>" + esc(x.s.name) + ":</strong> " + esc(x.s.note); }).join(" ");
 
     var timeline = T.brief.timeline.map(function (t) { return "<tr><td style=\"white-space:nowrap\"><strong>" + esc(t.when) + "</strong></td><td>" + esc(t.what) + "</td></tr>"; }).join("");
-    var open = T.brief.open.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("");
+    var open = T.brief.open.filter(function (q) { return Settings.showContent([q]); }).map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("");
 
     el.innerHTML =
       "<div class=\"brief\">" +
@@ -55,7 +57,7 @@
       "<div class=\"brief-cols\">" +
       "<div><h3>What it costs</h3><div class=\"scroll-x\" style=\"border:0\"><table class=\"tbl\"><thead><tr><th></th>" + cols + "</tr></thead><tbody>" + costRows + "</tbody></table></div>" +
       "<p class=\"small muted\" style=\"margin-top:.5rem\">" + scenNotes + " Shopping money is not included. " + esc(T.cost.caveat) +
-      (same ? "" : " With your current picks on the hub the group total is <strong>" + M.approx(cur.total) + "</strong>.") + "</p></div>" +
+      (same || !currentVisible ? "" : " With your current picks on the hub the group total is <strong>" + M.approx(cur.total) + "</strong>.") + "</p></div>" +
       "<div><h3>What to do when</h3><table class=\"tbl\"><tbody>" + timeline + "</tbody></table>" +
       "<h3 style=\"margin-top:.9rem\">Still open</h3><ul class=\"small\" style=\"margin-top:.4rem\">" + open + "</ul></div>" +
       "</div></div>";
