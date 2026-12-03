@@ -3,7 +3,7 @@
 
 /* photo header */
 .city-hero-cta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
-.city-hero .city-hero-cta .btn { background: #fff; color: var(--city-deep, #111); border-color: transparent; }
+.city-hero .city-hero-cta .btn { background: #fff; color: var(--city-on-white, #111216); border-color: transparent; }
 .city-hero .city-hero-cta .btn.ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); }
 .city-hero .btn .ic { width: 1.05rem; height: 1.05rem; }
 .city-hero a:not(.btn) { color: #fff; }
@@ -61,6 +61,7 @@
 .mag-body { padding: 0.85rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
 .mag-body h4 { font: 700 var(--step-1)/1.2 var(--font-display); display: flex; flex-wrap: wrap; gap: 0 0.4rem; align-items: baseline; }
 .mag-body h4 .zh { font: 500 0.75em/1.2 var(--font-body); color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) { .mag-body h4 .zh { white-space: normal; } } /* a phone shows the whole Chinese name, on two lines if need be */
 .mag-hook { font-size: var(--step--1); color: var(--ink); line-height: 1.5; }
 .mag-why { font-size: var(--step--1); color: var(--muted); line-height: 1.5; }
 .mag-why b { display: inline-flex; align-items: baseline; gap: 0.3rem; color: var(--type, var(--city)); font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase; margin-right: 0.3rem; }

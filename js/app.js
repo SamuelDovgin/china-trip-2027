@@ -522,8 +522,9 @@
     var strip = document.querySelector(".tabs"), a = strip && strip.querySelector("a[aria-current]");
     if (!a || strip.scrollWidth <= strip.clientWidth) return;
     var s = strip.getBoundingClientRect(), r = a.getBoundingClientRect(), pad = 16;
+    var end = Math.max(pad, parseFloat(getComputedStyle(strip).paddingRight) || 0); /* the faded edge on a phone */
     if (r.left < s.left + pad) strip.scrollLeft -= s.left + pad - r.left;
-    else if (r.right > s.right - pad) strip.scrollLeft += r.right - (s.right - pad);
+    else if (r.right > s.right - end) strip.scrollLeft += r.right - (s.right - end);
   }
   function route(scroll) {
     var id = (location.hash || "").replace(/^#/, "");
