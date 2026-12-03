@@ -1,0 +1,94 @@
+/* Getting ready view (#ready). Built only from the tokens in site.css,
+   so it follows the light and dark themes. Everything is scoped to #ready. */
+
+#ready .r-toc { margin-top: 0.35rem; }
+#ready .r-toc .chip {
+  font-size: 0.78rem;
+  padding: 0.22rem 0.7rem;
+  color: var(--link);
+  background: var(--surface);
+  white-space: normal;
+}
+#ready .r-toc .chip:hover { border-color: var(--link); }
+
+/* Small "Source" links next to a claim */
+#ready a.r-src {
+  display: inline-block;
+  margin-left: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+#ready a.r-src:hover,
+#ready a.r-src:focus-visible { color: var(--link); text-decoration-color: currentColor; }
+
+/* Subsections inside a section */
+#ready .r-sub { margin-top: 1.75rem; display: grid; gap: 0.85rem; }
+#ready .r-gap { margin-top: 1rem; }
+#ready .r-lede { max-width: 72ch; }
+#ready .panel p,
+#ready .note p { max-width: 72ch; }
+/* Notes sit beside taller panels: keep their lines together at the top */
+#ready .note { align-content: start; }
+
+/* Timeline: one row per period, label left, checklist right */
+#ready .r-windows td:first-child { font-weight: 600; color: var(--ink); min-width: 11rem; }
+#ready .r-period {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 12rem) 1fr;
+  gap: 0.5rem 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+#ready .r-windows + .small,
+#ready .scroll-x + .small { margin: 0.6rem 0 1.25rem; }
+#ready .r-period:last-of-type { border-bottom: 1px solid var(--line); }
+#ready .r-period > h3 { font-size: var(--step-1); line-height: 1.25; }
+#ready .r-period > h3 span {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--muted);
+}
+#ready .r-period .checklist { gap: 0.65rem; }
+#ready .checklist .chip { margin-right: 0.3rem; vertical-align: 0.06em; }
+
+/* Numbered steps (visa) and plain bullet lists */
+#ready .r-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.6rem; }
+#ready .r-steps li + li,
+#ready .r-list li + li { margin-top: 0; }
+#ready .r-list { margin: 0.35rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+/* A plain bullet list nested in a checklist item: no extra tick boxes */
+#ready .checklist .r-list { margin: 0.4rem 0; list-style: disc; }
+#ready .checklist .r-list li { padding-left: 0; }
+#ready .checklist .r-list li::before { content: none; }
+
+/* Key-value lists: let long labels wrap on narrow screens */
+#ready .kv dt { overflow-wrap: anywhere; }
+#ready .kv dd { overflow-wrap: anywhere; }
+
+/* Phrase table */
+#ready .r-phrases td.r-zh {
+  font-family: var(--font-zh);
+  font-size: 1.15rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+}
+#ready .r-phrases td { vertical-align: middle; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+#ready .r-phrases td:last-child { white-space: nowrap; color: var(--muted); }
+
+@media (max-width: 640px) {
+  #ready .r-period { grid-template-columns: 1fr; gap: 0.6rem; }
+  #ready .r-windows td:first-child { min-width: 8.5rem; }
+  #ready .kv { grid-template-columns: minmax(6rem, 34%) 1fr; }
+  #ready .r-phrases td:last-child { white-space: normal; }
+}

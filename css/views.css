@@ -1,0 +1,31 @@
+/* Extra styles for the Beijing and Guide views (site/partials/beijing.html and guide.html).
+   Load after site.css. Uses only the design tokens from site.css, so light and dark themes both work. */
+
+/* jump links under a view header */
+.jump { list-style: none; margin: 0.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.jump li { margin: 0; }
+.jump a { display: inline-block; padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: var(--step--1); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.jump a:hover { border-color: var(--ink); }
+
+/* four panels as two by two on wide screens (instead of three and one) */
+.grid.pairs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+
+/* headline figure inside a panel */
+.figure-line { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.figure-line small { display: block; font-family: var(--font-body); font-weight: 500; font-size: var(--step--1); color: var(--muted); margin-top: 0.2rem; }
+
+/* tallies with bars (first-hand counts) */
+.tally { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.tally li { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; align-items: baseline; font-size: var(--step--1); }
+.tally b { font-family: var(--font-display); font-size: var(--step-1); font-variant-numeric: tabular-nums; }
+.tally-bar { grid-column: 1 / -1; display: block; height: 0.45rem; background: var(--wash); border-radius: 2px; overflow: hidden; }
+.tally-bar i { display: block; height: 100%; background: var(--ink); }
+
+/* keep long words and addresses inside panels on narrow screens (these two views only) */
+#beijing .panel, #beijing .note, #guide .panel, #guide .note { overflow-wrap: anywhere; }
+
+/* a note stretched beside a taller panel keeps its lines together at the top */
+#beijing .note, #guide .note { align-content: start; }
+
+/* source lines straight after a table */
+#beijing .scroll-x + .srcs, #guide .scroll-x + .srcs { margin-top: 0.6rem; }

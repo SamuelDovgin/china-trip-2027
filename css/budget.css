@@ -1,0 +1,23 @@
+/* Budget view (#budget). Builds on site.css: .board, .facts, .tbl, .scroll-x, .panel. */
+#budget .board .facts { border-bottom: 0; padding-bottom: 0; gap: 0.6rem 1.5rem; }
+#budget .board .facts dd { font-weight: 500; }
+.budget-lines td { vertical-align: top; }
+.budget-lines tfoot td { border-top: 2px solid var(--ink); border-bottom: 0; }
+.budget-how { font-size: 0.8rem; color: var(--ink); min-width: 18rem; max-width: 34rem; }
+.budget-how div + div { margin-top: 0.25rem; }
+.budget-scen td.n { vertical-align: top; }
+.budget-scen .budget-changes td { font-size: 0.8rem; line-height: 1.35; }
+.budget-scen .btn { font-size: 0.78rem; padding: 0.4rem 0.75rem; }
+.budget-inputs .budget-group th { background: var(--wash); color: var(--ink); letter-spacing: 0.04em; padding-block: 0.45rem; }
+.budget-inputs td:first-child { min-width: 11rem; max-width: 15rem; }
+.budget-inputs td.n { white-space: normal; text-align: left; min-width: 10rem; max-width: 17rem; }
+.budget-inputs td:nth-child(3) { min-width: 16rem; color: var(--muted); }
+#budget-extra ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; }
+.budget-how-inline { display: none; }
+@media (max-width: 640px) {
+  .budget-lines .budget-how { display: none; }
+  .budget-how-inline { display: block; font-size: 0.78rem; font-weight: 400; color: var(--ink); margin-top: 0.35rem; min-width: 9rem; }
+  .budget-how-inline div + div { margin-top: 0.25rem; }
+  .budget-lines th, .budget-lines td { padding-inline: 0.45rem; }
+  .budget-inputs td:nth-child(3) { min-width: 12rem; }
+}

@@ -1,0 +1,51 @@
+/* Shanghai view (site/partials/shanghai.html): small additions to site.css.
+   Everything is scoped to #shanghai and uses the site's colour tokens, so light and dark mode both work. */
+
+#shanghai .sh-toc { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#shanghai .sh-toc a { font-size: var(--step--1); font-weight: 600; color: var(--ink); text-decoration: none; padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+#shanghai .sh-toc a:hover { border-color: var(--ink); }
+
+/* sub-blocks inside a section */
+#shanghai .sh-sub { display: grid; gap: 0.7rem; margin-top: 1.6rem; }
+#shanghai .sh-sub > p, #shanghai .sh-sub > ul { max-width: 72ch; }
+#shanghai .panel ul, #shanghai .sh-sub > ul { display: grid; gap: 0.4rem; }
+#shanghai .panel li, #shanghai .sh-sub > ul > li { margin: 0; }
+
+/* answer box for the race-week question */
+#shanghai .sh-answer { border-width: 2px; gap: 0.6rem; padding: 1rem 1.1rem; }
+#shanghai .sh-answer ul { display: grid; gap: 0.4rem; max-width: 76ch; }
+#shanghai .sh-answer li { margin: 0; }
+#shanghai .sh-verdict { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.2; }
+
+/* tables */
+#shanghai .tbl tr.sh-group td { background: var(--wash); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-block: 0.35rem; }
+#shanghai .tbl td .small { display: block; margin-top: 0.15rem; }
+/* the race-week table fits a phone screen without sideways scrolling: names wrap, headers may wrap */
+#shanghai .tbl.sh-mid th { white-space: normal; }
+@media (max-width: 560px) {
+  #shanghai .tbl.sh-mid th, #shanghai .tbl.sh-mid td { padding: 0.45rem 0.5rem; }
+}
+
+/* four market panels sit two by two instead of three plus one */
+#shanghai .grid.sh-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+
+/* a second heading inside a panel needs a little air */
+#shanghai .panel > .srcs + h3 { margin-top: 0.9rem; }
+#shanghai .sh-up { color: var(--seal); font-weight: 700; }
+#shanghai .sh-flat { color: var(--muted); }
+
+/* tier cards with the budget figures */
+#shanghai .sh-figure { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+#shanghai .sh-figure small { font-family: var(--font-body); font-size: var(--step--1); font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
+/* day plan tweaks on top of .day */
+#shanghai .day-no span.sh-date { text-transform: none; letter-spacing: 0; font-weight: 500; }
+#shanghai .sh-draft { margin-bottom: 1rem; }
+
+/* small spacing helpers */
+#shanghai .sh-list { display: grid; gap: 0.3rem; margin-top: 0.7rem; max-width: 76ch; }
+#shanghai .sh-list li { margin: 0; }
+#shanghai .sh-after { margin-top: 0.6rem; }
+
+#shanghai .srcs { margin-top: 0.15rem; }
+#shanghai .srcs > span { font-weight: 600; }
