@@ -1,0 +1,27 @@
+/* Phones: a wide table reads as a stack of cards, one for each row, so nothing scrolls sideways. The
+   first cell is the card's title; the other cells follow, each led by its column heading, short ones
+   side by side. js/tables.js adds the classes and the headings. Wider screens and print keep the table.
+   The few !important rules are there to beat the per-page table rules, which are written with ids. */
+@media screen and (max-width: 640px) {
+  .scroll-x.tbl-cards-wrap { overflow: visible; border: 0; background: transparent; box-shadow: none; }
+  .tbl.tbl-cards, .tbl.tbl-cards tbody { display: block; width: 100%; }
+  .tbl.tbl-cards.wide { min-width: 0; }
+  .tbl.tbl-cards thead { display: none; }
+  .tbl.tbl-cards tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.95rem; row-gap: 0.22rem; margin-bottom: 0.4rem; padding: 0.55rem 0.7rem; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-1); }
+  .tbl.tbl-cards tbody tr:last-child { margin-bottom: 0; }
+  .tbl.tbl-cards tbody td { display: block; flex: 0 1 auto; width: auto; min-width: 0; max-width: 100%; padding: 0; border: 0; background: none; text-align: left; white-space: normal; line-height: 1.4; overflow-wrap: anywhere; }
+  .tbl.tbl-cards tbody td.tbl-title { flex-basis: 100%; margin-bottom: 0.1rem; font-weight: 600; }
+  .tbl.tbl-cards td.tbl-title .small { font-weight: 400; }
+  .tbl.tbl-cards td[data-label]::before { content: attr(data-label); margin-right: 0.4rem; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .tbl.tbl-cards td.n .small { display: inline !important; margin: 0 0 0 0.3rem !important; } /* a price and its yuan on one line */
+  .tbl.tbl-cards.tbl-compare tbody td { flex-basis: 100%; }
+  /* a heading row, such as the hotel price bands */
+  .tbl.tbl-cards tbody tr.tbl-group { margin-bottom: 0.3rem; padding: 0.3rem 0.1rem 0; background: transparent; box-shadow: none; }
+  .tbl.tbl-cards tbody tr.tbl-group td { flex-basis: 100%; padding: 0 !important; background: none !important; }
+  .tbl.tbl-cards tbody td:empty, .tbl.tbl-cards tbody [hidden] { display: none; }
+}
+
+/* The same-room price table on Shanghai stays a table; on a 360px phone it fits with less padding. */
+@media screen and (max-width: 374px) {
+  #shanghai .tbl.sh-mid th, #shanghai .tbl.sh-mid td { padding-inline: 0.35rem; }
+}
