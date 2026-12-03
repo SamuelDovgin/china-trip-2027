@@ -21,12 +21,27 @@
   .budget-lines .budget-how { display: none; }
   .budget-how-inline { display: block; font-size: 0.78rem; font-weight: 400; color: var(--ink); margin-top: 0.35rem; min-width: 9rem; }
   .budget-how-inline div + div { margin-top: 0.25rem; }
-  .budget-lines th, .budget-lines td { padding-inline: 0.45rem; }
+  /* each cost line: name and the three figures on one row, the working-out across the full width under it */
+  .budget-lines, .budget-lines thead, .budget-lines tbody, .budget-lines tfoot { display: block; width: 100%; }
+  .budget-lines tr { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 4.4rem); column-gap: 0.4rem; align-items: baseline; padding-inline: 0.6rem; border-bottom: 1px solid var(--line); }
+  .budget-lines tbody tr:last-child { border-bottom: 0; }
+  .budget-lines tfoot tr { border-top: 2px solid var(--ink); border-bottom: 0; }
+  .budget-lines th, .budget-lines td, .budget-lines tfoot td { padding: 0.55rem 0; border: 0; background: none; }
+  .budget-lines thead tr { background: var(--wash); }
+  .budget-lines tbody td:first-child { display: contents; }
+  .budget-lines tbody td:first-child > strong { grid-column: 1; grid-row: 1; padding-top: 0.55rem; }
+  .budget-lines .budget-nyc { grid-column: 1 / 4; grid-row: 1; padding-top: 0.55rem; }
+  .budget-lines td.budget-how { display: none; }
+  .budget-lines td.n { grid-row: 1; text-align: right; }
+  .budget-lines td.n:nth-child(2) { grid-column: 2; }
+  .budget-lines td.n:nth-child(3) { grid-column: 3; }
+  .budget-lines td.n:nth-child(4) { grid-column: 4; }
+  .budget-lines .budget-how-inline { grid-column: 1 / -1; grid-row: 2; margin-top: 0; padding-bottom: 0.6rem; }
   /* headers wrap, so the money columns stay on screen */
   .budget-lines th, .budget-lines th.n, .budget-scen th, .budget-scen th.n { white-space: normal; letter-spacing: 0.02em; vertical-align: bottom; }
   .budget-scen th, .budget-scen td { padding-inline: 0.4rem; }
   .budget-scen .budget-changes td { white-space: normal; }
-  .budget-scen .btn { font-size: 0.7rem; padding: 0.35rem 0.4rem; white-space: normal; line-height: 1.2; }
+  .budget-scen .btn { font-size: 0.7rem; padding: 0.4rem 0.45rem; white-space: normal; line-height: 1.2; border-radius: 10px; }
   /* Every input as its own block, instead of a five-column table that scrolls sideways. */
   .budget-inputs.tbl.wide { min-width: 0; }
   .budget-inputs thead { display: none; }

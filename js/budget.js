@@ -52,7 +52,7 @@
         (ex ? "<td class=\"budget-how\">" + text + "</td>" : "") + "</tr>";
     }).join("");
     var nycText = ex ? "<div>" + esc(ex.nyc || "") + "</div>" : "";
-    var nyc = r.nycDelta ? "<tr><td>New York traveler's fare difference" + (ex ? "<div class=\"budget-how-inline\">" + nycText + "</div>" : "") +
+    var nyc = r.nycDelta ? "<tr><td><span class=\"budget-nyc\">New York traveler's fare difference</span>" + (ex ? "<div class=\"budget-how-inline\">" + nycText + "</div>" : "") +
       "</td><td class=\"n\"></td><td class=\"n\"></td><td class=\"n\">" + M.usd(r.nycDelta) + "</td>" +
       (ex ? "<td class=\"budget-how\">" + nycText + "</td>" : "") + "</tr>" : "";
     el.innerHTML =

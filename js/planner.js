@@ -138,6 +138,51 @@
     if (!ph || !ph.file) return iconTile(c, cls);
     return "<span class=\"pl-thumb " + (cls || "") + "\"><img src=\"" + esc(BASE + ph.file) + "\" alt=\"" + esc(ph.alt || c.title) + "\"" + (ph.caption ? " title=\"" + esc(ph.caption) + "\"" : "") + " loading=\"lazy\" data-fallback=\"" + esc(c.type) + "\"></span>";
   }
+  function cardPhotos(c) {
+    var photos = list(c.photos).filter(function (ph) { return ph && ph.file; });
+    if (!photos.length && c.photo && c.photo.file) photos = [c.photo];
+    return photos;
+  }
+  function photoCarousel(c, cls, openAttr) {
+    var photos = cardPhotos(c);
+    if (!photos.length) return img(c, cls);
+    var slide = openAttr ? "button" : "div", closeSlide = openAttr ? "</button>" : "</div>";
+    var open = openAttr ? " " + openAttr + "=\"" + esc(c.id) + "\"" : "";
+    return "<div class=\"card-photo-carousel " + (cls || "") + "\" data-card-photo-carousel>" +
+      "<div class=\"card-photo-track\" tabindex=\"0\" aria-label=\"Photos of " + esc(c.title) + "\">" +
+      photos.map(function (ph, i) {
+        var label = ph.caption || ph.alt || c.title;
+        return "<" + slide + (openAttr ? " type=\"button\"" : "") + " class=\"card-photo-slide\"" + open + (openAttr ? " aria-label=\"Photo " + (i + 1) + " of " + photos.length + ": " + esc(label) + "\"" : "") + ">" +
+          "<img src=\"" + esc(BASE + ph.file) + "\" alt=\"" + esc(ph.alt || c.title) + "\"" + (ph.caption ? " title=\"" + esc(ph.caption) + "\"" : "") + " loading=\"lazy\" data-fallback=\"" + esc(c.type) + "\">" + closeSlide;
+      }).join("") + "</div>" + (photos.length > 1 ?
+        "<button type=\"button\" class=\"card-photo-nav is-prev\" data-card-photo-nav=\"-1\" aria-label=\"Previous photo of " + esc(c.title) + "\" disabled><span aria-hidden=\"true\">‹</span></button>" +
+        "<button type=\"button\" class=\"card-photo-nav is-next\" data-card-photo-nav=\"1\" aria-label=\"Next photo of " + esc(c.title) + "\"><span aria-hidden=\"true\">›</span></button>" +
+        "<span class=\"card-photo-count\" data-card-photo-count aria-live=\"polite\">1 / " + photos.length + "</span>" : "") + "</div>";
+  }
+  function syncPhotoCarousel(carousel) {
+    var track = carousel && carousel.querySelector(".card-photo-track");
+    if (!track || !track.clientWidth) return;
+    var total = track.children.length, index = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    var count = carousel.querySelector("[data-card-photo-count]"), prev = carousel.querySelector('[data-card-photo-nav="-1"]'), next = carousel.querySelector('[data-card-photo-nav="1"]');
+    if (count) count.textContent = (index + 1) + " / " + total;
+    if (prev) prev.disabled = index <= 0;
+    if (next) next.disabled = index >= total - 1;
+  }
+  function bindPhotoCarousels(scope) {
+    if (!scope || !scope.querySelectorAll) return;
+    Array.prototype.forEach.call(scope.querySelectorAll("[data-card-photo-carousel]"), function (carousel) {
+      var track = carousel.querySelector(".card-photo-track");
+      if (!track || track.dataset.carouselBound) return;
+      track.dataset.carouselBound = "true";
+      track.addEventListener("scroll", function () { syncPhotoCarousel(carousel); }, { passive: true });
+      syncPhotoCarousel(carousel);
+    });
+  }
+  function movePhotoCarousel(button) {
+    var carousel = button.closest("[data-card-photo-carousel]"), track = carousel && carousel.querySelector(".card-photo-track");
+    if (!track) return;
+    track.scrollTo({ left: track.scrollLeft + (+button.getAttribute("data-card-photo-nav") * track.clientWidth), behavior: "auto" });
+  }
   function iconTile(c, cls) {
     return "<span class=\"pl-thumb is-tile " + (cls || "") + "\">" + icon(TYPES[c.type] ? TYPES[c.type].icon : "dot") + "</span>";
   }
@@ -252,7 +297,7 @@
       : "<button type=\"button\" class=\"pl-iconbtn pl-add\" data-add=\"" + esc(c.id) + "\" title=\"Add to a day\" aria-label=\"Add " + esc(c.title) + " to a day\">" + icon("plus") + "</button>";
     var hook = cardText(c, "hook");
     return "<article class=\"pl-card t-" + esc(c.type) + " c-" + esc(c.city) + "\" data-card=\"" + esc(c.id) + "\"" + (opts.choose ? "" : " data-drag") + ">" +
-      img(c) +
+      photoCarousel(c, "pl-card-photo") +
       "<div class=\"pl-cbody\">" +
         "<div class=\"pl-kicker\">" + icon(TYPES[c.type].icon) + "<span>" + esc(TYPES[c.type].label) + "</span>" + (districtName(c) ? "<span class=\"pl-dot\"></span><span>" + t(c, districtName(c)) + "</span>" : "") +
           (c.featured ? "<span class=\"pl-top\">" + icon("star") + "Top pick</span>" : "") + "</div>" +
@@ -517,6 +562,7 @@
       "<div class=\"pl-cards\">" + (hit.length ? hit.map(function (c) { return cardHTML(c, { anchor: anchor }); }).join("") :
         "<p class=\"pl-none\">" + (f.saved && !savedCounts[city] ? "No favorites in " + esc(P.cities[city].name) +
           " yet. Tap the heart on any card to save it here." : "No cards match. Clear a filter or search for something else.") + "</p>") + "</div>";
+    bindPhotoCarousels(document.getElementById("pl-deck"));
   }
 
   function render() { renderBar(); renderTrip(); renderDeck(); bindImages(root); }
@@ -532,6 +578,9 @@
     if (kind === "city") { im.remove(); return; }
     if (wrap.classList && wrap.classList.contains("pl-thumb")) {
       wrap.classList.add("is-tile");
+      wrap.innerHTML = icon(TYPES[kind] ? TYPES[kind].icon : "camera");
+    } else if (wrap.classList && wrap.classList.contains("card-photo-slide")) {
+      wrap.classList.add("is-missing");
       wrap.innerHTML = icon(TYPES[kind] ? TYPES[kind].icon : "camera");
     } else if (wrap.classList && wrap.classList.contains("pl-strip-day")) {
       im.outerHTML = icon(TYPES[kind] ? TYPES[kind].icon : "dot");
@@ -1005,6 +1054,7 @@
       if (track) track.scrollTo({ left: track.scrollLeft + (+el.getAttribute("data-gallery-nav") * track.clientWidth), behavior: "auto" });
       return;
     }
+    if ((el = e.target.closest("[data-card-photo-nav]"))) { movePhotoCarousel(el); return; }
     if ((el = e.target.closest("[data-open]"))) { openDetail(el.getAttribute("data-open")); return; }
     if ((el = e.target.closest("[data-heart]"))) { updateFavorite(el); return; }
     if ((el = e.target.closest("[data-add]"))) { quickAdd(el.getAttribute("data-add")); return; }
@@ -1109,7 +1159,7 @@
     }
   }
   document.addEventListener("click", function (e) {
-    if (!root.contains(e.target) && !(dlg && dlg.contains(e.target)) && !(picker && picker.contains(e.target)) && !(io && io.contains(e.target)) && !e.target.closest("#pl-toast, [data-heart]")) return;
+    if (!root.contains(e.target) && !(dlg && dlg.contains(e.target)) && !(picker && picker.contains(e.target)) && !(io && io.contains(e.target)) && !e.target.closest("#pl-toast, [data-heart], [data-card-photo-nav]")) return;
     onClick(e);
   });
   [dlg, picker, io].forEach(function (d) {
@@ -1188,6 +1238,8 @@
     base: function (city) { return state.base[city] || null; },
     isSaved: function (id) { return state.saved.indexOf(id) >= 0; },
     favoriteButton: favoriteButton,
+    photoCarousel: photoCarousel,
+    bindPhotoCarousels: bindPhotoCarousels,
     inPlan: function (id) {
       return Object.keys(state.plans).some(function (city) {
         return state.plans[city].some(function (d) { return Object.keys(d.slots).some(function (k) { return d.slots[k] === id; }); });

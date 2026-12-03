@@ -1,0 +1,54 @@
+/* Links that links.js puts on names (the list is js/links-data.js). There are many of them, so the
+   underline is light; they take the surrounding colour on the dark picture headers. */
+a.xl, button.xl-open {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 2px;
+}
+a.xl:hover, button.xl-open:hover { text-decoration-color: currentColor; }
+button.xl-open { display: inline; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
+.city-hero a.xl, .city-hero button.xl-open { color: inherit; }
+
+/* a Chinese name opens a map: a small pin after it */
+a.xl-zh::after {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.15em;
+  background-color: currentColor;
+  opacity: 0.6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5a8 8 0 0 0-8 8c0 5.6 8 13 8 13s8-7.4 8-13a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5a8 8 0 0 0-8 8c0 5.6 8 13 8 13s8-7.4 8-13a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* the map and photo buttons beside a name at the start of a row or in a small heading */
+a.xl-pin, button.xl-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.2em 0 -0.2em 0.3rem;
+  padding: 0;
+  vertical-align: middle;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--link);
+  box-shadow: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+a.xl-pin + button.xl-card { margin-left: 0.2rem; }
+a.xl-pin:hover, button.xl-card:hover { border-color: currentColor; }
+a.xl-pin .ic, button.xl-card .ic { width: 0.9rem; height: 0.9rem; margin: 0; }
+
+@media print {
+  a.xl, button.xl-open { color: inherit; text-decoration: none; }
+  a.xl-zh::after { content: none; }
+  a.xl-pin, button.xl-card { display: none; }
+}

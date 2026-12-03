@@ -127,8 +127,8 @@
   function cardPhoto(c, flag) {
     var a = api();
     return "<div class=\"mag-media\">" +
-      "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" +
-      thumb(c, "mag-img") + flag + "</button>" +
+      (a && a.photoCarousel ? a.photoCarousel(c, "mag-photo", "data-card-open") : "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" + thumb(c, "mag-img") + "</button>") +
+      flag +
       (a && a.favoriteButton ? a.favoriteButton(c, "pl-iconbtn mag-heart") : "") + "</div>";
   }
   function magCard(c) {
@@ -195,12 +195,16 @@
     if (chosen === "favorites" && favorites.length) {
       favorites.sort(function (a, b) { return (a.type === "event") - (b.type === "event") || comparePicks(a, b); });
       el.innerHTML = chips + "<div class=\"mag-grid\">" + favorites.map(magCard).join("") + "</div>";
+      var planner = api();
+      if (planner && planner.bindPhotoCarousels) planner.bindPhotoCarousels(el);
       return;
     }
     if (chosen === "nightlife" && nightlifeCount) {
       el.innerHTML = chips + NIGHTLIFE.map(function (group, index) {
         return pickGroup(group[0], nightlife[index].sort(comparePicks));
       }).join("");
+      var nightlifePlanner = api();
+      if (nightlifePlanner && nightlifePlanner.bindPhotoCarousels) nightlifePlanner.bindPhotoCarousels(el);
       return;
     }
     var pool = cards.filter(function (c) {
@@ -229,9 +233,16 @@
     var more = total > limit ? "<div class=\"mag-grid mag-extra\" id=\"" + gridId + "\"" + (expanded ? "" : " hidden") + ">" +
       (expanded ? pool.slice(limit).map(magCard).join("") : "") + "</div>" : "";
     el.innerHTML = chips + preview + controls + more;
+    var planner = api();
+    if (planner && planner.bindPhotoCarousels) planner.bindPhotoCarousels(el);
   }
 
   /* ---------- hotels by tier ---------- */
+  /* the card face keeps a long brand note to its name; the details view shows it whole */
+  function brandLabel(b) {
+    var s = String(b).split(/[;:]/)[0].replace(/\s*\((?:Chinese|local) name[^)]*\)/i, "").trim();
+    return s.length > 44 ? s.split(",")[0].trim() : s;
+  }
   function hotelCard(c) {
     var h = c.hotel || {}, r = h.rate || {}, a = api(), isBase = a && a.base && a.base(c.city) === c.id;
     var fact = function (ic, label, val) { return val ? "<div><dt>" + icon(ic) + label + "</dt><dd title=\"" + esc(val) + "\">" + esc(val) + "</dd></div>" : ""; };
@@ -241,7 +252,7 @@
     return "<article class=\"hotel-card c-" + c.city + (isBase ? " is-base" : "") + "\">" +
       cardPhoto(c, isBase ? "<span class=\"mag-flag\">" + icon("pin") + "Our base</span>" : "") +
       "<div class=\"mag-body\">" +
-      "<p class=\"pl-kicker\">" + icon("bed") + "<span>" + esc(h.brand || (h.tier === "boutique" ? "Independent" : "Hotel")) + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
+      "<p class=\"pl-kicker\">" + icon("bed") + "<span title=\"" + esc(h.brand || "") + "\">" + esc(brandLabel(h.brand || (h.tier === "boutique" ? "Independent" : "Hotel"))) + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
       "<h4><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h4>" +
       "<p class=\"mag-hook\">" + esc(cardText(c, "hook") || "") + "</p>" +
       "<dl class=\"hotel-facts\">" + fact("coin", "Rate", rate) + fact("train", "Metro", h.metro) +
@@ -263,6 +274,8 @@
       return group.length ? "<section class=\"hotel-tier\"><header><h3>" + icon(tr[0] === "brand" ? "building" : tr[0] === "boutique" ? "gem" : "wallet") + tr[1] + " <small>" + group.length + "</small></h3><p>" + tr[2] + "</p></header>" +
         "<div class=\"hotel-list\">" + group.map(hotelCard).join("") + "</div></section>" : "";
     }).join("") + "</div>";
+    var planner = api();
+    if (planner && planner.bindPhotoCarousels) planner.bindPhotoCarousels(el);
   }
 
   /* ---------- draw, and redraw when the plan changes ---------- */

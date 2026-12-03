@@ -169,10 +169,10 @@ h2:has(> .sec-ic) { position: relative; padding-left: 2.75rem; }
 /* "on this page" links carry their section's icon (wayfinding.js) */
 .view .jump a, .view nav[aria-label="On this page"] a, .view .r-toc a { display: inline-flex; align-items: center; gap: 0.35rem; }
 .view .jump a .ic, .view nav[aria-label="On this page"] a .ic, .view .r-toc a .ic { width: 1rem; height: 1rem; flex: none; color: var(--city, var(--seal)); }
-/* under a city's photo header: facts, then the page links, then the first section, each with its own space */
-.view .wrap > .city-hero + .facts { margin-top: -0.75rem; }
-.view .wrap > .facts + :is(.jump, .sh-toc, .hk-toc) { margin-top: 0.9rem; }
-.view .wrap > :is(.jump, .sh-toc, .hk-toc) + section { margin-top: 2.5rem; }
+/* under a city's photo header: facts, then the page links, then the first section, each close but not touching */
+.view .wrap > .city-hero + .facts { margin-top: -1rem; row-gap: 0.65rem; }
+.view .wrap > .facts + :is(.jump, .sh-toc, .hk-toc) { margin-top: 0.7rem; }
+.view .wrap > :is(.jump, .sh-toc, .hk-toc) + section { margin-top: 1.35rem; }
 
 /* "you are here" bar (wayfinding.js) */
 .here { position: sticky; top: var(--top-h, 3.4rem); z-index: 15; height: 0; overflow: visible; pointer-events: none; }

@@ -50,5 +50,4 @@
 
 #hongkong .srcs { margin-top: 0.15rem; }
 #hongkong .scroll-x + .srcs, #hongkong .scroll-x + p.small { margin-top: 0.6rem; }
-#hongkong .grid > .panel > .srcs:last-child { margin-top: auto; }
 #hongkong .srcs > span { font-weight: 600; }

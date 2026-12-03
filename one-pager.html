@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/links.css">
 <style>
   @page { size: Letter; margin: 0.4in 0.45in; }
   body { background: var(--surface); }
@@ -44,7 +45,7 @@
   }
 </style>
 </head>
-<body>
+<body data-links-plain>
 <div class="page">
   <div id="brief-body"></div>
   <p class="small muted no-print" style="margin-top:1rem">This page prints on one sheet (File, Print). It is generated from the same numbers as the trip hub: <a href="index.html">open the hub</a> to change a pick and see the totals move.</p>
@@ -60,5 +61,7 @@
     window.TripBrief.render(document.getElementById("brief-body"), picks || window.TripModel.defaults());
   })();
 </script>
+<script src="js/links-data.js"></script>
+<script src="js/links.js"></script>
 </body>
 </html>

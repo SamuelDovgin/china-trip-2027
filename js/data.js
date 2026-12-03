@@ -333,7 +333,7 @@ window.TRIP = {
         url: "https://us.trip.com/hotels/list?city=1&checkin=2027/04/10&checkout=2027/04/17&adult=2&children=0&crn=1&curr=CNY&locale=en-US&listFilters=8~31*8*31*2%2C16~4*16*4*2%2C4~2*4*2*2",
         dir: "archive/snapshots/us.trip.com/hotels-list-city-1-checkin-2027-04-10-checkout-2027-04-17-adult-2-chil-1533f8cc/20261202T192738Z" },
       { line: "hotels", what: "Beijing, comfortable twin room, 10-17 April", value: "$150 a room a night",
-        how: "Median all-in rate of 31 mid and upscale twin rooms on Trip.com ($146; middle half $138 to $175), such as Sunworld Dynasty, Prime and Regent in Wangfujing.", seen: "2 Dec 2026",
+        how: "Median all-in rate of 31 mid and upscale twin rooms on Trip.com ($146; middle half $138 to $175), such as Sunworld Dynasty, Prime Hotel and Regent in Wangfujing.", seen: "2 Dec 2026",
         url: "https://us.trip.com/hotels/list?city=1&checkin=2027/04/10&checkout=2027/04/17&adult=2&children=0&crn=1&curr=CNY&locale=en-US&listFilters=8~31*8*31*2%2C16~5*16*5*2%2C4~2*4*2*2",
         dir: "archive/snapshots/us.trip.com/hotels-list-city-1-checkin-2027-04-10-checkout-2027-04-17-adult-2-chil-5ba2db83/20261202T192738Z" },
       { line: "hotels", what: "Beijing, splurge room, 10-17 April", value: "$490 a room a night",
@@ -853,7 +853,7 @@ window.TRIP = {
         why: "Art studios and striking architecture by the water. A rather than S, because M50 is described as dated and 1000 Trees' shops as thin." },
 
       { id: "sh-zhujiajiao", tier: "A", event: "Zhujiajiao 朱家角 water town by boat", area: "its old-street shops and snacks",
-        link: "Metro Line 17 from Hongqiao to Zhujiajiao station, which is not beside the old town: finish by bus, taxi or on foot.",
+        link: "Metro Line 17 from Hongqiao station to Zhujiajiao station, which is not beside the old town: finish by bus, taxi or on foot.",
         cost: "Streets free; a joint ticket for three sights $9 (CNY 60); boats extra", level: "$",
         chips: [["Half day", ""], ["Avoid weekends", "warn"], ["Not in rain", "warn"]],
         day: "Leave mid-morning, walk the main canal streets, take a boat before lunch and be back in the city by late afternoon (4 to 6 hours in town).",

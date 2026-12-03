@@ -49,5 +49,4 @@
 
 #shanghai .srcs { margin-top: 0.15rem; }
 #shanghai .scroll-x + .srcs { margin-top: 0.6rem; }
-#shanghai .grid > .panel > .srcs:last-child { margin-top: auto; }
 #shanghai .srcs > span { font-weight: 600; }

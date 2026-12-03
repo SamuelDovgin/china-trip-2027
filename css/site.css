@@ -90,6 +90,11 @@ section > .note + :not(.srcs) { margin-top: 0.9rem; }
 /* fact lists sit in even columns, so the rows line up instead of wrapping raggedly */
 .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: 0.9rem 1.75rem; margin: 0; padding: 0.9rem 0; border-block: 1px solid var(--line); }
 @media (min-width: 960px) { .facts:has(> div:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* phones: two columns keep the panel short; an odd last fact takes the full width */
+@media (max-width: 640px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .facts div { display: grid; gap: 0.1rem; align-content: start; }
 .facts dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 0; font-weight: 600; }
@@ -116,9 +121,6 @@ section > .note + :not(.srcs) { margin-top: 0.9rem; }
 .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.15rem; display: grid; gap: 0.7rem; align-content: start; }
 .panel > h3, .panel > h4 { margin-bottom: 0.1rem; }
-/* in a row of panels the closing source lines sit level at the bottom */
-.grid > .panel:has(> .srcs:last-child) { display: flex; flex-direction: column; }
-.grid > .panel > .srcs:last-child { margin-top: auto; }
 .plain { display: grid; gap: 0.6rem; align-content: start; }
 
 .chip { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.12rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); white-space: nowrap; }
@@ -299,6 +301,17 @@ footer.foot { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; c
   .brief .tbl th:first-child, .brief .tbl td:first-child { padding-left: 0.5rem; }
 }
 @media (max-width: 640px) { .brief { padding: 1rem 0.9rem; } }
+/* on a phone the decisions read as a list, so no column is cut off at the side */
+@media screen and (max-width: 640px) {
+  .brief .dec-tbl, .brief .dec-tbl tbody, .brief .dec-tbl td { display: block; }
+  .brief .dec-tbl thead { display: none; }
+  .brief .dec-tbl tr { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 0.4rem; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); }
+  .brief .tbl.dec-tbl td { grid-column: 2; padding: 0.1rem 0; border: 0; width: auto; text-align: left; }
+  .brief .tbl.dec-tbl td:first-child { grid-column: 1; grid-row: 1 / span 4; padding-left: 0; }
+  .brief .dec-tbl td:nth-child(3)::before { content: "Our pick: "; color: var(--muted); }
+  .brief .dec-tbl td:nth-child(4)::before { content: "Other options: "; }
+  .brief .dec-tbl td:nth-child(5)::before { content: "Decide by: "; }
+}
 @media (prefers-reduced-motion: no-preference) { .opt-body, .tabs a { transition: border-color 0.15s, box-shadow 0.15s, color 0.15s; } }
 
 @media print {
