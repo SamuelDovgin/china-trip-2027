@@ -9,8 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/budget.css">
+<link rel="stylesheet" href="css/hongkong.css">
+<link rel="stylesheet" href="css/magazine.css">
+<link rel="stylesheet" href="css/planner.css">
 <link rel="stylesheet" href="css/ready.css">
 <link rel="stylesheet" href="css/shanghai.css">
+<link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/views.css">
 </head>
 <body>
@@ -20,10 +24,12 @@
     <a class="brand" href="#start"><span class="roundel" lang="zh-Hans" aria-hidden="true">京</span>China 2027</a>
     <nav class="tabs" aria-label="Sections">
       <a href="#start">Start here</a>
+      <a href="#plan">Plan the days</a>
       <a href="#beijing">Beijing</a>
       <a href="#guide">Guide and driver</a>
       <a href="#ready">Getting ready</a>
       <a href="#shanghai">Shanghai</a>
+      <a href="#hongkong">Hong Kong</a>
       <a href="#budget">Budget</a>
       <a href="#sources">Sources</a>
       <a href="#brief">One-page brief</a>
@@ -38,20 +44,28 @@
 <div class="wrap">
 <header class="view-head">
   <div class="eyebrow">Planning hub &middot; <span data-meta="draft"></span> &middot; <span data-meta="updated"></span></div>
-  <h1>China, spring 2027 <span class="zh" lang="zh-Hans" style="font-size:.6em;color:var(--muted)">北京 &middot; 上海</span></h1>
-  <div class="note"><strong>How to use this page</strong><span>Go down the seven decisions in order and pick an option at each; the running estimate below them follows your picks, and the other tabs hold the detail behind each choice. Every option, our pick at each step and every dollar figure come from pages saved and checked on 2 December 2026, listed under <a href="#sources">Sources</a>. Fares and hotel rates move, so check again before paying. Three things are still estimates: guide prices (no company has quoted for six yet), insurance (published averages, not quotes) and late-March hotel rates.</span></div>
+  <h1>China, spring 2027 <span class="zh" lang="zh-Hans" style="font-size:.6em;color:var(--muted)">北京 &middot; 上海 &middot; 香港</span></h1>
+  <div class="note"><strong>How to use this page</strong><span>Go down the seven decisions in order and pick an option at each; the running estimate below them follows your picks, and the other tabs hold the detail behind each choice. Every option, our pick at each step and every dollar figure come from pages saved and checked on 2 and 3 December 2026, listed under <a href="#sources">Sources</a>. Fares and hotel rates move, so check again before paying. Three things are still estimates: guide prices (no company has quoted for six yet), insurance (published averages, not quotes) and late-March hotel rates.</span></div>
   <dl class="facts">
-    <div><dt>Who</dt><dd>Six adults: five in their 20s, one in their 60s</dd></div>
+    <div><dt>Who</dt><dd>Six adults traveling together</dd></div>
     <div><dt>From</dt><dd>Chicago (five), New York (one)</dd></div>
     <div><dt>When</dt><dd>Spring 2027; we suggest 9 to 18 April</dd></div>
-    <div><dt>How long</dt><dd>Eight nights for four, fourteen for two</dd></div>
-    <div><dt>Style</dt><dd>One anchor a day, then wander</dd></div>
+    <div><dt>How long</dt><dd>Seven or eight nights for four, fourteen for two</dd></div>
+    <div><dt>Style</dt><dd>One planned sight a day, then shopping and wandering; no long hikes</dd></div>
   </dl>
 </header>
 
+<section id="cities">
+  <div class="section-head">
+    <h2>Which city feels like us?</h2>
+    <p>The three cities side by side: what each is like, what it is best for, how many day cards and hotels we have found there, and the lowest hotel rate seen. Open one for its top picks and hotels, or start planning days there.</p>
+  </div>
+  <div data-city-compare></div>
+</section>
+
 <section id="paths-sec">
   <div class="section-head">
-    <h2>Four ways the trip could run</h2>
+    <h2>Five ways the trip could run</h2>
     <p>Each line is one shape for the trip. The top row is the four who leave first, the bottom row is the two who stay two weeks. Solid stretches are nights in a city, drawn to scale; dashed stretches are the flights and the train.</p>
   </div>
   <div class="paths" id="paths"></div>
@@ -72,7 +86,9 @@
     <p>The detail behind each decision, roughly in the order the group will need it.</p>
   </div>
   <div class="grid three next-cards">
+    <a class="panel" href="#plan"><h3>Plan the days</h3><p>Build each day from cards: breakfast, the day's one plan, a district to wander, dinner and the evening, with photos, costs and metro or car for each.</p></a>
     <a class="panel" href="#beijing"><h3>Beijing <span class="zh" lang="zh-Hans">北京</span></h3><p>Where to stay, a draft day plan, the Great Wall day, what to book and when, shopping, food and evenings.</p></a>
+    <a class="panel" href="#hongkong"><h3>Hong Kong <span class="zh" lang="zh-Hant">香港</span></h3><p>Path E: a first week there for all six, the two's route on to Beijing, hotels, shopping, food and evenings.</p></a>
     <a class="panel" href="#guide"><h3>Guide and driver</h3><p>Three levels of help and what each costs for six, what recent travelers did, and the companies to ask.</p></a>
     <a class="panel" href="#ready"><h3>Getting ready</h3><p>A dated checklist from now to the flight home: visas, money apps, phones, health, insurance and luggage.</p></a>
     <a class="panel" href="#shanghai"><h3>Shanghai <span class="zh" lang="zh-Hans">上海</span></h3><p>The second week for the two: hotels, shopping districts, food, day trips and a draft week.</p></a>
@@ -83,14 +99,54 @@
 </div>
 </section>
 
+<!-- ============================== PLAN THE DAYS ============================== -->
+<section class="view" id="plan" hidden>
+<div class="wrap">
+<!--VIEW:planner-->
+<!-- Planner view: inner HTML for <section class="view" id="plan"><div class="wrap">.
+     Needs css/planner.css and, in this order, js/icons.js, js/planner-data.js, js/planner.js.
+     Cards come from data/cards/ via python3 tools/build_planner.py build. -->
+<header class="view-head pl-intro">
+  <div class="eyebrow">Plan the days</div>
+  <h1>Build your week, one card at a time</h1>
+  <p>Each day has five slots: breakfast, the day's one plan around midday, a district or market to wander, dinner, and the evening. Pick from the card deck by dragging a card onto a day, by tapping <b>+</b>, or by tapping an empty slot. Open any card for photos, why people rate it, what it costs and whether to take the metro or a car.</p>
+  <ul class="pl-legend" aria-label="Card types">
+    <li class="t-do"><span class="pl-legend-ic" data-icon="flag"></span>Do: the day's plan</li>
+    <li class="t-wander"><span class="pl-legend-ic" data-icon="walk"></span>Wander and shop</li>
+    <li class="t-eat"><span class="pl-legend-ic" data-icon="bowl"></span>Eat</li>
+    <li class="t-night"><span class="pl-legend-ic" data-icon="moon"></span>Evening</li>
+    <li class="t-trip"><span class="pl-legend-ic" data-icon="mountain"></span>Day trip</li>
+    <li class="t-classic"><span class="pl-legend-ic" data-icon="temple"></span>Classic, with a guide</li>
+  </ul>
+  <p class="small muted">Your plan stays in this browser. Use <b>Save plan file</b> to keep it or send it to the group, and <b>Load plan file</b> to open one. Costs are rough per-person typicals from the saved pages; distances are straight lines.</p>
+</header>
+
+<div id="planner" class="planner">
+  <div id="pl-bar" class="pl-bar"></div>
+  <nav id="pl-strip" class="pl-strip" aria-label="Days at a glance"></nav>
+  <div class="pl-main">
+    <div id="pl-trip" class="pl-trip" aria-label="Your days"></div>
+    <aside id="pl-deck" class="pl-deck" aria-label="Card deck"></aside>
+  </div>
+  <div id="pl-toast" class="pl-toast" role="status" hidden></div>
+</div>
+
+<dialog id="pl-detail" class="pl-detail"></dialog>
+<dialog id="pl-picker" class="pl-picker"></dialog>
+<dialog id="pl-io" class="pl-io"></dialog>
+<!--/VIEW:planner-->
+</div>
+</section>
+
 <!-- ============================== BEIJING ============================== -->
 <section class="view" id="beijing" hidden>
 <div class="wrap">
 <!--VIEW:beijing-->
 <!-- Beijing view: inner HTML for <section class="view" id="beijing"><div class="wrap">.
-     app.js fills #map, #districts and #days from js/data.js. Extra styles: css/views.css.
+     app.js fills the map ([data-map]), the place list ([data-map-list]), the day cards ([data-daycards]) and #days
+     from js/data.js. Extra styles: css/views.css.
      Figures checked against the saved pages on 2 December 2026; 1 USD = 6.662 CNY. -->
-<header class="view-head">
+<header class="view-head" data-city-hero="beijing" data-hotels-link="bj-hotels">
   <div class="eyebrow">Beijing <span class="zh" lang="zh-Hans">北京</span> &middot; about eight nights for all six</div>
   <h1>Beijing</h1>
   <p>Where to stay, what to book and when, the Great Wall day, a draft day plan, and where to shop, eat and spend the evenings. Prices are in US dollars at 6.662 yuan to the dollar, with yuan wherever you will pay in yuan. They were read on 2 December 2026 and will move.</p>
@@ -102,10 +158,14 @@
     <div><dt>Book first</dt><dd>Forbidden City, 7 days ahead at 07:00 Chicago</dd></div>
   </dl>
   <ul class="jump" aria-label="On this page">
+    <li><a href="#bj-picks">Top picks</a></li>
+    <li><a href="#bj-events">What's on</a></li>
     <li><a href="#stay">Where to stay</a></li>
+    <li><a href="#bj-hotels">Hotel shortlist</a></li>
     <li><a href="#bj-move">Getting around</a></li>
     <li><a href="#bj-book">Sights and booking</a></li>
     <li><a href="#bj-wall">Great Wall day</a></li>
+    <li><a href="#bj-cards">Day cards</a></li>
     <li><a href="#bj-plan">Day plan</a></li>
     <li><a href="#bj-shop">Shopping</a></li>
     <li><a href="#bj-eat">Eating</a></li>
@@ -114,32 +174,49 @@
   </ul>
 </header>
 
+<!-- ============ TOP PICKS (cards from data/cards/, drawn by js/citypages.js) ============ -->
+<section id="bj-picks">
+  <div class="section-head">
+    <h2>Top picks for us</h2>
+    <p>The places that recent reports, guides and locals rate most, matched to what the group asked for: shopping streets and big malls, art and design areas, food and cafes, night markets and rooftop bars. Each card says why people go and how to get there; add any of them to a day in the planner.</p>
+  </div>
+  <div data-city-picks="beijing" data-types="do,wander,eat,night,trip" data-limit="6"></div>
+</section>
+
+<section id="bj-events">
+  <div class="section-head">
+    <h2>What's on in April</h2>
+    <p>Festivals, pop-ups and big events near our dates, with whether the 2027 dates are confirmed or only follow earlier years.</p>
+  </div>
+  <div data-city-picks="beijing" data-types="event" data-limit="6"></div>
+</section>
+
 <!-- ============ WHERE TO STAY ============ -->
 <section id="stay">
   <div class="section-head">
     <h2>Where to stay</h2>
-    <p>One hotel for all eight nights saves a moving day. The research points to central Dongcheng <span class="zh" lang="zh-Hans">东城</span>, a few minutes from Jinyu Hutong <span class="zh" lang="zh-Hans">金鱼胡同</span>, Dengshikou <span class="zh" lang="zh-Hans">灯市口</span> or Dongdan <span class="zh" lang="zh-Hans">东单</span> stations. It is the most common pick for first-timers, it suits the traveler in their 60s best, and its subway lines reach most of the plan without a change. Sanlitun works better as an evening out than as a base. How much to spend on rooms is one of the <a href="#decide">decisions</a>.</p>
+    <p>One hotel for all eight nights saves a moving day. The research points to central Dongcheng <span class="zh" lang="zh-Hans">东城</span>, a few minutes from Jinyu Hutong <span class="zh" lang="zh-Hans">金鱼胡同</span>, Dengshikou <span class="zh" lang="zh-Hans">灯市口</span> or Dongdan <span class="zh" lang="zh-Hans">东单</span> stations. It is the most common pick for first-timers, the streets are flat and taxis reach the hotel doors, and its subway lines reach most of the plan without a change. Sanlitun works better as an evening out than as a base. How much to spend on rooms is one of the <a href="#decide">decisions</a>.</p>
   </div>
   <div class="stack-lg">
     <div class="stack">
       <div class="map-wrap">
-        <div class="map" id="map"></div>
-        <div class="districts" id="districts"></div>
+        <div class="map" data-map="beijing"></div>
+        <div class="districts" data-map-list="beijing"></div>
       </div>
-      <p class="small muted">The map is a sketch: pins show roughly where each area sits around the Forbidden City, not exact positions.</p>
+      <p class="small muted">Drawn to scale, north up. The numbers match the list; ring roads, lakes and parks are simplified outlines. Places beyond the edge are pointed to with their straight-line distance from the Forbidden City.</p>
     </div>
 
     <div class="stack">
       <h3>The base areas compared</h3>
       <div class="scroll-x"><table class="tbl wide">
-        <thead><tr><th>Area</th><th>What it is like</th><th>For the five in their 20s</th><th>For the one in their 60s</th><th>Subway</th></tr></thead>
+        <thead><tr><th>Area</th><th>What it is like</th><th>For this group</th><th>Subway</th></tr></thead>
         <tbody>
-          <tr><td><strong>Wangfujing and central Dongcheng</strong> <span class="zh" lang="zh-Hans">王府井</span></td><td>Shopping street, malls and the widest choice of hotels at every price. About 15 minutes on foot to the Forbidden City and Tiananmen. Goes quiet fairly early at night.</td><td>Good</td><td>Best: flat, short walks, cars reach the door, big hotels with lifts</td><td>Lines 1, 5 and 8 run to the hutongs, Qianmen, the Temple of Heaven, the Lama Temple and Guomao without a change</td></tr>
-          <tr><td><strong>Chongwenmen and Dongdan</strong> <span class="zh" lang="zh-Hans">崇文门</span></td><td>Quiet and less crowded, near the Temple of Heaven. The two cheapest hotels below stand beside Chongwenmen station. Little street life at night.</td><td>Fair</td><td>Good</td><td>Lines 2 and 5</td></tr>
-          <tr><td><strong>Qianmen and Dashilan</strong> <span class="zh" lang="zh-Hans">前门</span> <span class="zh" lang="zh-Hans">大栅栏</span></td><td>Old-Beijing streets, old-brand shops and food, with tourist crowds. Older hotels with smaller rooms. Many lanes are closed to cars, so stay on the Zhushikou <span class="zh" lang="zh-Hans">珠市口</span> side. About 3 km from Beijing South station for the Shanghai train.</td><td>Good</td><td>Fair, Zhushikou side only</td><td>Qianmen Lines 2 and 8; Zhushikou Lines 7 and 8</td></tr>
-          <tr><td><strong>Sanlitun and Dongzhimen</strong> <span class="zh" lang="zh-Hans">三里屯</span></td><td>Restaurants, bars, Taikoo Li shopping and embassies. More than 5 km from the old sights: 30 to 40 minutes each way. Dongzhimen is the end of the Airport Express.</td><td>Best</td><td>Good hotels and car access, but a ride every day</td><td>Tuanjiehu Lines 3 and 10; Dongzhimen Lines 2 and 13</td></tr>
-          <tr><td><strong>Guomao and the business district</strong> <span class="zh" lang="zh-Hans">国贸</span></td><td>Business and luxury hotels, big malls and skyline dining. Quiet streets at night.</td><td>Good for malls</td><td>Good: modern hotels with English-speaking staff</td><td>Lines 1 and 10</td></tr>
-          <tr><td><strong>Houhai, Gulou and Nanluoguxiang</strong> <span class="zh" lang="zh-Hans">后海</span> <span class="zh" lang="zh-Hans">鼓楼</span></td><td>Lakes, hutong lanes, bars and live music. Lanes are hard for taxis and suitcases, walls are thin, few rooms have two beds, and some guesthouses cannot register foreigners.</td><td>Best atmosphere</td><td>Weakest</td><td>Lines 6 and 8</td></tr>
+          <tr><td><strong>Wangfujing and central Dongcheng</strong> <span class="zh" lang="zh-Hans">王府井</span></td><td>Shopping street, malls and the widest choice of hotels at every price. About 15 minutes on foot to the Forbidden City and Tiananmen. Goes quiet fairly early at night.</td><td>Best all round: flat, short walks to the sights, cars reach the door, the widest choice of hotels</td><td>Lines 1, 5 and 8 run to the hutongs, Qianmen, the Temple of Heaven, the Lama Temple and Guomao without a change</td></tr>
+          <tr><td><strong>Chongwenmen and Dongdan</strong> <span class="zh" lang="zh-Hans">崇文门</span></td><td>Quiet and less crowded, near the Temple of Heaven. The two cheapest hotels below stand beside Chongwenmen station. Little street life at night.</td><td>Good value and quiet, but little to do at night</td><td>Lines 2 and 5</td></tr>
+          <tr><td><strong>Qianmen and Dashilan</strong> <span class="zh" lang="zh-Hans">前门</span> <span class="zh" lang="zh-Hans">大栅栏</span></td><td>Old-Beijing streets, old-brand shops and food, with tourist crowds. Older hotels with smaller rooms. Many lanes are closed to cars, so stay on the Zhushikou <span class="zh" lang="zh-Hans">珠市口</span> side. About 3 km from Beijing South station for the Shanghai train.</td><td>Good for old-Beijing atmosphere; stay on the Zhushikou side so cars can reach the hotel</td><td>Qianmen Lines 2 and 8; Zhushikou Lines 7 and 8</td></tr>
+          <tr><td><strong>Sanlitun and Dongzhimen</strong> <span class="zh" lang="zh-Hans">三里屯</span></td><td>Restaurants, bars, Taikoo Li shopping and embassies. More than 5 km from the old sights: 30 to 40 minutes each way. Dongzhimen is the end of the Airport Express.</td><td>Best for evenings out, but a 30 to 40 minute ride to the sights every day</td><td>Tuanjiehu Lines 3 and 10; Dongzhimen Lines 2 and 13</td></tr>
+          <tr><td><strong>Guomao and the business district</strong> <span class="zh" lang="zh-Hans">国贸</span></td><td>Business and luxury hotels, big malls and skyline dining. Quiet streets at night.</td><td>Good for malls and modern hotels with English-speaking staff</td><td>Lines 1 and 10</td></tr>
+          <tr><td><strong>Houhai, Gulou and Nanluoguxiang</strong> <span class="zh" lang="zh-Hans">后海</span> <span class="zh" lang="zh-Hans">鼓楼</span></td><td>Lakes, hutong lanes, bars and live music. Lanes are hard for taxis and suitcases, walls are thin, few rooms have two beds, and some guesthouses cannot register foreigners.</td><td>Best atmosphere, but the hardest with suitcases and taxis</td><td>Lines 6 and 8</td></tr>
         </tbody>
       </table></div>
       <p class="srcs"><span>Sources:</span> <a href="https://www.chinahighlights.com/beijing/best-neighborhoods-to-stay-in-beijing.htm">China Highlights</a> <a href="https://chinasurvivalkit.com/blog/where-to-stay-in-beijing">China Survival Kit</a> <a href="https://www.lonelyplanet.com/articles/best-neighborhoods-in-beijing-china">Lonely Planet</a> <a href="https://www.babagoeschina.com/beijing-where-to-stay/">Baba Goes China</a> <a href="https://travelchinaguide.com/package/beijing/where-to-stay.htm">TravelChinaGuide</a></p>
@@ -161,7 +238,7 @@
           <h4>How six can sleep</h4>
           <ul>
             <li>Three rooms with two beds is the usual answer. A search for six adults in three rooms for seven nights, all three rooms with tax: Xinqiao $1,627, Peace $2,550, Sunworld Dynasty $3,017, Regent $4,386, Hilton $5,704, Waldorf Astoria $9,469.</li>
-            <li>A fourth room, so the traveler in their 60s has one alone, adds about a third.</li>
+            <li>A fourth room, so the two who stay longer have a room each, adds about a third.</li>
             <li>Rooms for three, so six fit in two: Xiaofengxian Mansion near Qianmen (two beds and a sofa bed) $182 a night; The Imperia Alley (three double beds) $201; Happy Dragon Saga (queen and single) $128.</li>
             <li>One unit for all six, seven nights with tax: an Ascott three-bedroom apartment with breakfast, $3,455, outside the centre; or the Xiaofengxian Governor's Suite, $3,467.</li>
           </ul>
@@ -179,6 +256,14 @@
       <p class="srcs"><span>Sources:</span> <a href="https://us.trip.com/hotels/list?city=1&amp;checkin=2027/04/10&amp;checkout=2027/04/17&amp;adult=2&amp;children=0&amp;crn=1&amp;curr=CNY&amp;locale=en-US&amp;listFilters=8~31*8*31*2%2C16~4*16*4*2%2C4~2*4*2*2">Trip.com, two-bed rooms</a> <a href="https://us.trip.com/hotels/list?city=1&amp;checkin=2027/04/10&amp;checkout=2027/04/17&amp;adult=6&amp;children=0&amp;crn=3&amp;curr=CNY&amp;locale=en-US&amp;listFilters=8~31*8*31*2%2C4~2*4*2*2">Trip.com, six in three rooms</a> <a href="https://us.trip.com/hotels/list?city=1&amp;checkin=2027/04/10&amp;checkout=2027/04/17&amp;adult=6&amp;children=0&amp;crn=1&amp;curr=CNY&amp;locale=en-US&amp;listFilters=66~3*66*3*2">Trip.com, one unit for six</a> <a href="https://chinasurvivalkit.com/blog/china-hotel-check-in-foreigner">hotel check-in guide</a> <a href="https://english.shanghai.gov.cn/en-Latest-WhatsNew/20240529/6ff842313deb45e1b14cf5fd2a01d065.html">May 2024 notice</a> <a href="https://english.www.gov.cn/news/202407/26/content_WS66a2d827c6d0868f4e8e975c.html">July 2024 circular</a></p>
     </div>
   </div>
+</section>
+
+<section id="bj-hotels">
+  <div class="section-head">
+    <h2>Hotel shortlist</h2>
+    <p>Hotels in the areas above, in three groups: Hilton, Hyatt and other big brands; stylish smaller hotels in lively streets; and plain, clean hotels near the metro. Location counts most for us, so each card gives the nearest station, what is in walking distance and how six would sleep. Rates are what the booking sites showed for our dates; set one as our base and the planner measures distances from it.</p>
+  </div>
+  <div data-city-hotels="beijing"></div>
 </section>
 
 <!-- ============ GETTING AROUND ============ -->
@@ -208,8 +293,8 @@
     <div class="panel">
       <h3>Van with a driver</h3>
       <ul>
-        <li>Eight hours from a central hotel: a seven-seat Buick GL8 is $140 in the city and $170 to the Great Wall; a 15-seat van is $150 and $185.</li>
-        <li>The GL8 carries the six with about four large bags. With a guide on board there are seven passengers, so book the bigger van.</li>
+        <li>Wild Great Wall's six-seat Buick, for up to six guests, is CNY 1,090 ($164) for a Mutianyu day. Tour-Beijing offers its vans only to groups of three to five and puts six in a 19-seat Coaster: $180 for eight hours in the city, $250 to Mutianyu.</li>
+        <li>The six-seat Buick takes the six with about four large bags. With a guide on board there are seven passengers, so book a bigger van.</li>
       </ul>
     </div>
     <div class="panel">
@@ -237,7 +322,7 @@
         <tbody>
           <tr><td><strong>Forbidden City</strong> <span class="zh" lang="zh-Hans">故宫</span></td><td>CNY 60 ($9); CNY 40 until 31 March; two galleries CNY 10 each</td><td>3 to 4 hours, 5 to 6 with the galleries; about 3.5 km on foot, level</td><td>The museum's own site only. Sales open at 20:00 Beijing time seven days ahead (07:00 Chicago, 08:00 New York), and nothing is sold on the day. Pick a morning or afternoon session (afternoon entry from 11:00). Enter by Donghuamen <span class="zh" lang="zh-Hans">东华门</span> to skip Tiananmen's double security check.</td><td><span class="chip warn">Mondays</span></td></tr>
           <tr><td><strong>Tiananmen Square</strong> <span class="zh" lang="zh-Hans">天安门广场</span></td><td>Free</td><td>20 to 30 minutes, plus a 30 to 90 minute security queue</td><td>1 to 7 days ahead in a Chinese WeChat mini-program; easiest through the hotel desk</td><td>No</td></tr>
-          <tr><td><strong>National Museum</strong> <span class="zh" lang="zh-Hans">中国国家博物馆</span></td><td>Free</td><td>About 3 hours; a priority lane for 60 and over</td><td>English site, from 17:00 Beijing time seven days ahead (04:00 Chicago). Five people per booking and one booking per account a week, so two people book. Every date was full in November 2026.</td><td><span class="chip warn">Mondays</span></td></tr>
+          <tr><td><strong>National Museum</strong> <span class="zh" lang="zh-Hans">中国国家博物馆</span></td><td>Free</td><td>About 3 hours</td><td>English site, from 17:00 Beijing time seven days ahead (04:00 Chicago). Five people per booking and one booking per account a week, so two people book. Every date was full in November 2026.</td><td><span class="chip warn">Mondays</span></td></tr>
           <tr><td><strong>Temple of Heaven</strong> <span class="zh" lang="zh-Hans">天坛</span></td><td>CNY 34 ($5.10) combined ticket</td><td>About 2 hours; flat, with ramps</td><td>At the gate with a passport; cash or Visa/Mastercard. Coach groups arrive 10:00 to 14:00, so come early.</td><td><span class="chip warn">Halls on Mondays</span></td></tr>
           <tr><td><strong>Summer Palace</strong> <span class="zh" lang="zh-Hans">颐和园</span></td><td>CNY 30 ($4.50)</td><td>3.5 to 4 hours; enter by the North Palace Gate (Line 4) and walk downhill</td><td>At the gate. A six-seat electric boat is CNY 200 ($30) an hour.</td><td>Inner halls disputed</td></tr>
           <tr><td><strong>Mutianyu Great Wall</strong> <span class="zh" lang="zh-Hans">慕田峪长城</span></td><td>About CNY 200 ($30) with shuttle and lift</td><td>A full day</td><td>Real-name tickets open 15 to 30 days ahead. See <a href="#bj-wall">the Great Wall day</a>.</td><td>No</td></tr>
@@ -245,10 +330,9 @@
           <tr><td><strong>Drum and Bell Towers</strong> <span class="zh" lang="zh-Hans">鼓楼</span> <span class="zh" lang="zh-Hans">钟楼</span> and the Shichahai lakes <span class="zh" lang="zh-Hans">什刹海</span></td><td>Lanes free; both towers CNY 30</td><td>2 to 4 hours. Drumming on the hour from 10:00 to 17:00, except 12:00.</td><td>Towers at the door. Prince Gong's Mansion <span class="zh" lang="zh-Hans">恭王府</span> needs a WeChat booking.</td><td><span class="chip warn">Towers Mondays</span></td></tr>
           <tr><td><strong>Jingshan</strong> <span class="zh" lang="zh-Hans">景山</span> and <strong>Beihai</strong> <span class="zh" lang="zh-Hans">北海</span></td><td>CNY 2 (CNY 10 in peony season); Beihai CNY 10</td><td>1 hour and 2 hours; Jingshan is a 15 to 20 minute climb</td><td>At the gate with a passport. Jingshan's south gate is 2 minutes from the Forbidden City's exit.</td><td>No</td></tr>
           <tr><td><strong>798 Art District</strong> <span class="zh" lang="zh-Hans">798艺术区</span></td><td>Free; some shows charge</td><td>Half a day</td><td>Nothing to book</td><td>Some galleries Mondays</td></tr>
-          <tr><td><strong>Universal Beijing</strong> <span class="zh" lang="zh-Hans">北京环球度假区</span></td><td>CNY 418 to 693 ($63 to $104) by date in autumn 2026; 65 and over about 25% less</td><td>A full day</td><td>Online only, dated, one ticket per passport. Tuesday to Thursday is cheapest.</td><td>No</td></tr>
         </tbody>
       </table></div>
-      <p class="srcs"><span>Sources:</span> <a href="https://intl.dpm.org.cn/visit.html">Palace Museum</a> <a href="https://bookingticket.dpm.org.cn/">Palace Museum tickets</a> <a href="https://en.chnmuseum.cn/visit_692/">National Museum</a> <a href="https://english.beijing.gov.cn/specials/ticketing/">Beijing ticketing</a> <a href="https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753312.html">park tickets</a> <a href="https://www.universalbeijingresort.com/en/tickets-offers">Universal Beijing</a></p>
+      <p class="srcs"><span>Sources:</span> <a href="https://intl.dpm.org.cn/visit.html">Palace Museum</a> <a href="https://bookingticket.dpm.org.cn/">Palace Museum tickets</a> <a href="https://en.chnmuseum.cn/visit_692/">National Museum</a> <a href="https://english.beijing.gov.cn/specials/ticketing/">Beijing ticketing</a> <a href="https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753312.html">park tickets</a></p>
     </div>
 
     <div class="grid two">
@@ -267,7 +351,7 @@
       <div class="note warn">
         <strong>Mondays and holidays</strong>
         <span>The Forbidden City, the National Museum, the Temple of Heaven halls, the Confucius Temple and the Drum and Bell Towers close on Mondays. Avoid the Qingming holiday (3 to 5 April 2027) and Labour Day (1 to 5 May); the best windows are about 10 to 30 April, or from 6 May. From 14 March 2027 Beijing is 13 hours ahead of Chicago.</span>
-        <span>For the traveler in their 60s: the Forbidden City is about 3.5 km of level walking, the Summer Palace has a near-flat lakeside path, and the museum has a lane for 60 and over. Senior discounts for foreign passports are unconfirmed.</span>
+        <span>How much walking: the Forbidden City is about 3.5 km on level paving, and the Summer Palace has a near-flat lakeside path.</span>
       </div>
     </div>
   </div>
@@ -285,7 +369,7 @@
       <div class="scroll-x"><table class="tbl wide">
         <thead><tr><th>Way there</th><th class="n">Six people</th><th class="n">Each</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>Van with a driver, no guide</strong></td><td class="n">$164 to $185</td><td class="n">$27 to $31</td><td>Hotel to hotel; the driver speaks little English. The cost estimate uses $170.</td></tr>
+          <tr><td><strong>Van with a driver, no guide</strong></td><td class="n">$164 to $250</td><td class="n">$27 to $42</td><td>Hotel to hotel; the driver speaks little English. A six-seat Buick is $164; a firm that gives six a 19-seat coach charges $250. The cost estimate uses $164.</td></tr>
           <tr><td><strong>Official tourist bus</strong></td><td class="n">CNY 480 ($72)</td><td class="n">CNY 80 return</td><td>Pay on board. Leaves the Qianmen hub 7:00 to 11:00 and Dongzhimen Exit H at 9:10; comes back 13:00 to 16:00.</td></tr>
           <tr><td><strong>Mu Bus</strong></td><td class="n">$120 to $150</td><td class="n">$20 to $25</td><td>Sold on Viator with entry and shuttle included; from Dongzhimen at 8:00 and 10:00; lifts extra.</td></tr>
           <tr><td><strong>Private guided day</strong></td><td class="n">$432 to $776</td><td class="n">$72 to $129</td><td>From a half day without lunch or lifts to an all-in day. Catherine Lu Tours charges $110 a head with lunch and lifts.</td></tr>
@@ -305,9 +389,9 @@
         </ul>
       </div>
       <div class="note warn">
-        <strong>The toboggan and the traveler in their 60s</strong>
-        <span>Five secondary sources say people over 60 may not ride the toboggan; the official notice states no age rule. In March 2025 a traveler over 65 was refused after queueing and rode the chairlift down alone. That is one report, but it agrees with the secondary sources.</span>
-        <span>A plan that works either way: all six take the chairlift up, five toboggan down and the sixth rides the chairlift down. Everyone pays CNY 140.</span>
+        <strong>The toboggan&rsquo;s age rule</strong>
+        <span>Five secondary sources say riders over 60 may be turned away; the official notice states no age rule. In March 2025 one traveler over 65 was refused after queueing. That is one report, but it agrees with the secondary sources.</span>
+        <span>A plan that works either way: everyone takes the chairlift up and comes down by toboggan or chairlift. Everyone pays CNY 140.</span>
         <span>Toboggan queues of about two hours were reported in June 2025 and on the 2026 Qingming holiday, so go early.</span>
       </div>
     </div>
@@ -329,14 +413,23 @@
   </div>
 </section>
 
+<!-- ============ DAY CARDS ============ -->
+<section id="bj-cards">
+  <div class="section-head">
+    <h2>Day cards, ranked</h2>
+    <p>Each card is one day: a planned sight around midday, then a shopping street, market or mall close by, usually on foot. S days are the ones not to miss, A days are very good, and B days suit a spare or rainy day. Eight nights leave room for about seven cards; the draft plan below is one way to fit them around Monday closings.</p>
+  </div>
+  <div class="tiers" data-daycards="beijing"></div>
+</section>
+
 <!-- ============ DRAFT PLAN ============ -->
 <section id="bj-plan">
   <div class="section-head">
     <h2>A draft eight-night plan</h2>
-    <p>Saturday to Sunday, for example 10 to 18 April or 8 to 16 May 2027. One anchor around midday, then a district to wander, with the Wall on the Monday when most sights close. It is a draft to argue over, not a booking list.</p>
+    <p>Saturday to Sunday, for example 10 to 18 April or 8 to 16 May 2027, built from the day cards above: the four S days, three A days and three evenings. The Wall goes on the Monday, when most sights close; the Forbidden City goes midweek, when it is calmer; the weekend days take cards that cope with crowds. It is a draft to argue over, not a booking list.</p>
   </div>
   <div class="days" id="days"></div>
-  <p class="small muted" style="margin-top:.8rem">For a five-night stay: days 1 to 4 as above, then the Summer Palace, or the Lama Temple, Wudaoying and 798, on day 5. Universal Beijing can replace day 5 or 6, and the group can split that day if the traveler in their 60s would rather do something quieter.</p>
+  <p class="small muted" style="margin-top:.8rem">For a five-night stay: days 1 to 4 as above, then 798 or the Drum Tower and the hutongs on day 5. Any day can be swapped for another card above, as long as Monday closings are kept in mind.</p>
 </section>
 
 <!-- ============ SHOPPING ============ -->
@@ -434,7 +527,7 @@
         <ul>
           <li>Guomao <span class="zh" lang="zh-Hans">国贸</span>: China World Mall, with a DJI store and one of the city's tax-refund centres, and SKP, which refunds tax at the till.</li>
           <li>THE BOX in Chaowai <span class="zh" lang="zh-Hans">朝外</span>: a youth mall with more than 50 first or flagship stores and over 100 brands, a skate park, Miniso, KTV and a rooftop.</li>
-          <li>Pop Mart's largest Beijing store, nearly 500 square metres on two floors, opened at Hopson One mall in July 2026. Its POP LAND park in Chaoyang Park <span class="zh" lang="zh-Hans">朝阳公园</span>, near Zaoying station (Line 14), has been fully open since 30 July 2026, 10:00 to 20:00.</li>
+          <li>Pop Mart's largest Beijing store, nearly 500 square metres on two floors, opened at Hopson One mall in July 2026.</li>
         </ul>
         <p class="srcs"><a href="https://www.chinabound.cn/s/202607/20/WS6a5dc793498e23165e0710c4/tax-refund.html">China Bound, refunds</a> <a href="https://english.beijing.gov.cn/travellinginbeijing/routes/202605/t20260502_4634052.html">THE BOX</a> <a href="https://www.thebeijinger.com/node/1664849">The Beijinger</a> <a href="https://english.beijing.gov.cn/latest/news/202607/t20260722_4777065.html">Pop Mart</a> <a href="https://english.beijing.gov.cn/consuminginbeijing/news/202608/t20260805_4809822.html">POP LAND</a></p>
       </div>
@@ -715,7 +808,7 @@
         <h3>The driver and van</h3>
         <ul>
           <li>The driver is separate and speaks little or no English. Wild Great Wall's drivers work 9-hour days.</li>
-          <li>Without a guide, the six fit one Buick GL8-type van (six passenger seats) with about four large bags.</li>
+          <li>Without a guide, the six fit one six-seat Buick van with about four large bags, as Wild Great Wall rents it. Tour-Beijing gives its vans only to groups of three to five and puts six in a 19-seat Coaster.</li>
           <li>With a guide there are seven passengers, so book an 8 to 15-seat van. For airport runs, the 15-seat van takes six standard suitcases and four carry-ons.</li>
         </ul>
       </div>
@@ -734,8 +827,8 @@
         <thead><tr><th>What</th><th class="n">Six people</th><th class="n">Each</th><th>Range and notes</th></tr></thead>
         <tbody>
           <tr><td>Guide only, 8-hour day</td><td class="n">$135</td><td class="n">$23</td><td>$120 to $150 (CNY 800 to 1,000); a ToursByLocals guide day in Beijing is $208</td></tr>
-          <tr><td>Van with driver, city day, no guide</td><td class="n">$160</td><td class="n">$27</td><td>$140 to $218; a GL8 is $140</td></tr>
-          <tr><td>Van with driver, Great Wall day</td><td class="n">$170</td><td class="n">$28</td><td>$164 to $185: Wild Great Wall six-seater CNY 1,090, GL8 $170, 15-seat van $185</td></tr>
+          <tr><td>Van with driver, city day, no guide</td><td class="n">$180</td><td class="n">$30</td><td>$180 to $218: HelloChinaTrip's business MPV for four to six, or Tour-Beijing's 19-seat Coaster, the size it gives groups of six, at $180</td></tr>
+          <tr><td>Van with driver, Great Wall day</td><td class="n">$164</td><td class="n">$27</td><td>$164 to $250: Wild Great Wall's six-seat Buick CNY 1,090; Tour-Beijing's 19-seat Coaster $250</td></tr>
           <tr><td>Van for six plus a guide, city day</td><td class="n">$190</td><td class="n">$32</td><td>$150 to $237</td></tr>
           <tr><td>Guide and van together, with tips</td><td class="n">$385</td><td class="n">$64</td><td>$315 to $455; all-in packages run $516 for a city day and $660 for a Wall day</td></tr>
           <tr><td>Airport van for six, one way</td><td class="n">$90 / $120</td><td class="n">$15 / $20</td><td>Capital (PEK) / Daxing (PKX), 15-seat van; $35 more with a guide to meet you</td></tr>
@@ -758,7 +851,7 @@
         <div class="pc-label">Level 1</div>
         <h3>On our own</h3>
         <p class="figure-line">$225 to $900<small>for six; $40 to $150 each</small></p>
-        <p class="small">Subway, DiDi in two cars, the airport train or taxis, and a bus or van to the Great Wall. The cost estimate adds only the Wall-day van here, <strong>$170</strong> (about $28 each); everyday transport is in the daily budget and the airport runs are counted separately.</p>
+        <p class="small">Subway, DiDi in two cars, the airport train or taxis, and a bus or van to the Great Wall. The cost estimate adds only the Wall-day van here, <strong>$164</strong> (about $27 each); everyday transport is in the daily budget and the airport runs are counted separately.</p>
         <div class="pc-label">What it buys</div>
         <ul>
           <li>The lowest cost and the most freedom.</li>
@@ -851,7 +944,6 @@
         <h3>A party of six, and trip shape</h3>
         <ul>
           <li>The only independent party of six (three generations, March 2025) took a premium six-seat DiDi from their hotel to a tour meeting point near Wangfujing for CNY 53 ($8), booked a charter car for the Wall the day before at CNY 1,000 ($150) return, and booked a Forbidden City walking tour online.</li>
-          <li>No account from a group of friends in their 20s was found.</li>
           <li>Of 25 itineraries, 19 combined Beijing and Shanghai. Of the 8 that give an order, 6 started in Beijing.</li>
         </ul>
       </div>
@@ -870,7 +962,7 @@
   <div class="scroll-x"><table class="tbl wide">
     <thead><tr><th>Company</th><th>Type</th><th>Operating</th><th>Price basis</th><th>Notes and sample prices</th></tr></thead>
     <tbody>
-      <tr><td><strong><a href="https://www.tour-beijing.com/car_rental/">Tour-Beijing.com</a></strong></td><td>Beijing agency, value</td><td><span class="chip ok">Yes</span></td><td>Per head, 6 to 9 band; vans by the day</td><td>A five-day package is $339 a head at six to nine, with airport runs. GL8 van $140 a city day, $170 to Mutianyu. 20% deposit.</td></tr>
+      <tr><td><strong><a href="https://www.tour-beijing.com/car_rental/">Tour-Beijing.com</a></strong></td><td>Beijing agency, value</td><td><span class="chip ok">Yes</span></td><td>Per head, 6 to 9 band; vans by the day</td><td>A five-day package is $339 a head at six to nine, with airport runs. Vans go to groups of three to five; six get a 19-seat Coaster, $180 a city day and $250 to Mutianyu. 20% deposit.</td></tr>
       <tr><td><strong><a href="https://www.catherinelutours.com/beijing-tours/cl-g-01.html">Catherine Lu Tours</a></strong></td><td>Beijing agency, value to mid</td><td><span class="chip ok">Yes</span></td><td>Per head, 1 to 10 people</td><td>At six: all-in Great Wall day $110 a head; city day $86. 30% deposit.</td></tr>
       <tr><td><strong><a href="https://wildgreatwall.com/car-hire-to-great-wall-from-beijing/">Wild Great Wall</a></strong></td><td>Great Wall specialist</td><td><span class="chip ok">Yes</span></td><td>Per vehicle or per head</td><td>Six-seat van CNY 1,090 ($164) for 9 hours; the site calls its van table indicative.</td></tr>
       <tr><td><strong><a href="https://www.greatwallhiking.com/hiking-tours/glory-of-great-wall-hiking-one-day-at-mutianyu-private">Great Wall Hiking</a></strong></td><td>Great Wall specialist</td><td><span class="chip ok">Yes</span></td><td>Per head, by group size</td><td>Private Mutianyu day $118 a head at six. Travel insurance required.</td></tr>
@@ -911,7 +1003,7 @@
         <li>The van: model and seats. With a guide aboard, seven passengers need an 8 to 15-seat van; with suitcases, the 15-seat.</li>
         <li>Who books the timed tickets (Forbidden City tickets go on sale at 20:00 Beijing time, seven days ahead), and what passport details they need.</li>
         <li>No shopping stops: put it in writing.</li>
-        <li>A slower pace and lifts for the traveler in their 60s, and their view of the toboggan age rule.</li>
+        <li>The pace you want (one main sight a day, no long hikes), and their view of the toboggan&rsquo;s age rule.</li>
         <li>Insurance: some, such as Great Wall Hiking, require it.</li>
         <li>How to reach the guide and driver on the day (WeChat or WhatsApp), and what happens if the van is late.</li>
       </ul>
@@ -1305,7 +1397,7 @@
         <h4>Medicare does not travel</h4>
         <p>Medicare &ldquo;usually doesn&rsquo;t cover health care while you&rsquo;re traveling outside the U.S.&rdquo; <a class="r-src" href="https://www.medicare.gov/coverage/travel-outside-the-u.s." target="_blank" rel="noopener">Source</a></p>
         <p>Medigap plans C, D, F, G, M and N pay 80% of emergency care that begins in the first 60 days of a trip, after a $250 yearly deductible, up to $50,000 over a lifetime. Medicare does not pay for medical evacuation. <a class="r-src" href="https://www.medicare.gov/publications/11037-medicare-coverage-outside-the-united-states.pdf" target="_blank" rel="noopener">Source</a> <a class="r-src" href="https://www.cdc.gov/yellow-book/hcp/health-care-abroad/travel-insurance.html" target="_blank" rel="noopener">Source</a></p>
-        <p>So the traveller in their 60s needs a travel medical policy like everyone else, with Medigap at most a backstop.</p>
+        <p>So anyone on Medicare needs a travel medical policy like everyone else, with Medigap at most a backstop.</p>
         <p>Hospitals usually want payment or a deposit before treatment, and most do not accept US insurance. Expect to pay by card and claim later. <a class="r-src" href="https://china.usembassy-china.org.cn/medical-assistance/" target="_blank" rel="noopener">Source</a></p>
       </div>
     </div>
@@ -1468,28 +1560,49 @@
 <!-- Shanghai view. Inner HTML for <section class="view" id="shanghai"><div class="wrap">. Needs css/shanghai.css.
      Every figure was checked on 2 December 2026 against the saved copy (page.txt) of the page linked beside it,
      or against data/prices/shanghai_in_depth.csv. Yuan are converted at 1 USD = 6.662 CNY. -->
-<header class="view-head">
+<header class="view-head" data-city-hero="shanghai" data-hotels-link="sh-hotels">
   <div class="eyebrow">Week two &middot; for the two who stay on &middot; checked against saved pages, 2 Dec 2026</div>
   <h1>Shanghai <span class="zh" lang="zh-Hans">上海</span></h1>
   <p>About six nights for the two travelers who carry on after Beijing: the fast train down, one planned thing around midday, a district to wander after it, and the flight home from Shanghai. The first part also helps the whole group decide whether Shanghai belongs in the plan.</p>
   <dl class="facts">
-    <div><dt>Who</dt><dd>Two: one in their 20s, one in their mid-60s</dd></div>
+    <div><dt>Who</dt><dd>The two who stay two weeks</dd></div>
     <div><dt>Nights</dt><dd>About 6, after 8 in Beijing</dd></div>
     <div><dt>In and out</dt><dd>Train from Beijing, fly home from Shanghai</dd></div>
     <div><dt>Room</dt><dd>One twin room</dd></div>
     <div><dt>Exchange rate</dt><dd>1 USD = 6.662 CNY</dd></div>
   </dl>
   <nav class="sh-toc" aria-label="On this page">
+    <a href="#sh-picks">Top picks</a>
+    <a href="#sh-events">What's on</a>
     <a href="#sh-why">Why and when</a>
     <a href="#sh-travel">Getting there and home</a>
     <a href="#sh-stay">Where to stay</a>
+    <a href="#sh-hotels">Hotel shortlist</a>
     <a href="#sh-shop">Shopping</a>
     <a href="#sh-eat">Eating</a>
+    <a href="#sh-cards">Day cards</a>
     <a href="#sh-week">A week for the two</a>
     <a href="#sh-daytrips">Day trips</a>
     <a href="#sh-other">Other options</a>
   </nav>
 </header>
+
+<!-- ============ TOP PICKS (cards from data/cards/, drawn by js/citypages.js) ============ -->
+<section id="sh-picks">
+  <div class="section-head">
+    <h2>Top picks for us</h2>
+    <p>The places that recent reports, guides and locals rate most, matched to what the group asked for: shopping streets and big malls, art and design areas, food and cafes, night markets and rooftop bars. Each card says why people go and how to get there; add any of them to a day in the planner.</p>
+  </div>
+  <div data-city-picks="shanghai" data-types="do,wander,eat,night,trip" data-limit="6"></div>
+</section>
+
+<section id="sh-events">
+  <div class="section-head">
+    <h2>What's on in April</h2>
+    <p>Festivals, pop-ups and big events near our dates, with whether the 2027 dates are confirmed or only follow earlier years.</p>
+  </div>
+  <div data-city-picks="shanghai" data-types="event" data-limit="6"></div>
+</section>
 
 <!-- ============ 1. WHY, FOR WHOM, WHEN ============ -->
 <section id="sh-why">
@@ -1503,8 +1616,8 @@
       <h3>What a week adds after Beijing</h3>
       <ul>
         <li><strong>An easier city.</strong> One comparison finds English more common, the metro signs bilingual, and restaurants and services used to foreigners.</li>
-        <li><strong>Shopping that suits people in their 20s.</strong> One guide rates Shanghai the country's capital of fashion and design. Its strengths are Chinese, Korean and young labels on walkable streets, plus services that fit a short stay: made-to-measure clothes with two-day express, and prescription glasses in about 20 minutes.</li>
-        <li><strong>Little effort for the traveler in their 60s.</strong> The big malls are reached straight from the metro, and Suzhou is about half an hour away by fast train.</li>
+        <li><strong>Fashion and design shopping.</strong> One guide rates Shanghai the country's capital of fashion and design. Its strengths are Chinese, Korean and young labels on walkable streets, plus services that fit a short stay: made-to-measure clothes with two-day express, and prescription glasses in about 20 minutes.</li>
+        <li><strong>Easy days.</strong> The big malls are reached straight from the metro, and Suzhou is about half an hour away by fast train.</li>
         <li><strong>The cost.</strong> Shanghai runs dearer. One guide puts Beijing 10 to 20% cheaper overall, and travelers report spending CNY 944 ($142) a day each in Shanghai against CNY 650 ($98) in Beijing.</li>
       </ul>
       <p class="srcs"><span>Sources:</span> <a href="https://notesfromchina.com/blog/beijing-vs-shanghai/" target="_blank" rel="noopener">Notes From China</a> <a href="https://chinasurvivalkit.com/blog/beijing-vs-shanghai" target="_blank" rel="noopener">China Survival Kit</a> <a href="https://www.budgetyourtrip.com/china/shanghai" target="_blank" rel="noopener">BudgetYourTrip Shanghai</a> <a href="https://www.budgetyourtrip.com/china/beijing" target="_blank" rel="noopener">BudgetYourTrip Beijing</a></p>
@@ -1601,7 +1714,6 @@
       <p class="small muted">Per person, one way. Fares on this line have floated below a higher ceiling since 26 May 2026; 2026 sightings were about CNY 500–670 in second class, about CNY 933 in first and from CNY 1,748 in business. The budget figure is a typical fare plus the booking fee.</p>
       <ul>
         <li><strong>Seats together.</strong> One traveler found every train on their date shown as waitlisted on Trip.com on the day sales opened; the official 12306 app sold seats, and Trip.com caught up shortly after. By the same thread, neither lets you choose two seats together, only window or aisle.</li>
-        <li><strong>Help for an older traveler.</strong> China Railway's special-assistance service covers passengers who need care because of age or physical condition, but it is not automatic for everyone over 60. Ask online at least six hours before departure, or at the station at least 60 minutes before.</li>
       </ul>
       <p class="srcs"><span>Sources:</span> <a href="https://www.travelchinaguide.com/china-trains/beijing-shanghai-highspeed.htm" target="_blank" rel="noopener">TravelChinaGuide</a> <a href="https://chinasurvivalkit.com/blog/shanghai-to-beijing-train" target="_blank" rel="noopener">China Survival Kit</a> <a href="https://www.seat61.com/China.htm" target="_blank" rel="noopener">Seat61</a> <a href="https://www.flyertalk.com/forum/china/2202032-booking-trains-shanghai-beijing.html" target="_blank" rel="noopener">FlyerTalk</a> <a href="https://homegroundchina.com/guides/china-itinerary-with-older-parents/" target="_blank" rel="noopener">Homeground China</a></p>
     </div>
@@ -1702,6 +1814,14 @@
       <li><strong>Check-in</strong> is from 14:00 or 15:00 and check-out by 12:00. Hotels scan every passport, so both travelers should be at the desk.</li>
     </ul>
   </div>
+</section>
+
+<section id="sh-hotels">
+  <div class="section-head">
+    <h2>Hotel shortlist</h2>
+    <p>Hotels in the areas above, in three groups: Hilton, Hyatt and other big brands; stylish smaller hotels in lively streets; and plain, clean hotels near the metro. Location counts most for us, so each card gives the nearest station, what is in walking distance and how six would sleep. Rates are what the booking sites showed for our dates; set one as our base and the planner measures distances from it.</p>
+  </div>
+  <div data-city-hotels="shanghai"></div>
 </section>
 
 <!-- ============ 4. SHOPPING ============ -->
@@ -1806,23 +1926,32 @@
   <p class="srcs"><span>Sources:</span> <a href="https://english.shanghai.gov.cn/en-GlobalTasteinShanghai2026-LocalFlavors/20260316/00b0c6d1698d406c8d532a6e169e1a1e.html" target="_blank" rel="noopener">Soup dumplings</a> <a href="https://english.shanghai.gov.cn/en-GlobalTasteinShanghai2026-LocalFlavors/20260430/c012ba9f05414f3184be86244a03e950.html" target="_blank" rel="noopener">Pan-fried buns</a> <a href="https://english.shanghai.gov.cn/en-GlobalTasteinShanghai2026-LocalFlavors/20260509/3cb184e834064f4cbb1af26cfc34dc1e.html" target="_blank" rel="noopener">Red-braised pork</a> <a href="https://hellochinatrip.com/?p=47550" target="_blank" rel="noopener">HelloChinaTrip</a></p>
 </section>
 
+<!-- ============ DAY CARDS ============ -->
+<section id="sh-cards">
+  <div class="section-head">
+    <h2>Day cards, ranked</h2>
+    <p>Each card is one day: a planned sight around midday, then a shopping district close by. S days are the ones not to miss, A days are very good, and B days suit a spare or rainy day. The week below is one way to fit them around the closing days.</p>
+  </div>
+  <div class="tiers" data-daycards="shanghai"></div>
+</section>
+
 <!-- ============ 6. A WEEK FOR THE TWO ============ -->
 <section id="sh-week">
   <div class="section-head">
     <h2>A week for the two</h2>
-    <p>One anchor around midday, then one district on foot or by metro, with cafes as rest stops. Dates are for mid-April; the weekdays are the same in late March and mid-May.</p>
+    <p>Built from the day cards above: five S days and Suzhou, with a rooftop or a karaoke room most evenings. Dates are for mid-April; the weekdays are the same in late March and mid-May.</p>
   </div>
-  <div class="note warn sh-draft"><strong>A draft built from the evidence, not a booked plan</strong><span>It respects the closing days found: Shanghai Museum and Yu Garden are closed on Mondays, Shanghai Museum East on Tuesdays, Suzhou Museum on Mondays. Longer walks sit on days with a short anchor, and every day can end early.</span></div>
+  <div class="note warn sh-draft"><strong>A draft to argue over, not a booked plan</strong><span>Monday takes Jing'an, which opens every day, because Yu Garden, M50 and most museums close on Mondays. The skyline day goes wherever the first clear morning falls, and any day can be swapped for another card.</span></div>
 
   <div class="days">
     <article class="day">
       <div class="day-no"><b>1</b><span class="sh-date">Sun 18 Apr</span></div>
       <div class="day-main">
-        <div class="plain"><h3>Train down, then the Bund at dusk</h3><div class="chips"><span class="chip">Travel day</span><span class="chip ok">Flat, short walk</span></div></div>
+        <div class="plain"><h3>Train down, then East Nanjing Road and the Bund at dusk</h3><div class="chips"><span class="chip">Travel day</span><span class="chip ok">Nothing to book</span></div></div>
         <div class="day-cols">
           <div><div class="pc-label">Anchor, around midday</div><p>A morning fast train from Beijing South (4 h 18 min on the fastest), then check in.</p></div>
-          <div><div class="pc-label">Then wander</div><p>The free Bund <span class="zh" lang="zh-Hans">外滩</span> promenade, arriving 45 to 60 minutes before sunset. The building lights go off at 22:00.</p></div>
-          <div><div class="pc-label">Eat</div><p>Pan-fried buns at Yang's <span class="zh" lang="zh-Hans">小杨生煎</span>, open to 22:00.</p></div>
+          <div><div class="pc-label">Then wander</div><p>East Nanjing Road <span class="zh" lang="zh-Hans">南京东路</span> from mid-afternoon, with Pop Mart's global flagship at No. 288, then the Bund <span class="zh" lang="zh-Hans">外滩</span> 45 to 60 minutes before sunset. The building lights usually go off at 22:00.</p></div>
+          <div><div class="pc-label">Eat and drink</div><p>The reopened Yunnan Road food street, or soup dumplings at Lai Lai Xiao Long <span class="zh" lang="zh-Hans">莱莱小笼</span> (to 20:00); then a rooftop such as VUE, Char or The Captain.</p></div>
         </div>
         <p class="small muted">In April this is Grand Prix race day, at the circuit in Jiading <span class="zh" lang="zh-Hans">嘉定</span>.</p>
       </div>
@@ -1831,11 +1960,11 @@
     <article class="day">
       <div class="day-no"><b>2</b><span class="sh-date">Mon 19 Apr</span></div>
       <div class="day-main">
-        <div class="plain"><h3>Order clothes, then Xintiandi and Huaihai Road</h3><div class="chips"><span class="chip warn">Museums and Yu Garden closed</span><span class="chip ok">Mostly indoors</span></div></div>
+        <div class="plain"><h3>Jing'an Temple, then the West Nanjing Road malls</h3><div class="chips"><span class="chip warn">Yu Garden and museums closed</span><span class="chip ok">Good in rain</span></div></div>
         <div class="day-cols">
-          <div><div class="pc-label">Anchor, around midday</div><p>South Bund Fabric Market: choose fabric and get measured. The usual six to seven days is longer than the stay, so ask for the two-day express service, with a fitting on day 5 and collection on day 6, or have it shipped home.</p></div>
-          <div><div class="pc-label">Then wander</div><p>Xintiandi <span class="zh" lang="zh-Hans">新天地</span> and the Huaihai Road <span class="zh" lang="zh-Hans">淮海中路</span> malls: HAI550, Musinsa, Songmont, Haus Nowhere.</p></div>
-          <div><div class="pc-label">Eat</div><p>Red-braised pork at Lyceum <span class="zh" lang="zh-Hans">兰心餐厅</span> (CNY 54) or soup dumplings at Wu You Xian <span class="zh" lang="zh-Hans">屋有鲜</span>.</p></div>
+          <div><div class="pc-label">Anchor, around midday</div><p>Jing'an Temple <span class="zh" lang="zh-Hans">静安寺</span> at 10:00 to 11:00: CNY 50 ($7.50), open every day.</p></div>
+          <div><div class="pc-label">Then wander</div><p>Jing An Kerry Centre across the road, Plaza 66, HKRI Taikoo Hui, Sogo's basement food hall and the restored Zhangyuan <span class="zh" lang="zh-Hans">张园</span> lanes.</p></div>
+          <div><div class="pc-label">Eat and drink</div><p>Snacks on Wujiang Road <span class="zh" lang="zh-Hans">吴江路</span> from about 17:00, and sunset at LAGOM, the rooftop just behind the temple.</p></div>
         </div>
       </div>
     </article>
@@ -1843,49 +1972,51 @@
     <article class="day">
       <div class="day-no"><b>3</b><span class="sh-date">Tue 20 Apr</span></div>
       <div class="day-main">
-        <div class="plain"><h3>Yu Garden, then East Nanjing Road</h3><div class="chips"><span class="chip warn">Shanghai Museum East closed</span></div></div>
+        <div class="plain"><h3>Columbia Circle, then Wukang Road and Anfu Road</h3><div class="chips"><span class="chip">About 3 km on foot</span><span class="chip warn">Uneven pavements, few benches</span></div></div>
         <div class="day-cols">
-          <div><div class="pc-label">Anchor, around midday</div><p>Yu Garden <span class="zh" lang="zh-Hans">豫园</span>, CNY 40 ($6) from 1 April (CNY 30 in March), open 8:30–16:30. Tour groups arrive about 10:00, so it is calmest early.</p></div>
-          <div><div class="pc-label">Then wander</div><p>East Nanjing Road <span class="zh" lang="zh-Hans">南京东路</span> to People's Square: the Pop Mart flagships, then the Fuzhou Road <span class="zh" lang="zh-Hans">福州路</span> bookshops.</p></div>
-          <div><div class="pc-label">Eat</div><p>Nanxiang <span class="zh" lang="zh-Hans">南翔馒头店</span> by the garden. In the evening, the CNY 2 public ferry across the river for the skyline.</p></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="day">
-      <div class="day-no"><b>4</b><span class="sh-date">Wed 21 Apr</span></div>
-      <div class="day-main">
-        <div class="plain"><h3>Suzhou <span class="zh" lang="zh-Hans">苏州</span> by train</h3><div class="chips"><span class="chip">Day trip</span><span class="chip warn">Garden paths have steps</span></div></div>
-        <div class="day-cols">
-          <div><div class="pc-label">Anchor, around midday</div><p>Humble Administrator's Garden <span class="zh" lang="zh-Hans">拙政园</span> (CNY 80, booked with a passport) and Suzhou Museum <span class="zh" lang="zh-Hans">苏州博物馆</span> (free, booked with a passport, 1 to 2 hours). They are next to each other at the same Line 6 station.</p></div>
-          <div><div class="pc-label">Then wander</div><p>One quieter garden, such as Master of the Nets <span class="zh" lang="zh-Hans">网师园</span> (CNY 40) or Canglang Pavilion <span class="zh" lang="zh-Hans">沧浪亭</span> (CNY 20), or back to Shanghai for dinner.</p></div>
-        </div>
-        <p class="small muted">A weekday avoids the weekends when the garden can sell out. Details under <a href="#sh-daytrips">Day trips</a>.</p>
-      </div>
-    </article>
-
-    <article class="day">
-      <div class="day-no"><b>5</b><span class="sh-date">Thu 22 Apr</span></div>
-      <div class="day-main">
-        <div class="plain"><h3>Wukang Road and Anfu Road on foot</h3><div class="chips"><span class="chip">About 3 km</span><span class="chip warn">Uneven pavements, few benches</span></div></div>
-        <div class="day-cols">
-          <div><div class="pc-label">Anchor, around midday</div><p>The fitting, if clothes were ordered. Then the Wukang Road <span class="zh" lang="zh-Hans">武康路</span> to Anfu Road <span class="zh" lang="zh-Hans">安福路</span> walk, from Jiao Tong University station to Changshu Road station: 3 to 4 hours at a relaxed pace.</p></div>
-          <div><div class="pc-label">If energy remains</div><p>Julu and Fumin roads: Labelhood House, Hitable ceramics, the Polo villa.</p></div>
-          <div><div class="pc-label">Eat</div><p>Homes <span class="zh" lang="zh-Hans">上海本帮菜</span> on Xinle Road (CNY 118 a serving of red-braised pork).</p></div>
+          <div><div class="pc-label">Anchor, around midday</div><p>Columbia Circle <span class="zh" lang="zh-Hans">上生新所</span> from about 10:00: the restored country club, its pool and its shops.</p></div>
+          <div><div class="pc-label">Then wander</div><p>From Jiao Tong University station past Wukang Mansion <span class="zh" lang="zh-Hans">武康大楼</span> to the boutiques of Anfu Road <span class="zh" lang="zh-Hans">安福路</span> (BM, Tagi, SMFK) and Harmay at 55 Wukang Road, ending at Changshu Road station: 3 to 4 hours at an easy pace.</p></div>
+          <div><div class="pc-label">Eat</div><p>Red-braised pork at Homes <span class="zh" lang="zh-Hans">上海本帮菜</span>, 47 Xinle Road (CNY 118).</p></div>
         </div>
         <p class="small muted">The route runs between two metro stations, so it can be cut short. Weekday mornings are quietest.</p>
       </div>
     </article>
 
     <article class="day">
+      <div class="day-no"><b>4</b><span class="sh-date">Wed 21 Apr</span></div>
+      <div class="day-main">
+        <div class="plain"><h3>Suzhou <span class="zh" lang="zh-Hans">苏州</span> by fast train</h3><div class="chips"><span class="chip">Day trip</span><span class="chip warn">Book the garden</span></div></div>
+        <div class="day-cols">
+          <div><div class="pc-label">Anchor, around midday</div><p>Humble Administrator's Garden <span class="zh" lang="zh-Hans">拙政园</span>: CNY 80 ($12), booked ahead with a passport, open 7:30 to 17:30.</p></div>
+          <div><div class="pc-label">Then wander</div><p>Pingjiang Road <span class="zh" lang="zh-Hans">平江路</span>, one Line 6 stop away: 1.6 km of canal-side snacks, teahouses, cafes, silk and crafts, with a canal boat if wanted.</p></div>
+          <div><div class="pc-label">Eat</div><p>Pingjiang's snacks: osmanthus jelly, rice balls in rice wine, meat mooncakes and pan-fried buns.</p></div>
+        </div>
+        <p class="small muted">Trains take as little as 15 minutes, CNY 21–52 each way. A weekday avoids the weekends when the garden can sell out. Zhujiajiao <span class="zh" lang="zh-Hans">朱家角</span> by boat is the other choice; pick one. Details under <a href="#sh-daytrips">Day trips</a>.</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-no"><b>5</b><span class="sh-date">Thu 22 Apr</span></div>
+      <div class="day-main">
+        <div class="plain"><h3>Tianzifang, Xintiandi and Huaihai Road, then cocktails or karaoke</h3><div class="chips"><span class="chip ok">Calmer on a weekday</span><span class="chip ok">Karaoke night</span></div></div>
+        <div class="day-cols">
+          <div><div class="pc-label">Anchor, around midday</div><p>Tianzifang <span class="zh" lang="zh-Hans">田子坊</span> in the late morning, slipping into the side lanes off the main flow.</p></div>
+          <div><div class="pc-label">Then wander</div><p>Lunch at Xintiandi <span class="zh" lang="zh-Hans">新天地</span>, then Huaihai Road <span class="zh" lang="zh-Hans">淮海中路</span>: HAUS NOWHERE, Songmont, iAPM (shops to 23:00) and K11.</p></div>
+          <div><div class="pc-label">Eat and drink</div><p>Wu You Xian <span class="zh" lang="zh-Hans">屋有鲜</span> (one Michelin star, CNY 130 a head), then Speak Low (book ahead) or a karaoke room at Haoledi, 438 Huaihai Road.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="day">
       <div class="day-no"><b>6</b><span class="sh-date">Fri 23 Apr</span></div>
       <div class="day-main">
-        <div class="plain"><h3>Shanghai Museum East, AP Plaza, then the towers</h3><div class="chips"><span class="chip ok">Free museum</span></div></div>
+        <div class="plain"><h3>Lujiazui: the Shanghai Tower, two big malls and Flair at sunset</h3><div class="chips"><span class="chip warn">Clear day only</span><span class="chip warn">Book Flair's terrace</span></div></div>
         <div class="day-cols">
-          <div><div class="pc-label">Anchor, around midday</div><p>Shanghai Museum East <span class="zh" lang="zh-Hans">上海博物馆东馆</span>: free, walk in with the original passport, 10:00–18:00 (last entry 17:00). It now holds the core collections.</p></div>
-          <div><div class="pc-label">Then wander</div><p>AP Plaza <span class="zh" lang="zh-Hans">亚太新阳</span>, under the same metro station. Collect the tailoring. At dusk, Lujiazui <span class="zh" lang="zh-Hans">陆家嘴</span> and the Shanghai Tower <span class="zh" lang="zh-Hans">上海中心</span> deck: CNY 180 ($27), or CNY 120 ($18) from age 60.</p></div>
+          <div><div class="pc-label">Anchor, around midday</div><p>The Shanghai Tower <span class="zh" lang="zh-Hans">上海中心</span> deck late in the morning: CNY 180 ($27), physical passport needed, queues up to two hours. Or a CNY 40 coffee with the view at Duoyun Books on the 52nd floor.</p></div>
+          <div><div class="pc-label">Then wander</div><p>IFC Mall, with Apple's flagship, and Super Brand Mall <span class="zh" lang="zh-Hans">正大广场</span>, more than 1,000 brands with river views.</p></div>
+          <div><div class="pc-label">Drink</div><p>Flair, on the 58th floor of the Ritz-Carlton, at sunset: CNY 180–300 a cocktail.</p></div>
         </div>
-        <p class="small muted">Save the deck for a clear evening; in spring the sky is overcast about half the time. On a wet day, swap in the West Nanjing Road malls, open to 22:00.</p>
+        <p class="small muted">Swap this day with any other that dawns clear; in spring the sky is overcast about half the time. On a wet day, the West Bund museums and Taikoo Li Qiantan (closed Mondays) or Shanghai Museum East (closed Tuesdays) fit instead.</p>
       </div>
     </article>
 
@@ -1903,12 +2034,13 @@
   <div class="sh-sub">
     <h3>Swaps and cautions</h3>
     <ul>
-      <li><strong>No tailoring?</strong> Make day 2 a Jing'an day: Jing'an Temple <span class="zh" lang="zh-Hans">静安寺</span> (CNY 50, daily 7:30–17:00), then the West Nanjing Road malls, Zhangyuan and Yongyuan Road.</li>
+      <li><strong>A costume shoot:</strong> Yu Garden <span class="zh" lang="zh-Hans">豫园</span> (closed Mondays) with a hanfu rental or a shoot can replace day 3 or day 5. See its card above.</li>
+      <li><strong>Clothes made to measure:</strong> order at the South Bund Fabric Market on the morning of day 2 (open daily 9:00 to 18:00), then go on to Jing'an. Clothes usually take six to seven days, the whole stay, so ask about express service and a fitting midweek, or shipping home.</li>
+      <li><strong>A seated evening:</strong> soup dumplings on Huanghe Road <span class="zh" lang="zh-Hans">黄河路</span>, then the ERA acrobatics show <span class="zh" lang="zh-Hans">时空之旅</span> at 19:30 on any night but Monday, from $57 (CNY 380) a seat. Tickets cannot be changed or refunded, so book once plans are firm.</li>
       <li><strong>Hangzhou instead of Suzhou</strong> makes a much longer day (see below).</li>
       <li><strong>Late March:</strong> day 7 falls on Saturday 3 April, the first day of the Qingming holiday <span class="zh" lang="zh-Hans">清明</span>.</li>
-      <li><strong>The People's Square museum.</strong> One guide reports that the Shanghai Museum <span class="zh" lang="zh-Hans">上海博物馆</span> at People's Square is showing a single ticketed exhibition on the Americas from 9 July 2026 to 14 November 2027, with the core collections at the East branch. The city's own guide (August 2025) predates this, so the plan uses the East branch. Single source; check before going.</li>
     </ul>
-    <p class="srcs"><span>Sources:</span> <a href="https://www.wanderinchina.com/destinations/shanghai/the-bund/" target="_blank" rel="noopener">The Bund</a> <a href="https://www.wanderinchina.com/destinations/shanghai/yu-garden/" target="_blank" rel="noopener">Yu Garden</a> <a href="https://english.shanghai.gov.cn/en-EditorsPick-travelinshanghai/20250828/e77b240fab254a3db8fbadec14645a9d.html" target="_blank" rel="noopener">Shanghai museums (city guide)</a> <a href="https://www.wanderinchina.com/destinations/shanghai/shanghai-museum/" target="_blank" rel="noopener">Shanghai Museum 2026</a> <a href="https://www.wanderinchina.com/destinations/shanghai/shanghai-tower/" target="_blank" rel="noopener">Shanghai Tower</a> <a href="https://www.wanderinchina.com/destinations/shanghai/jingan-temple/" target="_blank" rel="noopener">Jing'an Temple</a> <a href="https://english.shanghai.gov.cn/en-Transportation/20250910/65267b72530645bdacc119d56380d363.html" target="_blank" rel="noopener">River ferries</a></p>
+    <p class="srcs"><span>Sources:</span> <a href="https://www.wanderinchina.com/destinations/shanghai/the-bund/" target="_blank" rel="noopener">The Bund</a> <a href="https://www.wanderinchina.com/destinations/shanghai/jingan-temple/" target="_blank" rel="noopener">Jing'an Temple</a> <a href="https://www.wanderinchina.com/destinations/shanghai/wukang-road-anfu-road-guide/" target="_blank" rel="noopener">Wukang–Anfu walk</a> <a href="https://www.wanderinchina.com/en/destinations/suzhou/humble-administrators-garden/" target="_blank" rel="noopener">Humble Administrator's Garden</a> <a href="https://www.wanderinchina.com/destinations/shanghai/shanghai-tower/" target="_blank" rel="noopener">Shanghai Tower</a> <a href="https://www.wanderinchina.com/destinations/shanghai/yu-garden/" target="_blank" rel="noopener">Yu Garden</a> <a href="https://english.shanghai.gov.cn/en-TrendyStores/20260105/5614f3027a1f4a7c9472e5b0650f2038.html" target="_blank" rel="noopener">South Bund Fabric Market</a> <span>Every other detail: the day cards and the research note <code>day_plans_shanghai.md</code></span></p>
   </div>
 </section>
 
@@ -1960,7 +2092,7 @@
 <section id="sh-other">
   <div class="section-head">
     <h2>Other options for the second week</h2>
-    <p>These were researched less deeply than Shanghai: only the facts below are confirmed, and hotel prices were not looked up for either.</p>
+    <p>These were researched less deeply than Shanghai as a second week: only the facts below are confirmed, and Xi'an hotel prices were not looked up. Hong Kong now has its own <a href="#hongkong">page</a>, written for path E, where all six start there.</p>
   </div>
   <div class="grid two">
     <div class="panel">
@@ -1980,13 +2112,431 @@
         <li><strong>Entry:</strong> US citizens can visit for up to 90 days without a visa.</li>
         <li><strong>Getting there:</strong> Shanghai to Hong Kong flights take about 2 h 53 min on average; Trip.com listed one-way fares from $72 when checked.</li>
         <li><strong>Transit rules:</strong> Shanghai's government confirms that a trip continuing to Hong Kong counts as transit to a third region for the 240-hour visa-free policy. The two's 14 nights are too long for that in any case.</li>
-        <li><strong>Not researched:</strong> hotels, how many nights, what it adds for shoppers, and fares home from Hong Kong.</li>
+        <li><strong>Hotels, shopping and food</strong> are on the <a href="#hongkong">Hong Kong</a> page; a four-star twin room was a median $165 a night for 9 to 16 April.</li>
+        <li><strong>Not priced:</strong> a ticket into Beijing and home from Hong Kong, or how many nights to take from Shanghai.</li>
       </ul>
       <p class="srcs"><span>Sources:</span> <a href="https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html" target="_blank" rel="noopener">Hong Kong Immigration</a> <a href="https://www.trip.com/flights/shanghai-to-hong-kong/airfares-sha-hkg/" target="_blank" rel="noopener">Shanghai–Hong Kong flights</a> <a href="https://english.shanghai.gov.cn/en-Visa2/20251020/b6d40e72778f4ea1a83a20f4664341d4.html" target="_blank" rel="noopener">Shanghai government, transit</a></p>
     </div>
   </div>
 </section>
 <!--/VIEW:shanghai-->
+</div>
+</section>
+
+<!-- ============================== HONG KONG ============================== -->
+<section class="view" id="hongkong" hidden>
+<div class="wrap">
+<!--VIEW:hongkong-->
+<!-- Hong Kong view (path E). Inner HTML for <section class="view" id="hongkong"><div class="wrap">. Needs css/hongkong.css.
+     Every figure was checked on 3 December 2026 against the research notes hong_kong_*.md, whose findings cite the saved
+     copy of each page linked below, or against data/prices/hong_kong_*.csv. Hong Kong dollars are converted at
+     1 USD = 7.833 HKD and yuan at 1 USD = 6.662 CNY. Prices are per person unless they say otherwise. -->
+<header class="view-head" data-city-hero="hong_kong" data-hotels-link="hk-hotels">
+  <div class="eyebrow">Path E &middot; a first week for all six &middot; checked against saved pages, 3 Dec 2026</div>
+  <h1>Hong Kong <span class="zh" lang="zh-Hant">香港</span></h1>
+  <p>Path E on the Start page: all six land in Hong Kong and stay a week, with one planned thing around midday and a district to wander after it. The four fly home from Hong Kong; the two take the fast train to Beijing <span class="zh" lang="zh-Hans">北京</span> for their second week. This page shows what that week looks like, what it costs, and the one rule that decides the two's tickets.</p>
+  <dl class="facts">
+    <div><dt>Who</dt><dd>All six for the first week</dd></div>
+    <div><dt>Nights</dt><dd>7, Saturday to Saturday</dd></div>
+    <div><dt>In and out</dt><dd>The four fly home from Hong Kong; the two go on to Beijing</dd></div>
+    <div><dt>Entry</dt><dd>US passport, no visa</dd></div>
+    <div><dt>Rooms</dt><dd>Three twin rooms</dd></div>
+    <div><dt>Exchange rate</dt><dd>1 USD = 7.833 HKD</dd></div>
+  </dl>
+  <nav class="hk-toc" aria-label="On this page">
+    <a href="#hk-picks">Top picks</a>
+    <a href="#hk-events">What's on</a>
+    <a href="#hk-why">Why and when</a>
+    <a href="#hk-entry">Entry and the two's route</a>
+    <a href="#hk-travel">Getting there</a>
+    <a href="#hk-stay">Where to stay</a>
+    <a href="#hk-hotels">Hotel shortlist</a>
+    <a href="#hk-around">Getting around and money</a>
+    <a href="#hk-shop">Shopping</a>
+    <a href="#hk-eat">Eating and evenings</a>
+    <a href="#hk-cards">Day cards</a>
+    <a href="#hk-week">A week for all six</a>
+    <a href="#hk-daytrips">Day trips</a>
+  </nav>
+</header>
+
+<!-- ============ TOP PICKS (cards from data/cards/, drawn by js/citypages.js) ============ -->
+<section id="hk-picks">
+  <div class="section-head">
+    <h2>Top picks for us</h2>
+    <p>The places that recent reports, guides and locals rate most, matched to what the group asked for: shopping streets and big malls, art and design areas, food and cafes, night markets and rooftop bars. Each card says why people go and how to get there; add any of them to a day in the planner.</p>
+  </div>
+  <div data-city-picks="hong_kong" data-types="do,wander,eat,night,trip" data-limit="6"></div>
+</section>
+
+<section id="hk-events">
+  <div class="section-head">
+    <h2>What's on in April</h2>
+    <p>Festivals, pop-ups and big events near our dates, with whether the 2027 dates are confirmed or only follow earlier years.</p>
+  </div>
+  <div data-city-picks="hong_kong" data-types="event" data-limit="6"></div>
+</section>
+
+<!-- ============ 1. WHY AND WHEN ============ -->
+<section id="hk-why">
+  <div class="section-head">
+    <h2>Why Hong Kong, for whom, and when</h2>
+    <p>Hong Kong trades the Great Wall and the Forbidden City for the easiest city of the three: passport-only entry, English on the signs, bank cards on the metro, and the most shopping within a few stops.</p>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <h3>What a Hong Kong week offers this group</h3>
+      <ul>
+        <li><strong>Shopping close together.</strong> Big malls on the harbour in Tsim Sha Tsui <span class="zh" lang="zh-Hant">尖沙咀</span>, the densest mall cluster in Causeway Bay <span class="zh" lang="zh-Hant">銅鑼灣</span>, designer studios in Central <span class="zh" lang="zh-Hant">中環</span> and Sheung Wan <span class="zh" lang="zh-Hant">上環</span>, and street markets in Mong Kok <span class="zh" lang="zh-Hant">旺角</span> and Jordan <span class="zh" lang="zh-Hant">佐敦</span>, a few metro stops apart. There is no sales tax except on alcohol and tobacco.</li>
+        <li><strong>Easy for a first visit.</strong> Chinese and English are both official languages; signs, transport announcements and most menus are bilingual. A contactless Visa or Mastercard pays for the metro, trams, the Star Ferry and the big bus companies.</li>
+        <li><strong>Evenings.</strong> The Temple Street night market until 23:00, seven bars on Asia's 50 Best Bars list for 2026, rooftop bars over the harbour, and karaoke rooms for six.</li>
+        <li><strong>Dearer day to day.</strong> A cocktail at one of the top bars is HK$150 to 195 ($19 to $25), plus 10% at hotel bars. The budget allows $100 a person a day at the comfortable level, against $80 in Beijing.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.discoverhongkong.com/us/explore/shopping/iconic-street-market.html" target="_blank" rel="noopener">Tourism Board, street markets</a> <a href="https://www.mtr.com.hk/en/customer/main/about_contactless.html" target="_blank" rel="noopener">MTR, contactless cards</a> <a href="https://www.theworlds50best.com/stories/News/asias-50-best-bars-2026-the-list-revealed.html" target="_blank" rel="noopener">Asia's 50 Best Bars 2026</a> <a href="https://www.afoodieworld.com/blog/2026/07/02/best-happy-hours-hong-kong/" target="_blank" rel="noopener">Afoodieworld, bar prices</a> <span>Languages, tax and money: research note <code>hong_kong_getting_around_reports.md</code></span></p>
+    </div>
+
+    <div class="panel">
+      <h3>For the whole group</h3>
+      <ul>
+        <li><strong>The four need no visa</strong> and never enter the mainland, so they skip the visa application and the payment apps. They also miss the Great Wall, the Forbidden City and mainland China.</li>
+        <li><strong>The two still get a week in Beijing</strong>, by fast train or a short flight, and can enter without a visa if their flight home avoids Hong Kong (see <a href="#hk-entry">Entry</a>).</li>
+        <li><strong>Cost.</strong> With the other picks as suggested, path E costs the group about $750 more than path A: the four pay about the same (a dearer flight, but no visa and one night fewer), the two about $550 more. The <a href="#budget">Budget</a> page works it out for any choice.</li>
+        <li><strong>Flights.</strong> From Chicago a well-timed one-stop fare to Hong Kong was $1,311 on 2 December, against $1,016 to Beijing. Cathay Pacific flies nonstop from Chicago in 15 h 45 min, for $1,587.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDlqBRIDT1JEcgUSA0hLRxoaEgoyMDI3LTA0LTE2agUSA0hLR3IFEgNPUkRAAUgBmAEB&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">Google Flights, Chicago to Hong Kong</a> <span>Costs: the trip model on the Budget page</span></p>
+    </div>
+  </div>
+
+  <div class="hk-sub">
+    <h3>What is on in each date window</h3>
+    <p>All six land on a Saturday and the four fly home the next Saturday.</p>
+    <div class="scroll-x"><table class="tbl wide">
+      <thead><tr><th>Window</th><th>All six in Hong Kong</th><th>Events and holidays</th><th>Weather (average high, rain)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Late March</strong></td><td class="num">Sat 20 to Sat 27 Mar</td><td>Art week: Art Basel at the Convention and Exhibition Centre <span class="zh" lang="zh-Hant">會展</span> in Wan Chai (public days 25 to 27 March, after two VIP days) and Art Central on the Central Harbourfront, 24 to 28 March. The film festival is reported for 16 to 29 March; the Flower Show in Victoria Park ends on 21 March. Easter holidays Friday 26 to Monday 29 March. Hotels: one Art Basel night ran 24% above mid-April at Wan Chai five-stars.</td><td>21.9&nbsp;&deg;C (71&nbsp;&deg;F); 75 mm on 10.5 days</td></tr>
+        <tr><td><strong>Mid-April</strong></td><td class="num">Sat 10 to Sat 17 Apr</td><td>The Hong Kong Sevens rugby at Kai Tak Stadium <span class="zh" lang="zh-Hant">啟德主場館</span>, Friday 9 to Sunday 11 April: 113,395 people came over three days in 2026. Single-day tickets go on sale on 19 February 2027, $160 (HK$1,250) for the Saturday or Sunday; Happy Valley follows with a rugby-themed race night on Wednesday 14 April. The Ching Ming <span class="zh" lang="zh-Hant">清明</span> holiday (5 April) is over. The Canton Fair in Guangzhou <span class="zh" lang="zh-Hans">广州</span> opens on 15 April.</td><td>25.6&nbsp;&deg;C (78&nbsp;&deg;F); 153 mm on 11.4 days</td></tr>
+        <tr><td><strong>Mid-May</strong></td><td class="num">Sat 8 to Sat 15 May</td><td>Buddha's Birthday, Thursday 13 May, a public holiday, is also the parade day of the Cheung Chau Bun Festival <span class="zh" lang="zh-Hant">長洲太平清醮</span> (10 to 14 May); in 2026 the bun-scrambling final ran late on the same night. After the mainland Labour Day week, 1 to 5 May, when about 200,000 mainland visitors a day arrived in 2026. The same hotels cost 13% less than in mid-April.</td><td>28.8&nbsp;&deg;C (84&nbsp;&deg;F); 291 mm on 15.4 days, with thunderstorms; typhoon season starts in May</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">Weather is the Hong Kong Observatory's 1991&ndash;2020 average. March and April bring spells of high humidity, and drizzle and fog occasionally delay flights and ferries. The Tin Hau Festival <span class="zh" lang="zh-Hant">天后誕</span>, the sea goddess's birthday, falls on Thursday 29 April 2027 by the Observatory's lunar calendar, between the April and May windows.</p>
+    <p class="srcs"><span>Sources:</span> <a href="https://www.gov.hk/en/about/abouthk/holiday/2027.htm" target="_blank" rel="noopener">2027 public holidays (GovHK)</a> <a href="https://www.artbasel.com/hong-kong/at-the-show" target="_blank" rel="noopener">Art Basel</a> <a href="https://artcentralhongkong.com/" target="_blank" rel="noopener">Art Central</a> <a href="https://asianfilmfestivals.com/2026/09/24/hong-kong-international-film-festival-call-for-entry-2027/" target="_blank" rel="noopener">Film festival dates (repost)</a> <a href="https://www.lcsd.gov.hk/en/hkfs/index.html" target="_blank" rel="noopener">Flower Show 2027</a> <a href="https://hksevens.com/faqs" target="_blank" rel="noopener">Hong Kong Sevens</a> <a href="https://hksevens.com/tickets/tickets" target="_blank" rel="noopener">Sevens tickets</a> <a href="https://cheung-chau.com/bun-festival" target="_blank" rel="noopener">Bun Festival 2027 dates</a> <a href="https://www.lcsd.gov.hk/en/bun/schedule.html" target="_blank" rel="noopener">2026 bun-scrambling final (LCSD)</a> <a href="https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2027e.txt" target="_blank" rel="noopener">2027 lunar calendar (Observatory)</a> <a href="https://us.trip.com/blog/canton-fair-guide/" target="_blank" rel="noopener">Canton Fair dates (Trip.com)</a> <a href="https://www.news.gov.hk/eng/2026/05/20260518/20260518_113625_563.html" target="_blank" rel="noopener">Bun Festival 2026 (news.gov.hk)</a> <a href="https://www.hko.gov.hk/en/cis/normal/1991_2020/normals.htm" target="_blank" rel="noopener">Observatory normals</a> <a href="https://www.hko.gov.hk/en/cis/climahk.htm" target="_blank" rel="noopener">Climate of Hong Kong</a> <span>Hotel ratios and Labour Day crowds: research notes <code>hong_kong_areas_hotels.md</code> and <code>hong_kong_sights_shopping_food.md</code></span></p>
+  </div>
+</section>
+
+<!-- ============ 2. ENTRY AND THE TWO'S ROUTE ============ -->
+<section id="hk-entry">
+  <div class="section-head">
+    <h2>Entry, and the two's route to Beijing</h2>
+    <p>The four need only a valid US passport. The two need either a Chinese visa or a flight home that keeps them eligible for visa-free transit.</p>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <h3>The four: passport only</h3>
+      <ul>
+        <li><strong>No visa</strong> for US passports for visits of up to 90 days, and no arrival card: Hong Kong stopped requiring them on 16 October 2024.</li>
+        <li><strong>The passport</strong> must be valid for at least a month beyond the day of leaving, with one blank page; carry the return ticket.</li>
+        <li><strong>US advisory:</strong> Level 2, "Exercise increased caution", issued 4 September 2026, because of the arbitrary enforcement of local laws.</li>
+        <li><strong>Leave vapes, cannabis and CBD at home.</strong> Bringing them into Hong Kong, or through it in transit, is illegal, with fines of HK$1 million to 5 million.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html" target="_blank" rel="noopener">Immigration Department, visit visas</a> <a href="https://www.immd.gov.hk/eng/faq/imm-clearance.html" target="_blank" rel="noopener">arrival cards</a> <a href="https://travel.state.gov/en/international-travel/travel-advisories/hong-kong.html" target="_blank" rel="noopener">US State Department</a></p>
+    </div>
+
+    <div class="panel">
+      <h3>The two: into Beijing without a visa</h3>
+      <ul>
+        <li><strong>The rule.</strong> US passport holders may enter the mainland for up to 240 hours (10 days) without a visa if they arrive from one country or region and leave for a different one, holding a confirmed onward ticket with a fixed date and seat. Hong Kong counts as a separate region, and West Kowloon station has been an entry point since 5 November 2025.</li>
+        <li><strong>The trap: the flight home must not connect in Hong Kong.</strong> A connection counts as the destination, and every Cathay Pacific flight from Beijing to Chicago connects in Hong Kong. Korean Air via Seoul keeps transit open, and so would Air Canada via Vancouver or Turkish via Istanbul; Taiwan is also listed as an eligible onward destination.</li>
+        <li><strong>The clock</strong> starts at 00:00 on the day after entry. Entering on Saturday 17 April, the two must leave by 23:59 on Tuesday 27 April; their flight is on Saturday 24 April. A cancelled flight does not extend the stay.</li>
+        <li><strong>Or get visas.</strong> A tourist visa is $185 ($140 is confirmed only to 31 December 2026), applied for from 90 days ahead and ready in about four business days. Visas let the two take Cathay's $1,222 ticket, which includes the nonstop out of Chicago and the flight from Hong Kong to Beijing. With the visa fee that comes to $1,362 to $1,407, a little less than the transit route ($1,267 plus about $187 for the train).</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.highspeed.mtr.com.hk/en/latest-news/240-hr-visa-freetransit-policy.html" target="_blank" rel="noopener">MTR High Speed Rail, 240-hour transit</a> <a href="https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html" target="_blank" rel="noopener">Beijing government, new entry points</a> <a href="https://english.shanghai.gov.cn/en-Visa2/20260527/b6ab555c19904837acac512ed8219d2b.html" target="_blank" rel="noopener">Shanghai government, connections</a> <a href="https://govt.chinadaily.com.cn/s/202602/04/WS69831274498e36855033a64e/im-a-us-citizen-flying-from-the-us-south-korea-transit-shanghai-south-korea-does-this-route-qualify-for-the-240-hour-visa-free-transit-policy-or-does-it-have-to-involve-a-third-country.html" target="_blank" rel="noopener">Government Q&amp;A on returns</a> <a href="https://www.google.com/travel/flights?q=Flights%20from%20Beijing%20to%20Chicago%20on%202027-04-24%20one%20way&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">Beijing to Chicago flights</a> <a href="https://chicago.china-consulate.gov.cn/eng/lsfw/qzsq/202510/t20251022_11738230.htm" target="_blank" rel="noopener">Visa fee</a> <span>More: <a href="#ready">Getting ready</a></span></p>
+    </div>
+  </div>
+
+  <div class="hk-sub">
+    <h3>Hong Kong to Beijing: train or plane</h3>
+    <div class="scroll-x"><table class="tbl wide">
+      <thead><tr><th>Way</th><th>When</th><th class="n">Fare, one way</th><th>Good to know</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fast train G382</strong>, West Kowloon <span class="zh" lang="zh-Hant">西九龍</span> to Beijing West <span class="zh" lang="zh-Hans">北京西</span></td><td>11:19 to 19:30, 8 h 11 min</td><td class="n">Second $187<span class="small muted">CNY 1,248</span>First $275, business $531</td><td>On sale 15 days ahead from 08:00. Allow 90 to 120 minutes at the station, where Hong Kong exit and mainland entry are done together. 20 kg of luggage in all per adult, each piece no more than 130 cm in length, width and height added up.</td></tr>
+        <tr><td><strong>Sleeper G898</strong></td><td>20:25 to 06:53, Friday to Monday nights</td><td class="n">Berth CNY 3,195&ndash;3,596<span class="small muted">$480&ndash;540</span></td><td>Saves a hotel night but costs more than a room.</td></tr>
+        <tr><td><strong>Fly</strong></td><td>About 3.5 hours in the air</td><td class="n">$189 China Southern<span class="small muted">Cathay Pacific $321</span></td><td>Fares for Friday 16 April. A checked bag suits two weeks of packing plus Hong Kong shopping better than the train's 20 kg. Hong Kong Express is $84 but lands at Daxing after 01:30.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">Door to door the two are close: the train runs from the city to the city, while flying adds the trip to the airport, check-in and 45 to 75 minutes into Beijing. Both qualify for visa-free transit.</p>
+    <p class="srcs"><span>Sources:</span> <a href="https://www.highspeed.mtr.com.hk/res/pdf/long-haul-train-timetable.pdf" target="_blank" rel="noopener">Timetable</a> <a href="https://www.highspeed.mtr.com.hk/res/pdf/rmb-implemented-fare-chart.pdf" target="_blank" rel="noopener">fares</a> <a href="https://www.highspeed.mtr.com.hk/res/pdf/sleeper-train-rmb-published-fare-chart.pdf" target="_blank" rel="noopener">sleeper</a> <a href="https://www.highspeed.mtr.com.hk/en/guide/carriage-of-luggage.html" target="_blank" rel="noopener">luggage</a> <a href="https://www.highspeed.mtr.com.hk/en/latest-news/pre-holiday1.html" target="_blank" rel="noopener">station tips</a> <a href="https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMTZqBRIDSEtHcgUSA1BFS3IFEgNQS1hAAUgBmAEC&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">Hong Kong to Beijing flights</a></p>
+  </div>
+
+  <div class="hk-sub">
+    <h3>The two's week in Beijing</h3>
+    <p>The two reach Beijing West on Saturday evening, so the <a href="#beijing">Beijing</a> page's day cards and week plan work as written, a day shorter: they fly home on Saturday 24 April instead of the plan's day at 798. Hotels there cost the same as on the other paths.</p>
+  </div>
+</section>
+
+<!-- ============ 3. GETTING THERE AND HOME ============ -->
+<section id="hk-travel">
+  <div class="section-head">
+    <h2>Getting there and home</h2>
+    <p>Economy fares read on 2 and 3 December 2026 for Friday 9 to Friday 16 April, a day shorter than the plan's Saturday flight home. The two's ticket flies into Hong Kong and home from Beijing on 24 April.</p>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <h3>Flights</h3>
+      <div class="scroll-x"><table class="tbl">
+        <thead><tr><th>Ticket</th><th class="n">Chicago</th><th class="n">New York</th></tr></thead>
+        <tbody>
+          <tr><td>The four, round trip<span class="small muted">EVA via Taipei <span class="zh" lang="zh-Hant">台北</span>, landing Saturday 08:50; Korean Air via Seoul from New York</span></td><td class="n">$1,311</td><td class="n">$1,073</td></tr>
+          <tr><td>The two, into Hong Kong, home from Beijing<span class="small muted">Korean Air via Seoul both ways, so transit stays open</span></td><td class="n">$1,267</td><td class="n">$1,129</td></tr>
+          <tr><td>Cathay Pacific nonstop, round trip</td><td class="n">$1,587</td><td class="n">$1,301</td></tr>
+          <tr><td>Premium economy, round trip<span class="small muted">via Los Angeles, partly economy</span></td><td class="n">$2,448</td><td class="n">$2,310</td></tr>
+          <tr><td>Business, round trip</td><td class="n">$6,614</td><td class="n">$5,574</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><strong>Other windows.</strong> Late March and mid-May were $39 more from Chicago for a similar connection; from New York, $95 more in late March and $20 in mid-May.</li>
+        <li><strong>Why not the cheapest.</strong> Air Canada's $1,021 from Chicago waits 6.5 hours in Vancouver and lands on Sunday.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDlqBRIDT1JEcgUSA0hLRxoaEgoyMDI3LTA0LTE2agUSA0hLR3IFEgNPUkRAAUgBmAEB&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">Chicago round trip</a> <a href="https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNIS0caIRIKMjAyNy0wNC0xNmoFEgNIS0dyBRIDSkZLcgUSA0VXUkABSAGYAQE&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">New York</a> <a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDlqBRIDT1JEcgUSA0hLRxohEgoyMDI3LTA0LTI0agUSA1BFS2oFEgNQS1hyBRIDT1JEQAFIAZgBAw&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">the two's ticket</a> <a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDlqBRIDT1JEcgUSA0hLRxoaEgoyMDI3LTA0LTE2agUSA0hLR3IFEgNPUkRAAUgCmAEB&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">premium</a> <a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDlqBRIDT1JEcgUSA0hLRxoaEgoyMDI3LTA0LTE2agUSA0hLR3IFEgNPUkRAAUgDmAEB&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">business</a> <a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDdqBRIDT1JEcgUSA0hLRxoaEgoyMDI3LTA1LTE0agUSA0hLR3IFEgNPUkRAAUgBmAEB&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">mid-May</a></p>
+    </div>
+
+    <div class="panel">
+      <h3>From the airport</h3>
+      <ul>
+        <li><strong>Airport Express</strong> <span class="zh" lang="zh-Hant">機場快綫</span>: HK$120 ($15) to Hong Kong station in Central, about 24 minutes, or HK$105 to Kowloon station, paid by contactless card or Octopus. Group tickets for four and for two, bought at the airport counter, bring all six to HK$400 to Kowloon or HK$450 to Hong Kong station ($51 to $57), but a taxi or a walk is still needed at the other end.</li>
+        <li><strong>Taxis:</strong> six people with bags need two. The airport quotes about HK$290 a cab to Tsim Sha Tsui, HK$370 to Causeway Bay and HK$375 to Central, tolls included, plus HK$6 a bag: about HK$650 ($83) for two cabs to a Kowloon hotel, door to door.</li>
+        <li><strong>Hotel shuttles:</strong> the free MTR hotel buses stopped in 2020, and only eleven hotels run their own from the Airport Express stations, among them Dorsett Mongkok and Dorsett Wanchai.</li>
+        <li><strong>Leaving:</strong> the HK$200 departure tax is already in the air fare.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.mtr.com.hk/en/customer/tickets/tf_index.html" target="_blank" rel="noopener">MTR, Airport Express fares</a> <a href="https://www.mtr.com.hk/en/customer/tickets/promotions_4persons.html" target="_blank" rel="noopener">group tickets</a> <a href="https://www.hongkongairport.com/en/transport/to-from-airport/taxis.page" target="_blank" rel="noopener">Airport, taxis</a> <span>Shuttles and departure tax: research notes <code>hong_kong_areas_hotels.md</code> and <code>hong_kong_getting_around_reports.md</code></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. WHERE TO STAY ============ -->
+<section id="hk-stay">
+  <div class="section-head">
+    <h2>Where to stay</h2>
+    <p>Location matters more than the hotel here. Two areas suit six people on a first visit: Tsim Sha Tsui on the Kowloon side and Causeway Bay with Wan Chai on the island, each a few stops from everything on this page. Mong Kok and Yau Ma Tei cost less and are louder.</p>
+  </div>
+
+  <div class="scroll-x"><table class="tbl wide">
+    <thead><tr><th>Area</th><th>What it is like</th><th>Metro to Central</th><th class="n">Four-star room</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Tsim Sha Tsui</strong> <span class="zh" lang="zh-Hant">尖沙咀</span></td><td>Harbour views and the Star Ferry; malls and Nathan Road; touristy, busy day and night. Ask for a room away from Nathan Road.</td><td>2 stops</td><td class="n">$175</td></tr>
+      <tr><td><strong>Causeway Bay and Wan Chai</strong> <span class="zh" lang="zh-Hant">銅鑼灣 / 灣仔</span></td><td>The big shopping hub, with department stores and food; Wan Chai has local markets and bars (Lockhart Road is loud late).</td><td>2 to 3 stops</td><td class="n">$170</td></tr>
+      <tr><td><strong>Mong Kok, Yau Ma Tei, Jordan</strong> <span class="zh" lang="zh-Hant">旺角 / 油麻地 / 佐敦</span></td><td>Older Hong Kong: street markets, Temple Street, sneakers and gadgets. The best value, and the most crowded and noisy.</td><td>3 to 5 stops</td><td class="n">$140</td></tr>
+      <tr><td><strong>Central and Admiralty</strong> <span class="zh" lang="zh-Hant">中環 / 金鐘</span></td><td>Luxury malls, the bars of Lan Kwai Fong and SoHo, and the Airport Express. The median five-star room here is about $720.</td><td>&mdash;</td><td class="n">$182</td></tr>
+      <tr><td><strong>Sheung Wan</strong> <span class="zh" lang="zh-Hant">上環</span></td><td>Relaxed, with galleries, cafes and older shops; quieter at night, on steep streets.</td><td>1 stop</td><td class="n">$155</td></tr>
+      <tr><td><strong>North Point</strong> <span class="zh" lang="zh-Hant">北角</span></td><td>Residential and quieter, with local markets; further out.</td><td>6 stops</td><td class="n">$140</td></tr>
+    </tbody>
+  </table></div>
+  <p class="srcs"><span>Sources:</span> <a href="https://www.lonelyplanet.com/articles/best-neighborhoods-in-hong-kong" target="_blank" rel="noopener">Lonely Planet</a> <a href="https://www.roughguides.com/articles/best-area-to-stay-in-hong-kong/" target="_blank" rel="noopener">Rough Guides</a> <a href="https://us.trip.com/hotels/list?city=58&amp;checkin=2027/04/09&amp;checkout=2027/04/16&amp;adult=2&amp;children=0&amp;crn=1&amp;curr=HKD&amp;locale=en-US&amp;listFilters=8~142*8*142*2%2C16~4*16*4*2" target="_blank" rel="noopener">Trip.com, Tsim Sha Tsui four-stars</a> <span>Room prices are medians of Trip.com lists for 9&ndash;16 April, all-in; research note <code>hong_kong_areas_hotels.md</code></span></p>
+
+  <div class="map-wrap">
+    <div class="map" data-map="hongkong"></div>
+    <div class="districts" data-map-list="hongkong"></div>
+  </div>
+
+  <div class="hk-sub">
+    <h3>What a twin room costs</h3>
+    <div class="grid three">
+      <div class="panel"><div class="pc-label">Value</div><div class="hk-figure">$104 <small>a night</small></div><p class="small">About $52 each, sharing. Median of 15 three-star rooms, HK$820.</p></div>
+      <div class="panel"><div class="pc-label">Comfortable</div><div class="hk-figure">$165 <small>a night</small></div><p class="small">About $83 each. Median of 51 four-star rooms, HK$1,295.</p></div>
+      <div class="panel"><div class="pc-label">Splurge</div><div class="hk-figure">$272 <small>a night</small></div><p class="small">About $136 each. Median of 34 five-star rooms, HK$2,135, such as Kowloon Shangri-La and The Langham.</p></div>
+    </div>
+    <p class="small muted">Trip.com, 9&ndash;16 April 2027, read logged out on 2 December 2026. These are all-in totals: the displayed rate, which already includes the 10% service charge, plus Hong Kong's 3% hotel tax. The same hotels were 13% cheaper for 7&ndash;14 May and 3% cheaper over Easter week.</p>
+  </div>
+
+  <div class="hk-sub">
+    <h3>Hotels to look at</h3>
+    <div class="scroll-x"><table class="tbl wide">
+      <thead><tr><th>Hotel, area</th><th class="n">9&ndash;16 Apr</th><th class="n">7&ndash;14 May</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr class="hk-group"><td colspan="4">Kowloon side</td></tr>
+        <tr><td><strong>The Royal Garden</strong>, Tsim Sha Tsui East<span class="small muted">Five-star; guest score 9.0</span></td><td class="n">$192<span class="small muted">HK$1,504</span></td><td class="n">$174</td><td>The best-value five-star; family room for four HK$4,151</td></tr>
+        <tr><td><strong>Kowloon Shangri-La</strong>, Tsim Sha Tsui East<span class="small muted">Five-star; 9.3</span></td><td class="n">$274<span class="small muted">HK$2,145</span></td><td class="n">&mdash;</td><td>Deluxe twin</td></tr>
+        <tr><td><strong>The Langham</strong>, Tsim Sha Tsui<span class="small muted">Five-star; 9.1</span></td><td class="n">$264<span class="small muted">HK$2,071</span></td><td class="n">$258</td><td></td></tr>
+        <tr><td><strong>The Mira</strong>, Tsim Sha Tsui<span class="small muted">Five-star; 9.0</span></td><td class="n">$211<span class="small muted">HK$1,653</span></td><td class="n">$205</td><td>A Rough Guides pick</td></tr>
+        <tr><td><strong>Holiday Inn Golden Mile</strong>, Nathan Road<span class="small muted">Four-star; 8.5</span></td><td class="n">$218<span class="small muted">HK$1,709</span></td><td class="n">$187</td><td>A family room for all six, three small doubles, HK$4,852</td></tr>
+        <tr><td><strong>Salisbury YMCA</strong>, Tsim Sha Tsui<span class="small muted">Four-star list; 9.1</span></td><td class="n">$135<span class="small muted">HK$1,060</span></td><td class="n">$169</td><td>Harbour-front; no tax as a non-profit</td></tr>
+        <tr><td><strong>Kimberley</strong>, Tsim Sha Tsui<span class="small muted">Four-star; 8.4</span></td><td class="n">$133<span class="small muted">HK$1,044</span></td><td class="n">$152</td><td>Superior twin</td></tr>
+        <tr><td><strong>Royal Plaza</strong>, Mong Kok<span class="small muted">Five-star; 9.3</span></td><td class="n">$198<span class="small muted">HK$1,551</span></td><td class="n">&mdash;</td><td>Family room, two double beds, sleeps four</td></tr>
+        <tr><td><strong>Metropark Mongkok</strong><span class="small muted">Four-star; 8.8</span></td><td class="n">$143<span class="small muted">HK$1,123</span></td><td class="n">$127</td><td>Quadruple room HK$1,689</td></tr>
+        <tr><td><strong>Dorsett Mongkok</strong><span class="small muted">8.5</span></td><td class="n">$142<span class="small muted">HK$1,116</span></td><td class="n">&mdash;</td><td>Breakfast included; shuttle from an Airport Express station</td></tr>
+        <tr class="hk-group"><td colspan="4">Island side</td></tr>
+        <tr><td><strong>Regal Hongkong</strong>, Causeway Bay<span class="small muted">Five-star; 8.4</span></td><td class="n">$151<span class="small muted">HK$1,182</span></td><td class="n">$142</td><td>The cheapest island five-star</td></tr>
+        <tr><td><strong>Eco Tree</strong>, Causeway Bay<span class="small muted">Four-star; 8.8</span></td><td class="n">$125<span class="small muted">HK$977</span></td><td class="n">$104</td><td>King or two singles</td></tr>
+        <tr><td><strong>Wharney</strong>, Wan Chai<span class="small muted">Four-star; 9.1</span></td><td class="n">$202<span class="small muted">HK$1,583</span></td><td class="n">&mdash;</td><td>Twin with a sea view</td></tr>
+        <tr><td><strong>Hopewell</strong>, Wan Chai<span class="small muted">Five-star; 9.5</span></td><td class="n">$240<span class="small muted">HK$1,878</span></td><td class="n">$185</td><td></td></tr>
+        <tr><td><strong>Lanson Place</strong>, Causeway Bay<span class="small muted">Five-star list; 9.4</span></td><td class="n">$353<span class="small muted">HK$2,764</span></td><td class="n">$357</td><td>Twin with kitchenette; free laundry</td></tr>
+        <tr><td><strong>Bishop Lei International House</strong>, Mid-Levels<span class="small muted">Four-star; 8.8</span></td><td class="n">$170<span class="small muted">HK$1,335</span></td><td class="n">$145</td><td>Same price for three; uphill above Central; no tax</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>Cheapest set-ups for six</strong>, per person per night: three Eco Tree rooms $62, two Royal Plaza family rooms $66, three Kimberley twins $67, three Regal Hongkong rooms $75, three Salisbury YMCA rooms $76.</li>
+      <li><strong>Rooms for three</strong> save little: most are a double with an extra bed or a sofa bed, at 15 to 60% more than the double.</li>
+      <li><strong>Flats:</strong> any flat let for less than 28 days needs a hotel or guesthouse licence, so cheap private flats on booking sites are probably unlicensed.</li>
+    </ul>
+    <p class="small muted">Per room per night for two adults, all-in, Trip.com, read on 2 December 2026; "&mdash;" means that room was not offered for May. Check again about three months before travel.</p>
+    <p class="srcs"><span>Sources:</span> <a href="https://us.trip.com/hotels/list?city=58&amp;checkin=2027/04/09&amp;checkout=2027/04/16&amp;adult=2&amp;children=0&amp;crn=1&amp;curr=HKD&amp;locale=en-US&amp;listFilters=8~142*8*142*2%2C16~5*16*5*2" target="_blank" rel="noopener">Trip.com, Tsim Sha Tsui five-stars</a> <a href="https://us.trip.com/hotels/list?city=58&amp;checkin=2027/04/09&amp;checkout=2027/04/16&amp;adult=2&amp;children=0&amp;crn=1&amp;curr=HKD&amp;locale=en-US&amp;listFilters=8~144*8*144*2%2C16~4*16*4*2" target="_blank" rel="noopener">Wan Chai and Causeway Bay four-stars</a> <span>Every hotel's rates, the six-person searches and the May lists: <code>hong_kong_areas_hotels.md</code> and <code>data/prices/hong_kong_areas_hotels.csv</code></span></p>
+  </div>
+</section>
+
+<section id="hk-hotels">
+  <div class="section-head">
+    <h2>Hotel shortlist</h2>
+    <p>Hotels in the areas above, in three groups: Hilton, Hyatt and other big brands; stylish smaller hotels in lively streets; and plain, clean hotels near the metro. Location counts most for us, so each card gives the nearest station, what is in walking distance and how six would sleep. Rates are what the booking sites showed for our dates; set one as our base and the planner measures distances from it.</p>
+  </div>
+  <div data-city-hotels="hong_kong"></div>
+</section>
+
+<!-- ============ 5. GETTING AROUND, MONEY, PHONES ============ -->
+<section id="hk-around">
+  <div class="section-head">
+    <h2>Getting around, money and phones</h2>
+    <p>Unlike the mainland, Hong Kong runs on the cards and phones the group already has.</p>
+  </div>
+
+  <div class="grid three">
+    <div class="panel">
+      <h3>Getting around</h3>
+      <ul>
+        <li><strong>Tap a bank card.</strong> Contactless Visa and Mastercard, or a phone holding one, open the MTR gates (Airport Express included) at the Octopus fare; trams, the Star Ferry and the big bus companies take them too. American Express does not work on the MTR.</li>
+        <li><strong>Octopus</strong> <span class="zh" lang="zh-Hant">八達通</span> as a backup, for minibuses and small shops: the Octopus App for Tourists on an iPhone (load HK$100 plus a HK$50 deposit), or a card for HK$200 at a station counter, refundable less HK$11.</li>
+        <li><strong>Fares are low:</strong> Central to Tsim Sha Tsui HK$10.60 ($1.35), Central to Causeway Bay HK$5.90; trams HK$3.30; the Star Ferry HK$6 on weekdays and HK$8.30 at weekends from 25 January 2027. At these fares the HK$75 Tourist Day Pass is not worth buying.</li>
+        <li><strong>Taxis:</strong> HK$29 for the first 2 km, then HK$2.10 every 200 m, plus HK$6 a bag and HK$50 in tolls to cross the harbour by tunnel. Six people need two. Since 1 April 2026 every taxi must take electronic payment.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.mtr.com.hk/en/customer/main/about_contactless.html" target="_blank" rel="noopener">MTR</a> <a href="https://www.octopus.com.hk/en/consumer/tourist/apple-pay/index.html" target="_blank" rel="noopener">Octopus on iPhone</a> <a href="https://www.octopus.com.hk/en/consumer/tourist/choices/index.html" target="_blank" rel="noopener">Octopus cards</a> <a href="https://www.hktramways.com/en/schedules-fares" target="_blank" rel="noopener">trams</a> <a href="https://www.scmp.com/news/hong-kong/transport/article/3371665/star-ferry-fares-rise-hk180-january" target="_blank" rel="noopener">Star Ferry fares (SCMP)</a> <a href="https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/taxi/index.html" target="_blank" rel="noopener">Transport Department, taxis</a></p>
+    </div>
+
+    <div class="panel">
+      <h3>Money</h3>
+      <ul>
+        <li><strong>Hong Kong dollars</strong>, pegged to the US dollar: HK$100 is about $12.77. A different currency from the mainland yuan the two will need in Beijing.</li>
+        <li><strong>Cards and phone payments</strong> are taken at most hotels, shops and restaurants. Carry HK$200&ndash;300 in small notes for cha chaan tengs <span class="zh" lang="zh-Hant">茶餐廳</span>, markets, street food and temples; shops may refuse HK$500 and HK$1,000 notes.</li>
+        <li><strong>At ATMs and card machines</strong>, choose to pay in Hong Kong dollars, not US dollars.</li>
+        <li><strong>Tipping is light.</strong> Most restaurants add 10% service and nothing more is expected; tea and snacks that arrive unasked go on the bill. Round up taxi fares.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.cathaypacific.com/cx/en_GB/inspiration/travel/guide-tipping-hong-kong.html" target="_blank" rel="noopener">Cathay Pacific, tipping</a> <a href="https://www.rexby.com/Kristinacostalos/t/why-you-should-always-carry-cash-in-hong-kong" target="_blank" rel="noopener">carrying cash</a> <a href="https://www.remitly.com/blog/travel/what-is-used-most-in-hong-kong-cash-or-card/" target="_blank" rel="noopener">cash or card</a> <span>More: research note <code>hong_kong_getting_around_reports.md</code></span></p>
+    </div>
+
+    <div class="panel">
+      <h3>Phones, safety and manners</h3>
+      <ul>
+        <li><strong>Phones:</strong> Verizon and AT&amp;T day passes are $12 a day; T-Mobile's main plans include Hong Kong. For the two, Trip.com sells one eSIM for the mainland, Hong Kong and Macau.</li>
+        <li><strong>Fines:</strong> HK$3,000 ($383) on the spot for litter, spitting, or smoking where it is banned, including on escalators and beaches. Emergencies: 999.</li>
+        <li><strong>Tap water</strong> is the exception to the CDC's warning for China. <strong>Plugs:</strong> 220 volts, British-style three square pins, so bring adapters.</li>
+        <li><strong>Manners:</strong> stand on the right of escalators, let people off before boarding, and keep voices down on transport.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.verizon.com/plans/travelpass-countries/" target="_blank" rel="noopener">Verizon</a> <a href="https://www.att.com/international/day-pass/" target="_blank" rel="noopener">AT&amp;T</a> <a href="https://www.t-mobile.com/cell-phone-plans/international-roaming-plans" target="_blank" rel="noopener">T-Mobile</a> <a href="https://www.trip.com/guide/phone/china-esim.html" target="_blank" rel="noopener">Trip.com eSIM</a> <a href="https://www.cdc.gov/yellow-book/hcp/asia/china.html" target="_blank" rel="noopener">CDC</a> <span>Fines, plugs and manners: Tourism Board pages in <code>hong_kong_getting_around_reports.md</code></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. SHOPPING ============ -->
+<section id="hk-shop">
+  <div class="section-head">
+    <h2>Shopping</h2>
+    <p>Every area below is on the metro. Malls open about 10:00 to 22:00 and the night markets trade until 23:00. There is no sales tax.</p>
+  </div>
+
+  <div class="scroll-x"><table class="tbl wide">
+    <thead><tr><th>Area</th><th>Best for</th><th>Hours and getting there</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Tsim Sha Tsui</strong> <span class="zh" lang="zh-Hant">尖沙咀</span></td><td>Big malls on the harbour: Harbour City <span class="zh" lang="zh-Hant">海港城</span>, over 450 shops beside the Star Ferry; the luxury flagships of Canton Road; 1881 Heritage; K11 MUSEA, an art-themed mall of over 250 stores. Good in rain.</td><td>Harbour City and K11 MUSEA 10:00 to 22:00</td></tr>
+      <tr><td><strong>Causeway Bay</strong> <span class="zh" lang="zh-Hant">銅鑼灣</span></td><td>The densest mall cluster: Times Square <span class="zh" lang="zh-Hant">時代廣場</span> (230 stores), SOGO <span class="zh" lang="zh-Hant">崇光</span> with a Japanese supermarket and snack stalls in the basement, Hysan Place (17 floors), the six malls of Lee Gardens <span class="zh" lang="zh-Hant">利園</span>, and Jardine's Crescent for cheap basics. Cafes next door in Tai Hang <span class="zh" lang="zh-Hant">大坑</span>.</td><td>SOGO 10:00 to 22:00 daily; Hysan Place and Lee Gardens 10:00 to 22:00, or 23:00 on Friday, Saturday and the eve of a holiday. Times Square, SOGO and Hysan Place open straight off the station (Exits A, D3 and F2)</td></tr>
+      <tr><td><strong>Wan Chai</strong> <span class="zh" lang="zh-Hant">灣仔</span></td><td>Lee Tung Avenue <span class="zh" lang="zh-Hant">利東街</span>, a tree-lined street of boutiques and cafes; Tai Yuen Street's old-style toys and accessories; the leafy lanes of the Starstreet Precinct.</td><td>Wan Chai Exit A3, 3 minutes</td></tr>
+      <tr><td><strong>Central and Sheung Wan</strong> <span class="zh" lang="zh-Hant">中環 / 上環</span></td><td>Design and gifts: PMQ <span class="zh" lang="zh-Hant">元創方</span>, local designers' studios in a former police married quarters; Tai Kwun <span class="zh" lang="zh-Hant">大館</span>, a free heritage and art compound; antiques on Cat Street <span class="zh" lang="zh-Hant">摩羅上街</span>; galleries and cafes on Tai Ping Shan Street; the stone steps of Pottinger Street; the Li Yuen Street lanes.</td><td>PMQ shops 12:00 to 19:00; Tai Kwun 08:00 to 23:00; Cat Street about 11:00 to 18:00, with some shops shut on Sundays (guides). Sheung Wan Exit A2 or Central Exits C and D2, 3 to 9 minutes</td></tr>
+      <tr><td><strong>Mong Kok</strong> <span class="zh" lang="zh-Hant">旺角</span></td><td>The Ladies' Market <span class="zh" lang="zh-Hant">女人街</span> for souvenirs and cheap clothes and bags; Sneakers Street <span class="zh" lang="zh-Hant">波鞋街</span>; the Goldfish and Flower Markets; Langham Place mall.</td><td>Ladies' Market 12:00 to 23:00, car-free from 16:00; Sneakers Street about 11:00 to 22:00; Langham Place 10:30 to 22:30. Exits E2 and D3</td></tr>
+      <tr><td><strong>Temple Street</strong> <span class="zh" lang="zh-Hant">廟街</span>, Jordan and Yau Ma Tei</td><td>The night market: souvenirs, fortune tellers and street food, two stops from the Ladies' Market.</td><td>14:00 to 23:00, busiest about 19:00 to 23:00. Jordan Exit A or D</td></tr>
+      <tr><td><strong>Sham Shui Po</strong> <span class="zh" lang="zh-Hant">深水埗</span></td><td>Maker streets: the fabric market at 269 Tung Chau Street (over 50 stalls), beads and trims on Yu Chau Street, leather workshops and cafes on Tai Nan Street, games and parts at the Golden Computer Arcade, and Apliu Street's electronics, where haggling is expected.</td><td>The fabric market 06:00 to 20:00 (a 2023 report); Apliu Street's stalls from about 10:00 or 11:00 into the evening (guides differ); some trade shops close on Sundays. Exits A2 and C2</td></tr>
+      <tr><td><strong>Stanley</strong> <span class="zh" lang="zh-Hant">赤柱</span></td><td>A seaside market for souvenirs, Chinese-style clothes, art and Western sizes.</td><td>About 10:00 to 18:30; bus from Exchange Square, Central, 35 to 45 minutes</td></tr>
+      <tr><td><strong>Citygate Outlets</strong> <span class="zh" lang="zh-Hant">東薈城</span>, Tung Chung</td><td>Over 150 brands at discount, next to the Ngong Ping 360 cable car and near the airport.</td><td>10:00 to 22:00; Tung Chung Exit C</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="hk-list">
+    <li><strong>Made-to-measure clothes</strong> take two to three weeks with two fittings, so in one week they work only if ordered on the first or second day, on express service, or shipped home.</li>
+    <li><strong>Crowds:</strong> in the mainland's Labour Day week, 1 to 5 May 2026, Old Town Central, Yau Ma Tei and Kowloon City were popular walking routes, and hotels were 90% full.</li>
+  </ul>
+  <p class="srcs"><span>Sources:</span> <a href="https://www.harbourcity.com.hk/en/?p=80" target="_blank" rel="noopener">Harbour City</a> <a href="https://www.k11musea.com/visit/" target="_blank" rel="noopener">K11 MUSEA</a> <a href="https://www.discoverhongkong.com/us/interactive-map/times-square.html" target="_blank" rel="noopener">Times Square</a> <a href="https://www.discoverhongkong.com/eng/interactive-map/sogo.html" target="_blank" rel="noopener">SOGO</a> <a href="https://www.pmq.org.hk/tourist-information/explore-pmq/" target="_blank" rel="noopener">PMQ</a> <a href="https://www.taikwun.hk/en/visit" target="_blank" rel="noopener">Tai Kwun</a> <a href="https://www.discoverhongkong.com/us/interactive-map/ladies-market.html" target="_blank" rel="noopener">Ladies' Market</a> <a href="https://www.discoverhongkong.com/eng/interactive-map/temple-street-night-market.html" target="_blank" rel="noopener">Temple Street</a> <a href="https://www.discoverhongkong.com/eng/place-to-go/sham-shui-po-fabric-market.html" target="_blank" rel="noopener">Sham Shui Po fabric market</a> <a href="https://www.discoverhongkong.com/eng/interactive-map/stanley-market.html" target="_blank" rel="noopener">Stanley</a> <a href="https://www.discoverhongkong.com/eng/interactive-map/citygate-outlets.html" target="_blank" rel="noopener">Citygate</a> <span>Every area, exit and price: research note <code>hong_kong_sights_shopping_food.md</code>, section 2</span></p>
+</section>
+
+<!-- ============ 7. EATING AND EVENINGS ============ -->
+<section id="hk-eat">
+  <div class="section-head">
+    <h2>Eating and evenings</h2>
+    <p>Dim sum, cha chaan teng breakfasts, dai pai dong dinners and street snacks are mostly cheap and near the metro: dim sum costs about $13 to $45 a person, and the Michelin Bib Gourmand list sets its limit at a full meal under about $51.</p>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <h3>Food</h3>
+      <ul>
+        <li><strong>Dim sum for six:</strong> City Hall Maxim's Palace <span class="zh" lang="zh-Hant">大會堂美心皇宮</span> in Central, a harbour-view banquet hall that serves from trolleys at weekend lunch only; arrive early and queue, $26 to $45 a person. Lin Heung <span class="zh" lang="zh-Hant">蓮香樓</span>, the other trolley hall, moved to Des Voeux Road Central in May 2026; expect to share tables.</li>
+        <li><strong>Cheapest famous dim sum:</strong> Tim Ho Wan <span class="zh" lang="zh-Hant">添好運</span> in Sham Shui Po, $13 to $20, daily from 08:00, with queues; Lau Sum Kee's wonton noodles and Kung Wo's tofu pudding are on the same streets.</li>
+        <li><strong>Cha chaan teng breakfasts:</strong> Australia Dairy Company in Jordan, Kam Wah Cafe in Mong Kok (pineapple bun with butter), Mido Cafe on Temple Street, Lan Fong Yuen in Central (milk tea), and Tai Cheong Bakery's egg tarts.</li>
+        <li><strong>A loud dinner for six:</strong> Tung Po <span class="zh" lang="zh-Hant">東寶小館</span> in Wan Chai or Mui Kee in Mong Kok. Fewer than 20 licensed dai pai dong <span class="zh" lang="zh-Hant">大牌檔</span> street kitchens remain, such as Sing Kee in Central.</li>
+        <li><strong>Food tours:</strong> Hong Kong Foodie Tasting Tours, $98 a person in Central and Sheung Wan or Sham Shui Po, $109 for Temple Street at night. The Peninsula's dim sum class takes two to six people, Monday to Friday, $342 each with lunch at Spring Moon.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.lcsd.gov.hk/en/hkch/facilities/cateringfacilities/cityhallmaximspalace.html" target="_blank" rel="noopener">City Hall Maxim's Palace</a> <a href="https://www.discoverhongkong.com/us/interactive-map/maxim-s-palace.html" target="_blank" rel="noopener">Tourism Board</a> <a href="https://guide.michelin.com/hk/en/hong-kong-region/hong-kong/restaurant/tim-ho-wan-sham-shui-po" target="_blank" rel="noopener">Tim Ho Wan (Michelin)</a> <a href="https://guide.michelin.com/hk/en/hong-kong-region/hong-kong/restaurants/bib-gourmand" target="_blank" rel="noopener">Bib Gourmand list</a> <a href="https://www.hongkongfoodietours.com/compare-tours/" target="_blank" rel="noopener">Hong Kong Foodie</a> <a href="https://www.peninsula.com/en/hong-kong/peninsula-academy/the-peninsula-culinary-academy" target="_blank" rel="noopener">The Peninsula</a> <span>More: research note <code>hong_kong_sights_shopping_food.md</code>, section 3</span></p>
+    </div>
+
+    <div class="panel">
+      <h3>Evenings</h3>
+      <ul>
+        <li><strong>Cocktails:</strong> Hong Kong has seven bars on Asia's 50 Best Bars 2026: Bar Leone (No. 3), Gokan, Coa, Mius, Argo, Montana and Penicillin. A cocktail at the top bars is about $19 to $25, plus 10% at hotel bars. Bar Leone, Quinary and Mius take walk-ins only; Argo, The Aubrey, DarkSide and The Savory Project take bookings, so start a night for six at one of those.</li>
+        <li><strong>Rooftops and views:</strong> aqua spirit bar in Tsim Sha Tsui, 17 floors up over the harbour, takes walk-ins: cocktails HK$138&ndash;168 ($18&ndash;21), or HK$98 ($13) from 15:00 to 19:00, Sunday to Friday. Eyebar, on the 30th floor of iSQUARE nearby, HK$148&ndash;188 ($19&ndash;24). OZONE, on the 118th floor of the ICC in West Kowloon: cocktails from HK$208 ($27), a minimum spend of HK$200 ($26) indoors or HK$500 ($64) on the terrace per person, and a smart-casual dress code. In Central, Popinjays on top of The Murray hotel and Cardinal Point at the top of Gloucester Tower have open-air terraces. All add 10%. SEVVA has closed.</li>
+        <li><strong>Karaoke:</strong> both big chains charge per person for a session with two drinks, plus 10%. Red MR <span class="zh" lang="zh-Hant">紅人派對</span> in Mong Kok: 3 hours between 17:00 and 23:00 for HK$209 ($27) from Sunday to Thursday or HK$239 ($31) on Friday and Saturday, about $201 for six on a Friday; open 12:00 to 04:00. Neway <span class="zh" lang="zh-Hant">新維</span>: prime time HK$249&ndash;269 ($32&ndash;34), about $227 for six on a Friday; open to 05:30. Neither lists room sizes or songs, so ask for a room for six with English songs when booking by phone or WhatsApp.</li>
+        <li><strong>A costume photo shoot:</strong> Lung Sheung <span class="zh" lang="zh-Hant">瓏裳旗袍</span> in Causeway Bay dresses guests in a qipao, or a Tang suit for men, with makeup and a 30-minute shoot, $156 a person; 20s <span class="zh" lang="zh-Hant">貳拾年華</span> in Central has men's sizes and group bookings from $36. No hanfu rental was found.</li>
+        <li><strong>Relaxed nights:</strong> the harbour promenades in West Kowloon and on the Avenue of Stars, and live music at The Wanch (no cover charge) or Ned Kelly's Last Stand.</li>
+      </ul>
+      <p class="srcs"><span>Sources:</span> <a href="https://www.theworlds50best.com/stories/News/asias-50-best-bars-2026-the-list-revealed.html" target="_blank" rel="noopener">Asia's 50 Best Bars</a> <a href="https://100toptables.scmp.com/restaurants-profile-2026/bar-leone" target="_blank" rel="noopener">Bar Leone (SCMP)</a> <a href="https://www.newaykb.com/en/price.php?ncate=2" target="_blank" rel="noopener">Neway prices</a> <a href="https://www.redmr.com/redmr" target="_blank" rel="noopener">Red MR prices</a> <a href="https://aqua.com.hk/menus/aqua-spirit-bar/" target="_blank" rel="noopener">aqua spirit bar</a> <a href="https://www.elite-concepts.com/our-concepts/hong-kong/eyebar/" target="_blank" rel="noopener">Eyebar</a> <a href="https://www.ozonebarhongkong.com/" target="_blank" rel="noopener">OZONE</a> <a href="https://www.sassyhongkong.com/eat-drink-new-al-fresco-bars-hong-kong/" target="_blank" rel="noopener">Rooftop bars (Sassy)</a> <a href="https://www.thestandard.com.hk/news/article/210929/Hong-Kongs-Iconic-Rooftop-Bar-Sevva-Is-Shutting-Down-in-May" target="_blank" rel="noopener">SEVVA closing (The Standard)</a> <a href="https://www.pelago.com/en/activity/pxaojpv6m-lung-sheung-qipao-traditional-qipao-rental-make-up-photography-classic-look-check-in-hong-kong" target="_blank" rel="noopener">Lung Sheung</a> <span>Menus, 20s and the live-music bars: research note <code>hong_kong_sights_shopping_food.md</code>, section 4</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. DAY CARDS ============ -->
+<section id="hk-cards">
+  <div class="section-head">
+    <h2>Day cards, ranked</h2>
+    <p>Each card is one day: one planned thing around midday, then a shopping district close by, usually on foot or a stop or two by metro. S days are the ones not to miss, A days are very good, and B days suit a spare or rainy day. Seven nights leave room for about six cards. Tap a card for shopping, food, drinks and what to book. Prices are 2026 figures standing in for April 2027.</p>
+  </div>
+  <div class="tiers" data-daycards="hongkong"></div>
+</section>
+
+<!-- ============ 9. A WEEK FOR ALL SIX ============ -->
+<section id="hk-week">
+  <div class="section-head">
+    <h2>A draft week for all six</h2>
+    <p>Saturday 10 to Saturday 17 April 2027, built from the day cards above: the boat day on the Sunday, when the guided island tour runs; Old Town Central on the Monday, when M+ is closed; the cable car on a quiet weekday; the races on the Wednesday; and the Peak on the last evening. It is a draft to argue over, not a booking list.</p>
+  </div>
+  <div class="days" id="days-hk"></div>
+  <p class="small muted" style="margin-top:.8rem">Swaps from the cards: Sham Shui Po's food and craft streets or Wong Tai Sin and Kowloon City for any weekday, Macau for a whole day, and M+ with the West Kowloon harbourfront for a rainy day other than a Monday. In late March or mid-May the fixed days move: Happy Valley races on other Wednesdays, and the Sevens are not on.</p>
+</section>
+
+<!-- ============ 10. DAY TRIPS ============ -->
+<section id="hk-daytrips">
+  <div class="section-head">
+    <h2>Day trips</h2>
+    <p>Macau is the one full day trip that fits a shopping and food group; the outlying islands make a half day on the water.</p>
+  </div>
+
+  <div class="scroll-x"><table class="tbl wide">
+    <thead><tr><th>Trip</th><th>Getting there</th><th class="n">Fare</th><th>For this group</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Macau</strong> <span class="zh" lang="zh-Hant">澳門</span></td><td>Ferry from the Shun Tak Centre above Sheung Wan station, about 60 minutes: TurboJET to the Outer Harbour, nearest the old town, or Cotai Water Jet to Taipa <span class="zh" lang="zh-Hant">氹仔</span>. Board 30 minutes early.</td><td class="n">$25 one way on weekdays<span class="small muted">HK$194; $27 at weekends</span></td><td>The Ruins of St. Paul's, Senado Square and the snack street Rua de S&atilde;o Paulo, then Taipa Village's pork chop buns and the Cotai resort malls. Hong Kong dollars are accepted. One booking takes up to six return tickets. The US rates Macau Level 3, "Reconsider travel", and asks for a passport valid 90 days beyond leaving.</td></tr>
+      <tr><td><strong>Lamma</strong> <span class="zh" lang="zh-Hant">南丫島</span></td><td>Ferry from Central Pier 4, 30 to 40 minutes</td><td class="n">$3.20&ndash;5.60<span class="small muted">HK$24.90&ndash;43.50</span></td><td>A seafood lunch at Sok Kwu Wan <span class="zh" lang="zh-Hant">索罟灣</span>; Rainbow Seafood runs a free ferry for diners from Central and Tsim Sha Tsui. Only about 11 public sailings a day to Sok Kwu Wan.</td></tr>
+      <tr><td><strong>Cheung Chau</strong> <span class="zh" lang="zh-Hant">長洲</span></td><td>Ferry from Central Pier 5, twice an hour, 40 or 60 minutes</td><td class="n">&mdash;</td><td>Seafood Street by the pier, giant fishballs and mango mochi, and an easy 1 km path. The Bun Festival runs 10 to 14 May 2027, with its parade on Thursday 13 May, Buddha's Birthday and a public holiday, so it falls only in the mid-May window.</td></tr>
+      <tr><td><strong>Sai Kung</strong> <span class="zh" lang="zh-Hant">西貢</span></td><td>Minibus 1A from Choi Hung (Exit C2), or bus 92 from Diamond Hill</td><td class="n">$1.40<span class="small muted">HK$10.9 by minibus</span></td><td>The boat day: kaito boats from the pier take about 15 minutes to Sharp Island <span class="zh" lang="zh-Hant">橋咀洲</span> (at most HK$25) or Yim Tin Tsai <span class="zh" lang="zh-Hant">鹽田梓</span> (at most HK$35; no boats on Mondays), then seafood on the waterfront. On Sundays a guided 2-hour island tour leaves at 14:00, $61 (HK$480), for 6 to 15 people.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Shenzhen <span class="zh" lang="zh-Hans">深圳</span> is left out: crossing into it is a mainland entry, which the four would otherwise avoid.</p>
+  <p class="srcs"><span>Sources:</span> <a href="https://www2.turbojet.com.hk/travel-with-us-sea-ferry/" target="_blank" rel="noopener">TurboJET</a> <a href="https://www.cotaiwaterjet.com/ferry-schedule/hongkong-macau-taipa" target="_blank" rel="noopener">Cotai Water Jet</a> <a href="https://macaudailytimes.com.mo/hong-kong-macau-ferry-fares-to-rise-from-apr-25.html" target="_blank" rel="noopener">2026 ferry fares</a> <a href="https://travel.state.gov/en/international-travel/travel-advisories/macau.html" target="_blank" rel="noopener">US State Department, Macau</a> <a href="https://hkkf.com.hk/en/timetables/central-to-sok-kwu-wan" target="_blank" rel="noopener">Lamma ferries</a> <a href="https://www.discoverhongkong.com/eng/neighbourhoods/outlying-islands/cheung-chau-island-hopping.html" target="_blank" rel="noopener">Cheung Chau (Tourism Board)</a> <a href="https://www.discoverhongkong.com/eng/outdoors/r2g-sai-kung-island-hopping-tour.html" target="_blank" rel="noopener">Sai Kung island tour (Tourism Board)</a> <a href="https://www.geopark.gov.hk/en/discover/attractions/sharp-island" target="_blank" rel="noopener">Sharp Island (Geopark)</a> <a href="https://www.td.gov.hk/filemanager/en/content_5289/SK159%20EN.pdf" target="_blank" rel="noopener">Kaito fares</a> <span>The rest: research note <code>hong_kong_sights_shopping_food.md</code>, sections 1 and 5</span></p>
+</section>
+<!--/VIEW:hongkong-->
 </div>
 </section>
 
@@ -2146,5 +2696,10 @@
 <script src="js/brief.js"></script>
 <script src="js/budget.js"></script>
 <script src="js/app.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/planner-data.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/citypages.js"></script>
+<script src="js/wayfinding.js"></script>
 </body>
 </html>

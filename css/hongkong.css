@@ -1,0 +1,52 @@
+/* Hong Kong view (site/partials/hongkong.html): the same small additions to site.css as css/shanghai.css,
+   with the class names changed from sh- to hk-.
+   Everything is scoped to #hongkong and uses the site's colour tokens, so light and dark mode both work. */
+
+#hongkong .hk-toc { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#hongkong .hk-toc a { font-size: var(--step--1); font-weight: 600; color: var(--ink); text-decoration: none; padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+#hongkong .hk-toc a:hover { border-color: var(--ink); }
+
+/* sub-blocks inside a section */
+#hongkong .hk-sub { display: grid; gap: 0.7rem; margin-top: 1.6rem; }
+#hongkong .hk-sub > p, #hongkong .hk-sub > ul { max-width: 72ch; }
+#hongkong .panel ul, #hongkong .hk-sub > ul { display: grid; gap: 0.4rem; }
+#hongkong .panel li, #hongkong .hk-sub > ul > li { margin: 0; }
+
+/* answer box for the race-week question */
+#hongkong .hk-answer { border-width: 2px; gap: 0.6rem; padding: 1rem 1.1rem; }
+#hongkong .hk-answer ul { display: grid; gap: 0.4rem; max-width: 76ch; }
+#hongkong .hk-answer li { margin: 0; }
+#hongkong .hk-verdict { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.2; }
+
+/* tables */
+#hongkong .tbl tr.hk-group td { background: var(--wash); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-block: 0.35rem; }
+#hongkong .tbl td .small { display: block; margin-top: 0.15rem; }
+/* the race-week table fits a phone screen without sideways scrolling: names wrap, headers may wrap */
+#hongkong .tbl.hk-mid th { white-space: normal; }
+@media (max-width: 560px) {
+  #hongkong .tbl.hk-mid th, #hongkong .tbl.hk-mid td { padding: 0.45rem 0.5rem; }
+}
+
+/* four market panels sit two by two instead of three plus one */
+#hongkong .grid.hk-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+
+/* a second heading inside a panel needs a little air */
+#hongkong .panel > .srcs + h3 { margin-top: 0.9rem; }
+#hongkong .hk-up { color: var(--seal); font-weight: 700; }
+#hongkong .hk-flat { color: var(--muted); }
+
+/* tier cards with the budget figures */
+#hongkong .hk-figure { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+#hongkong .hk-figure small { font-family: var(--font-body); font-size: var(--step--1); font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
+/* day plan tweaks on top of .day */
+#hongkong .day-no span.hk-date { text-transform: none; letter-spacing: 0; font-weight: 500; }
+#hongkong .hk-draft { margin-bottom: 1rem; }
+
+/* small spacing helpers */
+#hongkong .hk-list { display: grid; gap: 0.3rem; margin-top: 0.7rem; max-width: 76ch; }
+#hongkong .hk-list li { margin: 0; }
+#hongkong .hk-after { margin-top: 0.6rem; }
+
+#hongkong .srcs { margin-top: 0.15rem; }
+#hongkong .srcs > span { font-weight: 600; }

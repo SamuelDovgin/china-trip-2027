@@ -51,7 +51,7 @@
       "<div class=\"brief\">" +
       "<div><div class=\"eyebrow\">" + esc(T.meta.draft) + " &middot; " + esc(T.meta.updated) + " &middot; prices in US dollars</div>" +
       "<h2>" + esc(T.brief.title) + "</h2><p class=\"muted\" style=\"max-width:none\">" + esc(T.brief.summary) + "</p></div>" +
-      "<div><h3>Decisions, in the order to make them</h3><div class=\"scroll-x\" style=\"border:0\"><table class=\"tbl\"><thead><tr><th class=\"n\">#</th><th>Decision</th><th>Our pick</th><th>Other options</th><th>Decide by</th></tr></thead><tbody>" + decisionRows + "</tbody></table></div></div>" +
+      "<div><h3>Decisions, in the order to make them</h3><div class=\"scroll-x\" style=\"border:0\"><table class=\"tbl dec-tbl\"><thead><tr><th class=\"n\">#</th><th>Decision</th><th>Our pick</th><th>Other options</th><th>Decide by</th></tr></thead><tbody>" + decisionRows + "</tbody></table></div></div>" +
       "<div class=\"brief-cols\">" +
       "<div><h3>What it costs</h3><div class=\"scroll-x\" style=\"border:0\"><table class=\"tbl\"><thead><tr><th></th>" + cols + "</tr></thead><tbody>" + costRows + "</tbody></table></div>" +
       "<p class=\"small muted\" style=\"margin-top:.5rem\">" + scenNotes + " Shopping money is not included. " + esc(T.cost.caveat) +

@@ -107,8 +107,8 @@
     $("board").innerHTML =
       "<div class=\"eyebrow\">Running estimate with your current picks</div>" +
       "<div class=\"board-top\"><div><div class=\"big\">" + M.approx(r.total) + "</div><small>all six travelers, flights included</small></div>" +
-      "<div><div class=\"mid\">" + M.approx(r.short.total) + "</div><small>each of the four: " + r.short.nights + " nights" + (r.short.sh ? " (" + r.short.bj + " Beijing, " + r.short.sh + " Shanghai)" : " in Beijing") + "</small></div>" +
-      "<div><div class=\"mid\">" + M.approx(r.long.total) + "</div><small>each of the two: " + r.long.nights + " nights (" + r.long.bj + " Beijing, " + r.long.sh + " Shanghai)</small></div></div>" +
+      "<div><div class=\"mid\">" + M.approx(r.short.total) + "</div><small>each of the four: " + esc(M.where(r.short)) + "</small></div>" +
+      "<div><div class=\"mid\">" + M.approx(r.long.total) + "</div><small>each of the two: " + esc(M.where(r.long)) + "</small></div></div>" +
       "<div class=\"bar\" role=\"img\" aria-label=\"Share of the group total by category\">" + segs + "</div><div class=\"legend\">" + legend + "</div>" +
       "<div class=\"scroll-x\" style=\"border:0;background:none\"><table><thead><tr><th>Per person, US dollars</th><th>Each of the four</th><th>Each of the two</th><th>Group</th></tr></thead><tbody>" + rows + nyc + "</tbody>" +
       "<tfoot><tr><td>Total</td><td>" + M.usd(r.short.total) + "</td><td>" + M.usd(r.long.total) + "</td><td>" + M.usd(r.total) + "</td></tr></tfoot></table></div>" +
@@ -116,59 +116,169 @@
   }
 
   /* ---------- Beijing days ---------- */
+  /* T.days fills #days (Beijing); T.daysHk fills #days-hk (Hong Kong), with its Chinese set in the traditional font. */
   function renderDays() {
-    var el = $("days");
-    if (!el) return;
-    el.innerHTML = T.days.map(function (d) {
-      var eat = d.eat ? "<div><div class=\"pc-label\">Eat</div><p>" + d.eat + "</p></div>" : "";
-      return "<article class=\"day\"><div class=\"day-no\"><b>" + esc(d.n) + "</b><span>" + esc(d.when) + "</span></div><div class=\"day-main\">" +
-        "<div class=\"plain\"><h3>" + esc(d.title) + "</h3><div class=\"chips\">" + (d.chips || []).map(function (c) {
-          return "<span class=\"chip" + (c[1] ? " " + c[1] : "") + "\">" + esc(c[0]) + "</span>";
-        }).join("") + "</div></div>" +
-        "<div class=\"day-cols\"><div><div class=\"pc-label\">Anchor, around midday</div><p>" + d.anchor + "</p></div>" +
-        "<div><div class=\"pc-label\">Then wander</div><p>" + d.wander + "</p></div>" + eat + "</div>" +
-        (d.note ? "<p class=\"small muted\">" + d.note + "</p>" : "") + "</div></article>";
-    }).join("");
+    [["days", T.days, ""], ["days-hk", T.daysHk, "zh-Hant"]].forEach(function (cfg) {
+      var el = $(cfg[0]), list = cfg[1], lang = cfg[2];
+      if (!el || !list) return;
+      var h = function (s) {
+        s = s || "";
+        return lang ? s.replace(/[㐀-鿿豈-﫿]+/g, function (m) { return "<span class=\"zh\" lang=\"" + lang + "\">" + m + "</span>"; }) : s;
+      };
+      el.innerHTML = list.map(function (d) {
+        var eat = d.eat ? "<div><div class=\"pc-label\">Eat</div><p>" + h(d.eat) + "</p></div>" : "";
+        return "<article class=\"day\"><div class=\"day-no\"><b>" + esc(d.n) + "</b><span>" + esc(d.when) + "</span></div><div class=\"day-main\">" +
+          "<div class=\"plain\"><h3>" + esc(d.title) + "</h3><div class=\"chips\">" + (d.chips || []).map(function (c) {
+            return "<span class=\"chip" + (c[1] ? " " + c[1] : "") + "\">" + esc(c[0]) + "</span>";
+          }).join("") + "</div></div>" +
+          "<div class=\"day-cols\"><div><div class=\"pc-label\">Anchor, around midday</div><p>" + h(d.anchor) + "</p></div>" +
+          "<div><div class=\"pc-label\">Then wander</div><p>" + h(d.wander) + "</p></div>" + eat + "</div>" +
+          (d.note ? "<p class=\"small muted\">" + h(d.note) + "</p>" : "") + "</div></article>";
+      }).join("");
+    });
   }
 
-  /* ---------- district map ---------- */
-  /* Districts carry the research grid (x 0-100 = longitude 116.25-116.51 E, y 0-100 = latitude 40.01-39.86 N).
-     One grid step east is 3.8 px and one step south 2.85 px, which keeps the city's true proportions. */
-  function mx(x) { return +(20 + x * 3.8).toFixed(1); }
-  function my(y) { return +(34 + y * 2.85).toFixed(1); }
-  var PIN = { base: ["var(--seal)", "var(--seal-ink)"], shop: ["var(--ink)", "var(--paper)"], sight: ["var(--surface)", "var(--ink)"] };
-  function ring(x0, y0, x1, y1, attrs) {
-    return "<rect x=\"" + mx(x0) + "\" y=\"" + my(y0) + "\" width=\"" + (mx(x1) - mx(x0)).toFixed(1) + "\" height=\"" + (my(y1) - my(y0)).toFixed(1) + "\" " + attrs + "/>";
+  /* ---------- day cards, ranked S, A, B ---------- */
+  /* T.dayCards[city].cards: one day each, a planned event around midday paired with a shopping area. Text is
+     plain; runs of Chinese characters are wrapped for the Chinese font (traditional for Hong Kong). */
+  var TIERS = [["S", "Best days"], ["A", "Very good"], ["B", "Good if there is time"]];
+  /* level: what the day's tickets, tours, shows and rides cost each, before meals and shopping. */
+  var LEVELS = { "$": "under $25 a person", "$$": "$25 to $75 a person", "$$$": "over $75 a person" };
+  function zhRuns(s, lang) {
+    return esc(s).replace(/[㐀-鿿豈-﫿]+/g, function (m) { return "<span class=\"zh\" lang=\"" + lang + "\">" + m + "</span>"; });
   }
-  function renderMap() {
-    var el = $("map");
-    if (!el) return;
-    var pins = T.districts.map(function (d) {
-      var c = PIN[d.kind] || PIN.shop;
-      return "<g><circle cx=\"" + mx(d.x) + "\" cy=\"" + my(d.y) + "\" r=\"8\" fill=\"" + c[0] + "\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/>" +
-        "<text x=\"" + mx(d.x) + "\" y=\"" + (my(d.y) + 3.2).toFixed(1) + "\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" style=\"fill:" + c[1] + "\">" + d.n + "</text></g>";
+  function dayCard(c, lang) {
+    var t = function (s) { return zhRuns(s, lang); };
+    var row = function (label, text) { return text ? "<div><dt>" + label + "</dt><dd>" + t(text) + "</dd></div>" : ""; };
+    var chips = (c.chips || []).map(function (x) { x = [].concat(x); return "<span class=\"chip" + (x[1] ? " " + x[1] : "") + "\">" + esc(x[0]) + "</span>"; }).join("");
+    var lvl = c.level ? "<span class=\"chip lvl\" title=\"Tickets, tours and rides: " + esc(LEVELS[c.level] || "") + "\">" + esc(c.level) + "</span>" : "";
+    return "<article class=\"dcard\" id=\"" + esc(c.id) + "\">" +
+      "<h4><span>" + t(c.event) + "</span><span class=\"dc-then\">" + esc(c.then || "then") + " " + t(c.area) + "</span></h4>" +
+      "<p class=\"dc-link\">" + t(c.link) + "</p>" +
+      "<p class=\"dc-cost\">" + lvl + t(c.cost) + "</p>" +
+      (chips ? "<div class=\"chips\">" + chips + "</div>" : "") +
+      "<p class=\"dc-day\">" + t(c.day) + "</p>" +
+      "<details><summary>" + (c.drink ? "Shopping, food, drinks and booking" : "Shopping, food and booking") + "</summary><dl>" +
+      row("Shop for", c.shop) + row("Eat", c.eat) + row("Drink", c.drink) + row("Book and check", c.check) + row("Why " + esc(c.tier), c.why) +
+      "</dl></details></article>";
+  }
+  function renderDayCards() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-daycards]"), function (el) {
+      var D = T.dayCards && T.dayCards[el.getAttribute("data-daycards")], lang = (D && D.lang) || "zh-Hans";
+      var box = el.closest("section");
+      if (!box || box.classList.contains("view")) box = el;     // never hide a whole view
+      if (!D || !D.cards || !D.cards.length) { box.hidden = true; return; }
+      box.hidden = false;
+      el.innerHTML = "<p class=\"tier-key\">Cost of each day's tickets, tours and rides, per person: " +
+        ["$", "$$", "$$$"].map(function (k) { return "<span class=\"chip lvl\">" + k + "</span> " + LEVELS[k].replace(" a person", ""); }).join(", ") +
+        ". Meals and shopping are extra.</p>" + TIERS.map(function (tier) {
+        var list = D.cards.filter(function (c) { return c.tier === tier[0]; });
+        return list.length ? "<div class=\"tier tier-" + tier[0].toLowerCase() + "\"><div class=\"tier-head\"><span class=\"tier-badge\">" + tier[0] + "</span>" +
+          "<span class=\"tier-label\">" + esc(tier[1]) + "</span></div><div class=\"tier-cards\">" +
+          list.map(function (c) { return dayCard(c, lang); }).join("") + "</div></div>" : "";
+      }).join("") +
+      (D.avoid && D.avoid.length ? "<details class=\"tier-avoid\"><summary>Pairings to avoid</summary><div><ul>" +
+        D.avoid.map(function (a) { return "<li>" + zhRuns(a, lang) + "</li>"; }).join("") + "</ul></div></details>" : "");
+    });
+    /* Other scripts (a day planner) can add controls to each article.dcard, whose id is the card id. */
+    try { document.dispatchEvent(new CustomEvent("trip:daycards")); } catch (e) { /* very old browsers: no hook */ }
+  }
+
+  /* ---------- maps ---------- */
+  /* Each map in T.maps is drawn to scale from longitude and latitude (see the comment above T.maps in
+     data.js). Every pin carries its name; places beyond the box are pointed to from the edge. */
+  var PIN = { base: ["var(--seal)", "var(--seal-ink)"], shop: ["var(--ink)", "var(--paper)"], sight: ["var(--surface)", "var(--ink)"] };
+  function projection(M) {
+    var b = M.box, W = 640, PAD = 24, TOP = 46, BOT = 46;
+    var kx = 111.32 * Math.cos((b[1] + b[3]) / 2 * Math.PI / 180), ky = 111.0;   // km per degree
+    var s = (W - 2 * PAD) / ((b[2] - b[0]) * kx);                                 // px per km
+    var h = (b[1] - b[3]) * ky * s;
+    return {
+      W: W, H: Math.round(TOP + h + BOT), s: s, top: TOP, bottom: TOP + h, left: PAD, right: W - PAD,
+      x: function (lon) { return +(PAD + (lon - b[0]) * kx * s).toFixed(1); },
+      y: function (lat) { return +(TOP + (b[1] - lat) * ky * s).toFixed(1); }
+    };
+  }
+  function mapText(x, y, side, text, cls, gap) {
+    var a = { r: ["start", x + gap, y + 4], l: ["end", x - gap, y + 4], t: ["middle", x, y - gap], b: ["middle", x, y + gap + 8], rb: ["start", x + 2, y + gap + 6] }[side || "r"];
+    return "<text class=\"" + cls + "\" x=\"" + a[1].toFixed(1) + "\" y=\"" + a[2].toFixed(1) + "\" text-anchor=\"" + a[0] + "\">" + esc(text) + "</text>";
+  }
+  function pinMark(x, y, d, r) {
+    var c = PIN[d.kind] || PIN.shop;
+    return "<circle cx=\"" + x + "\" cy=\"" + y + "\" r=\"" + r + "\" fill=\"" + c[0] + "\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/>" +
+      "<text class=\"m-num\" x=\"" + x + "\" y=\"" + (y + 3.4).toFixed(1) + "\" text-anchor=\"middle\" style=\"fill:" + c[1] + "\">" + d.n + "</text>";
+  }
+  function mapSVG(M) {
+    var P = projection(M), out = [];
+    function box(o) { return { x: P.x(o.w), y: P.y(o.n), w: +(P.x(o.e) - P.x(o.w)).toFixed(1), h: +(P.y(o.s) - P.y(o.n)).toFixed(1) }; }
+    function rectTag(cls, r, rx) { return "<rect class=\"" + cls + "\" x=\"" + r.x + "\" y=\"" + r.y + "\" width=\"" + r.w + "\" height=\"" + r.h + "\" rx=\"" + rx + "\"/>"; }
+    function pts(list) { return list.map(function (p) { return P.x(p[0]) + "," + P.y(p[1]); }).join(" "); }
+    (M.shapes || []).forEach(function (sh) {
+      var r;
+      if (sh.t === "ring") {
+        r = box(sh);
+        out.push(rectTag("m-ring" + (sh.fill ? " m-inner" : ""), r, sh.fill ? 8 : 14));
+        var c = { nw: [r.x + 9, r.y + 15, "start"], sw: [r.x + 9, r.y + r.h - 9, "start"], ne: [r.x + r.w - 9, r.y + 15, "end"], se: [r.x + r.w - 9, r.y + r.h - 9, "end"] }[sh.at || "nw"];
+        out.push("<text class=\"m-note\" x=\"" + c[0].toFixed(1) + "\" y=\"" + c[1].toFixed(1) + "\" text-anchor=\"" + c[2] + "\">" + esc(sh.name) + "</text>");
+      } else if (sh.t === "road") {
+        out.push("<polyline class=\"m-road\" points=\"" + pts(sh.pts) + "\"/>");
+        if (sh.name) out.push("<text class=\"m-note\" x=\"" + P.x(sh.at[0]) + "\" y=\"" + (P.y(sh.at[1]) - 6).toFixed(1) + "\">" + esc(sh.name) + "</text>");
+      } else if (sh.t === "ferry") {
+        out.push("<polyline class=\"m-ferry\" points=\"" + pts(sh.pts) + "\"/>");
+        if (sh.name) out.push(mapText(P.x(sh.at[0]), P.y(sh.at[1]), sh.side || "r", sh.name, "m-note", 4));
+      } else if (sh.t === "river") {
+        out.push("<polyline class=\"m-river\" style=\"stroke-width:" + Math.max(3, sh.km * P.s).toFixed(1) + "px\" points=\"" + pts(sh.pts) + "\"/>");
+      } else if (sh.t === "land" || sh.t === "sea") {
+        out.push("<polygon class=\"m-" + sh.t + "\" points=\"" + pts(sh.pts) + "\"/>");
+      } else if (sh.t === "lake") {
+        out.push("<ellipse class=\"m-water\" cx=\"" + P.x(sh.c[0]) + "\" cy=\"" + P.y(sh.c[1]) + "\" rx=\"" + (sh.rx * P.s).toFixed(1) + "\" ry=\"" + (sh.ry * P.s).toFixed(1) + "\"/>");
+      } else if (sh.t === "park" || sh.t === "block" || sh.t === "square") {
+        r = box(sh);
+        out.push(rectTag("m-" + sh.t, r, sh.t === "park" ? 6 : 1));
+        if (sh.name) out.push(mapText(sh.side === "l" ? r.x : r.x + r.w, r.y + r.h / 2, sh.side || "r", sh.name, "m-note", 5));
+      } else if (sh.t === "station") {
+        var sx = P.x(sh.lon), sy = P.y(sh.lat);
+        out.push("<rect class=\"m-station\" x=\"" + (sx - 4).toFixed(1) + "\" y=\"" + (sy - 4).toFixed(1) + "\" width=\"8\" height=\"8\"/>");
+        out.push(mapText(sx, sy, sh.side, sh.name, "m-note", 8));
+      } else if (sh.t === "place") {
+        out.push(mapText(P.x(sh.lon), P.y(sh.lat), "t", sh.name, "m-place", 0));
+      }
+    });
+    var b = M.box, labels = [], marks = [];
+    M.pins.forEach(function (d) {
+      if (d.lon < b[0] || d.lon > b[2] || d.lat > b[1] || d.lat < b[3]) return;   // beyond the edge: see M.off
+      var x = P.x(d.lon), y = P.y(d.lat), lab = [].concat(d.lab || "r");
+      labels.push(mapText(x, y, lab[0], d.short || d.name, "m-lab", lab[1] || 13));
+      marks.push(pinMark(x, y, d, 9));
+    });
+    (M.off || []).forEach(function (o) {
+      var d = o.n ? M.pins.filter(function (p) { return p.n === o.n; })[0] : null, x = o.at[0], y = o.at[1], end = o.anchor === "end";
+      var text = end ? o.text + " " + o.arrow : o.arrow + " " + o.text, tx = d ? (end ? x - 22 : x + 22) : x;
+      if (d) marks.push(pinMark(end ? x - 9 : x + 9, y - 4, d, 8));
+      labels.push("<text class=\"m-off\" x=\"" + tx + "\" y=\"" + y + "\" text-anchor=\"" + (o.anchor || "start") + "\">" + esc(text) + "</text>");
+    });
+    var ky = P.H - 13, keys = [["base", "Where to stay", 30], ["shop", "Wander and shop", 124], ["sight", "Sight", 236]].map(function (k) {
+      return "<circle cx=\"" + k[2] + "\" cy=\"" + (ky - 4) + "\" r=\"5\" fill=\"" + PIN[k[0]][0] + "\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><text class=\"m-key\" x=\"" + (k[2] + 9) + "\" y=\"" + ky + "\">" + k[1] + "</text>";
     }).join("");
-    var key = [["base", "Where to stay", 16], ["shop", "Wander and shop", 92], ["sight", "Sight", 190]].map(function (k) {
-      return "<circle cx=\"" + k[2] + "\" cy=\"13\" r=\"4.5\" fill=\"" + PIN[k[0]][0] + "\" stroke=\"var(--ink)\" stroke-width=\"1.2\"/><text x=\"" + (k[2] + 8) + "\" y=\"16\" font-size=\"9\">" + k[1] + "</text>";
-    }).join("");
-    el.innerHTML =
-      "<svg viewBox=\"0 0 420 380\" role=\"img\" aria-label=\"Map of central Beijing showing where each numbered district sits\">" +
-      ring(22.7, 28, 81.2, 104, "rx=\"14\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"5\"") +
-      ring(41.2, 41.3, 71.5, 96, "rx=\"8\" fill=\"var(--wash)\" stroke=\"var(--line)\" stroke-width=\"5\"") +
-      "<text x=\"" + (mx(22.7) + 6) + "\" y=\"" + (my(28) + 13) + "\" font-size=\"9\" style=\"fill:var(--muted)\">3rd Ring Road</text>" +
-      "<text x=\"" + (mx(41.2) + 6) + "\" y=\"" + (my(96) - 6) + "\" font-size=\"9\" style=\"fill:var(--muted)\">2nd Ring Road</text>" +
-      "<text x=\"" + (mx(56.5) - 11) + "\" y=\"" + (my(62.7) + 3) + "\" text-anchor=\"end\" font-size=\"9.5\" font-weight=\"600\">Forbidden City</text>" +
-      "<rect x=\"" + (mx(54.2) - 6) + "\" y=\"" + (my(71.3) - 4) + "\" width=\"12\" height=\"8\" fill=\"none\" stroke=\"var(--seal)\" stroke-width=\"1.5\"/>" +
-      "<text x=\"" + (mx(54.2) - 10) + "\" y=\"" + (my(71.3) + 3) + "\" text-anchor=\"end\" font-size=\"8.5\" style=\"fill:var(--muted)\">Tiananmen Sq.</text>" +
-      "<rect x=\"" + (mx(49.6) - 4) + "\" y=\"" + (my(96.7) - 4) + "\" width=\"8\" height=\"8\" fill=\"var(--ink)\"/>" +
-      "<text x=\"" + mx(49.6) + "\" y=\"" + (my(96.7) + 15) + "\" text-anchor=\"middle\" font-size=\"8.5\" style=\"fill:var(--muted)\">Beijing South: train to Shanghai</text>" +
-      "<g font-size=\"9\" style=\"fill:var(--muted)\"><text x=\"414\" y=\"40\" text-anchor=\"end\">Mutianyu Great Wall, 70 km &#8599;</text><text x=\"414\" y=\"106\" text-anchor=\"end\">Capital Airport PEK, 25 km &#8599;</text>" +
-      "<text x=\"336\" y=\"262\">Universal Beijing,</text><text x=\"336\" y=\"273\">25 km &#8594;</text><text x=\"224\" y=\"372\" text-anchor=\"middle\">Daxing Airport PKX, 45 km &#8595;</text></g>" +
-      key + pins + "</svg>";
-    $("districts").innerHTML = T.districts.map(function (d) {
-      var c = PIN[d.kind] || PIN.shop;
-      return "<div class=\"district\"><span class=\"pin\" style=\"background:" + c[0] + ";color:" + c[1] + (d.kind === "sight" ? ";border:1.5px solid var(--ink)" : "") + "\">" + d.n + "</span><div><h4>" + esc(d.name) + zh(d.zh) + "</h4><p>" + d.text + "</p></div></div>";
-    }).join("");
+    var km = M.scaleKm || 2, sl = km * P.s, sx0 = P.right - sl;
+    var scale = "<path class=\"m-scale\" d=\"M" + sx0.toFixed(1) + " " + (ky - 7) + "v5h" + sl.toFixed(1) + "v-5\"/>" +
+      "<text class=\"m-key\" x=\"" + (sx0 - 6).toFixed(1) + "\" y=\"" + ky + "\" text-anchor=\"end\">" + km + " km &middot; north is up</text>";
+    return "<svg viewBox=\"0 0 " + P.W + " " + P.H + "\" role=\"img\" aria-label=\"" + esc(M.label) + "\">" +
+      out.join("") + labels.join("") + marks.join("") + keys + scale + "</svg>";
+  }
+  function renderMaps() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-map]"), function (el) {
+      var M = T.maps && T.maps[el.getAttribute("data-map")];
+      if (M) el.innerHTML = mapSVG(M);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-map-list]"), function (el) {
+      var M = T.maps && T.maps[el.getAttribute("data-map-list")];
+      if (!M) return;
+      el.innerHTML = M.pins.map(function (d) {
+        var c = PIN[d.kind] || PIN.shop;
+        return "<div class=\"district\"><span class=\"pin\" style=\"background:" + c[0] + ";color:" + c[1] + (d.kind === "sight" ? ";border:1.5px solid var(--ink)" : "") + "\">" + d.n + "</span><div><h4>" + esc(d.name) + zh(d.zh) + "</h4><p>" + d.text + "</p></div></div>";
+      }).join("");
+    });
   }
 
   /* ---------- sources and prices ---------- */
@@ -256,6 +366,14 @@
 
   /* ---------- routing ---------- */
   var views = Array.prototype.slice.call(document.querySelectorAll(".view"));
+  /* On a phone the section tabs are one sideways-scrolling row: scroll that row, never the page, so the current tab shows. */
+  function revealTab() {
+    var strip = document.querySelector(".tabs"), a = strip && strip.querySelector("a[aria-current]");
+    if (!a || strip.scrollWidth <= strip.clientWidth) return;
+    var s = strip.getBoundingClientRect(), r = a.getBoundingClientRect(), pad = 16;
+    if (r.left < s.left + pad) strip.scrollLeft -= s.left + pad - r.left;
+    else if (r.right > s.right - pad) strip.scrollLeft += r.right - (s.right - pad);
+  }
   function route(scroll) {
     var id = (location.hash || "").replace(/^#/, "");
     var target = id ? $(id) : null;
@@ -263,9 +381,10 @@
     if (!view) { view = views[0]; target = null; }
     views.forEach(function (v) { v.hidden = v !== view; });
     Array.prototype.forEach.call(document.querySelectorAll(".tabs a"), function (a) {
-      if (a.getAttribute("href") === "#" + view.id) { a.setAttribute("aria-current", "page"); if (a.scrollIntoView && scroll) a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+      if (a.getAttribute("href") === "#" + view.id) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    revealTab();
     if (scroll) {
       if (target && target !== view) target.scrollIntoView();
       else window.scrollTo(0, 0);
@@ -329,11 +448,15 @@
 
   renderDecisions();
   renderDays();
-  renderMap();
+  renderDayCards();
+  renderMaps();
   setupFilters();
   renderSources();
   renderPrices();
   renderBlocked();
   refresh();
   route(!!location.hash);
+  /* The tabs widen once the web fonts arrive, which can push the current tab out of view again. */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealTab);
+  window.addEventListener("load", revealTab);
 })();

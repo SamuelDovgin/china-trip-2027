@@ -19,5 +19,14 @@
   .budget-how-inline { display: block; font-size: 0.78rem; font-weight: 400; color: var(--ink); margin-top: 0.35rem; min-width: 9rem; }
   .budget-how-inline div + div { margin-top: 0.25rem; }
   .budget-lines th, .budget-lines td { padding-inline: 0.45rem; }
-  .budget-inputs td:nth-child(3) { min-width: 12rem; }
+  /* Every input as its own block, instead of a five-column table that scrolls sideways. */
+  .budget-inputs.tbl.wide { min-width: 0; }
+  .budget-inputs thead { display: none; }
+  .budget-inputs, .budget-inputs tbody, .budget-inputs tr, .budget-inputs th, .budget-inputs td { display: block; }
+  .budget-inputs tr { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); }
+  .budget-inputs tr.budget-group { padding: 0; }
+  .budget-inputs td, .budget-inputs td.n, .budget-inputs td:first-child, .budget-inputs td:nth-child(3) { min-width: 0; max-width: none; padding: 0.12rem 0; border: 0; white-space: normal !important; }
+  .budget-inputs td:first-child { font-weight: 600; }
+  .budget-inputs td[data-label]::before { content: attr(data-label); display: block; margin-top: 0.3rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .budget-inputs tr:hover td { background: none; }
 }

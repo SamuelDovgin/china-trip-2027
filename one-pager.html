@@ -20,6 +20,9 @@
     .brief .tbl { font-size: 7.8pt; }
     .brief .tbl th { font-size: 6.5pt; }
     .brief .tbl th, .brief .tbl td { padding: 2.2pt 5pt 2.2pt 0; }
+    /* Keep the long list of trip shapes from squeezing the questions onto extra lines. */
+    .brief .dec-tbl th:nth-child(2) { width: 31%; }
+    .brief .dec-tbl th:nth-child(4) { width: 38%; }
     .brief .small, .brief small { font-size: 7.2pt; }
     .brief-cols { grid-template-columns: 1.05fr 1fr; gap: 10pt 18pt; }
     .scroll-x { overflow: visible; }

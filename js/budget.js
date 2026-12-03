@@ -119,8 +119,9 @@
       var rows = B.filter(function (b) { return b.line === key; });
       if (!rows.length) return "";
       return "<tr class=\"budget-group\"><th colspan=\"5\">" + esc(lineName(key)) + "</th></tr>" + rows.map(function (b) {
-        return "<tr><td>" + esc(b.what) + "</td><td class=\"n\"><strong>" + esc(b.value) + "</strong></td><td>" + esc(b.how) + "</td>" +
-          "<td class=\"num\" style=\"white-space:nowrap\">" + esc(b.seen || "") + "</td><td class=\"small\">" + sourceCell(b) + "</td></tr>";
+        /* data-label: on a phone the table stacks into one block per input, and each cell shows its column name. */
+        return "<tr><td>" + esc(b.what) + "</td><td class=\"n\" data-label=\"Value\"><strong>" + esc(b.value) + "</strong></td><td data-label=\"Where it comes from\">" + esc(b.how) + "</td>" +
+          "<td class=\"num\" data-label=\"Checked\" style=\"white-space:nowrap\">" + esc(b.seen || "") + "</td><td class=\"small\" data-label=\"Source\">" + sourceCell(b) + "</td></tr>";
       }).join("");
     }).join("");
     el.innerHTML = "<div class=\"scroll-x\"><table class=\"tbl wide budget-inputs\"><thead><tr><th>Input</th><th class=\"n\">Value</th><th>Where it comes from</th><th>Checked</th><th>Source</th></tr></thead><tbody>" +

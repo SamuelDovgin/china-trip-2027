@@ -3,6 +3,8 @@
 
    Traveler types: "short" = the four who leave first, "long" = the two who stay two weeks.
    The traveler who may fly from New York is counted as one of the four.
+   Cities: bj = Beijing, sh = Shanghai, hk = Hong Kong. A path's nights per city are in T.cost.nights;
+   the order of the cities comes from the path's legs in T.paths.
    Every figure is US dollars per person unless it says "group". */
 (function () {
   "use strict";
@@ -26,16 +28,42 @@
     return s;
   }
 
-  /* Which round trip a traveler needs: into and out of Beijing, into and out of Shanghai, or one of each. */
-  function routeKey(n) { return n.bj > 0 && n.sh > 0 ? "openjaw" : (n.bj > 0 ? "beijing" : "shanghai"); }
+  var CITY = { bj: "Beijing", sh: "Shanghai", hk: "Hong Kong" };
+  function nights(n) { return { bj: n.bj || 0, sh: n.sh || 0, hk: n.hk || 0 }; }
+
+  /* Which ticket a traveler needs: a round trip to Beijing, Shanghai or Hong Kong, into Beijing and home
+     from Shanghai (openjaw), or into Hong Kong and home from Beijing (hkbj). */
+  function routeKey(n) {
+    n = nights(n);
+    if (n.hk > 0) return n.bj > 0 ? "hkbj" : "hongkong";
+    return n.bj > 0 && n.sh > 0 ? "openjaw" : (n.bj > 0 ? "beijing" : "shanghai");
+  }
+
+  /* Visa-free transit (decision "entry", option "mixed"). On the Beijing and Shanghai paths the four qualify
+     only on one-way tickets via a third country, which cost more (transitPremium). On a Hong Kong path the
+     two qualify on the tickets as booked: Hong Kong counts as a separate region, so arriving from it and
+     flying on to the US is a transit, provided they spend no more than 10 days on the mainland. The four
+     on a Hong Kong path never enter the mainland and need no visa at all. */
+  function entryFor(s, type) {
+    var n = nights(T.cost.nights[s.path][type]);
+    var mainland = n.bj + n.sh > 0, hkPath = nights(T.cost.nights[s.path].short).hk > 0;
+    var transit = mainland && s.entry === "mixed" && (hkPath || type === "short");
+    return { mainland: mainland, transit: transit, premium: transit && !hkPath };
+  }
 
   /* One traveler's fare from one origin: the cabin's fare for the route, the change for the chosen dates
      from that origin, and the extra that a routing qualifying for visa-free transit costs.
      The four's open jaw comes home with them on the 18th, priced in economy only (openjawShort). */
-  function fare(origin, s, route, type, transit) {
+  function fare(origin, s, route, type, premium) {
     var F = T.cost.flights, f = F[origin][s.cabin];
     var base = route === "openjaw" && type === "short" && f.openjawShort != null ? f.openjawShort : f[route];
-    return base + (F.dateAdj[origin][s.dates] || 0) + (transit ? F.transitPremium[origin] : 0);
+    return base + dateAdj(origin, s, route) + (premium ? F.transitPremium[origin] : 0);
+  }
+  /* The change for the chosen dates. Hong Kong tickets use their own table when one is given. */
+  function dateAdj(origin, s, route) {
+    var F = T.cost.flights, hk = route === "hongkong" || route === "hkbj";
+    var table = hk && F.dateAdjHk ? F.dateAdjHk : F.dateAdj;
+    return table[origin][s.dates] || 0;
   }
 
   /* Guide and driver cost for one city, split between the days all six share and the days only the two are there.
@@ -49,7 +77,8 @@
   }
 
   /* Words for the Budget page's "how it is worked out" column, built from the same numbers as the lines. */
-  var ROUTE = { beijing: "round trip to Beijing", shanghai: "round trip to Shanghai", openjaw: "into Beijing, home from Shanghai" };
+  var ROUTE = { beijing: "round trip to Beijing", shanghai: "round trip to Shanghai", openjaw: "into Beijing, home from Shanghai",
+    hongkong: "round trip to Hong Kong", hkbj: "into Hong Kong, home from Beijing" };
   var CABIN = { economy: "economy", premium: "premium economy", business: "business" };
   var WHEN = { mar: "late March", apr: "mid-April", may: "mid-May" };
   var TIER = { value: "good value", mid: "comfortable", splurge: "splurge" };
@@ -58,40 +87,56 @@
   function person(type, s) {
     var C = T.cost;
     var P = C.nights[s.path];
-    var n = P[type];
-    var bj = n.bj, sh = n.sh, nights = bj + sh;
+    var n = nights(P[type]);
+    var bj = n.bj, sh = n.sh, hk = n.hk, total_nights = bj + sh + hk;
     var both = bj > 0 && sh > 0;
-    var transit = s.entry === "mixed" && type === "short";      // the four enter visa-free; the two still need visas
+    var E = entryFor(s, type);
     var lines = {};
 
     var how = {};
     var route = routeKey(n), F = T.cost.flights;
     var legs = ((T.paths.filter(function (x) { return x.id === s.path; })[0] || {})[type]) || [];
-    var shFirst = legs.length > 0 && legs[0].city === "Shanghai";
-    lines.flights = fare("chicago", s, route, type, transit);
-    var adj = F.dateAdj.chicago[s.dates] || 0;
+    /* The cities in the order they are visited, from the path's legs. */
+    var KEY = { Beijing: "bj", Shanghai: "sh", "Hong Kong": "hk" };
+    var order = legs.filter(function (l) { return !l.move && KEY[l.city] && n[KEY[l.city]] > 0; }).map(function (l) { return KEY[l.city]; });
+    ["hk", "bj", "sh"].forEach(function (c) { if (n[c] > 0 && order.indexOf(c) < 0) order.push(c); });
+    var shFirst = order[0] === "sh";
+    lines.flights = fare("chicago", s, route, type, E.premium);
+    var adj = dateAdj("chicago", s, route);
     how.flights = "From Chicago, " + CABIN[s.cabin] + ", " +
       (route === "openjaw" && shFirst ? "into Shanghai, home from Beijing (priced as the reverse ticket)" : ROUTE[route]) + ": " +
-      usd(lines.flights - adj - (transit ? F.transitPremium.chicago : 0)) +
+      usd(lines.flights - adj - (E.premium ? F.transitPremium.chicago : 0)) +
       (adj ? ", plus " + usd(adj) + " for " + WHEN[s.dates] : "") +
-      (transit ? ", plus " + usd(F.transitPremium.chicago) + " for one-way tickets that qualify for visa-free transit" : "") + ".";
+      (E.premium ? ", plus " + usd(F.transitPremium.chicago) + " for one-way tickets that qualify for visa-free transit" : "") +
+      (route === "hkbj" && F.hkbjNote ? "; " + F.hkbjNote : "") + ".";
 
     var share = C.rooms[s.rooms][type];                         // 0.5 = sharing a room, 1 = a room to yourself
-    var season = C.hotel.dateFactor[s.dates] || 1;
-    lines.hotels = share * season * (bj * C.hotel.bj[s.hotel] + sh * C.hotel.sh[s.hotel]);
-    var stays = [];
-    if (bj) stays.push(" in Beijing at " + usd(C.hotel.bj[s.hotel]));
-    if (sh) stays[shFirst ? "unshift" : "push"](" in Shanghai at " + usd(C.hotel.sh[s.hotel]));
-    stays = stays.map(function (x, i) { return (x.indexOf("Beijing") > 0 ? bj : sh) + (i ? "" : " nights") + x; });
+    /* Rates in the other windows, against mid-April: Hong Kong has its own table (dateFactorHk) when given. */
+    function season(c) {
+      var t = c === "hk" && C.hotel.dateFactorHk ? C.hotel.dateFactorHk : C.hotel.dateFactor;
+      return t[s.dates] || 1;
+    }
+    lines.hotels = share * order.reduce(function (sum, c) { return sum + n[c] * C.hotel[c][s.hotel] * season(c); }, 0);
+    var stays = order.map(function (c, i) { return n[c] + (i ? "" : " nights") + " in " + CITY[c] + " at " + usd(C.hotel[c][s.hotel]); });
+    /* "times 0.9 for late March" when every city shares a factor; otherwise name the cities whose rate changes. */
+    var fs = order.map(season), differ = fs.some(function (f) { return f !== fs[0]; });
+    var parts = !differ ? (fs[0] !== 1 ? [String(fs[0])] : [])
+      : order.map(function (c, i) { return fs[i] !== 1 ? fs[i] + " in " + CITY[c] : ""; }).filter(Boolean);
+    var seasonText = parts.length ? ", times " + parts.join(" and ") + " for " + WHEN[s.dates] : "";
     how.hotels = stays.join(" and ") + " a room (" + TIER[s.hotel] + "), " + (share < 1 ? "half of a shared twin room" : "a room alone") +
-      (season !== 1 ? ", times " + season + " for " + WHEN[s.dates] : "") + ".";
+      seasonText + ".";
 
-    lines.daily = nights * C.daily[s.hotel];
-    how.daily = nights + " days at " + usd(C.daily[s.hotel]) + " (" + TIER[s.hotel] + ") for food, sights, the subway and taxis.";
+    /* Day money: Hong Kong has its own rate (dailyHk) when given; Beijing and Shanghai share one. */
+    var dayHk = C.dailyHk ? C.dailyHk[s.hotel] : C.daily[s.hotel];
+    lines.daily = (bj + sh) * C.daily[s.hotel] + hk * dayHk;
+    how.daily = hk ? [hk + " days in Hong Kong at " + usd(dayHk), bj + sh ? (bj + sh) + " on the mainland at " + usd(C.daily[s.hotel]) : ""]
+      .filter(Boolean).join(" and ") + " (" + TIER[s.hotel] + ") for food, sights and getting around."
+      : total_nights + " days at " + usd(C.daily[s.hotel]) + " (" + TIER[s.hotel] + ") for food, sights, the subway and taxis.";
 
     var g = C.guide[s.guide];
-    var sharedBj = Math.min(P.short.bj, P.long.bj), sharedSh = Math.min(P.short.sh, P.long.sh);
-    var gb = guideCity(g.bj, sharedBj, P.long.bj - sharedBj), gs = guideCity(g.sh, sharedSh, P.long.sh - sharedSh);
+    var Ps = nights(P.short), Pl = nights(P.long);              // a city a path skips counts as 0 nights
+    var sharedBj = Math.min(Ps.bj, Pl.bj), sharedSh = Math.min(Ps.sh, Pl.sh);
+    var gb = guideCity(g.bj, sharedBj, Pl.bj - sharedBj), gs = guideCity(g.sh, sharedSh, Pl.sh - sharedSh);
     var six = T.group.short + T.group.long, groupShared = gb.shared + gs.shared, pairExtra = gb.extra + gs.extra;
     lines.guide = groupShared / six + (type === "long" ? pairExtra / T.group.long : 0);
     var gparts = [];
@@ -99,19 +144,29 @@
     if (type === "long" && pairExtra) gparts.push(usd(pairExtra) + " for days when only the two are in the city, split two ways");
     how.guide = gparts.length ? gparts.join("; ") + "." : "Nothing.";
 
-    /* The train for anyone who visits both cities, and an airport run each way unless the guide option already pays for them. */
-    lines.ground = (both ? C.train[s.hotel] : 0) + (g.transfersIncluded ? 0 : 2 * C.airportRun);
+    /* The train for anyone who visits Beijing and Shanghai, the move from Hong Kong to Beijing (hkMove), and an airport
+       run at each end. A guide with a van covers the Beijing and Shanghai runs, not Hong Kong's (airportRunHk). */
+    var hkMove = hk && (bj || sh) && C.hkMove ? C.hkMove[s.hotel] : 0;
+    var ends = [order[0], order[order.length - 1]];
+    var hkEnds = ends.filter(function (c) { return c === "hk"; }).length, mainEnd = ends.filter(function (c) { return c !== "hk"; })[0];
+    var runs = hkEnds * (C.airportRunHk || 0) + (g.transfersIncluded ? 0 : (2 - hkEnds) * C.airportRun);
+    var runText = !hkEnds ? (g.transfersIncluded ? "airport runs come with the guide and van" : "two airport runs at " + usd(C.airportRun) + " each")
+      : hkEnds === 2 ? "two airport runs in Hong Kong at " + usd(C.airportRunHk) + " each"
+      : "the airport run in Hong Kong " + usd(C.airportRunHk) + " and in " + CITY[mainEnd] + " " + (g.transfersIncluded ? "with the guide and van" : usd(C.airportRun));
+    lines.ground = (both ? C.train[s.hotel] : 0) + hkMove + runs;
     how.ground = [both ? "Train between the cities, " + TRAIN[s.hotel] + ", " + usd(C.train[s.hotel]) : "",
-      g.transfersIncluded ? "airport runs come with the guide and van" : "two airport runs at " + usd(C.airportRun) + " each"]
+      hkMove ? (C.hkMoveLabel || "Hong Kong to Beijing") + ", " + usd(hkMove) : "", runText]
       .filter(Boolean).join("; ").replace(/^./, function (c) { return c.toUpperCase(); }) + ".";
 
-    lines.entry = (transit ? 0 : C.visa) + C.insurance[type] + C.phone[type];
-    how.entry = (transit ? "No visa (visa-free transit)" : "Visa " + usd(C.visa)) + ", insurance " + usd(C.insurance[type]) +
-      ", phone data " + usd(C.phone[type]) + ".";
+    var visa = E.mainland && !E.transit ? C.visa : 0;
+    lines.entry = visa + C.insurance[type] + C.phone[type];
+    how.entry = (!E.mainland ? "No visa (Hong Kong only)" : E.transit ? "No visa (visa-free transit)" : "Visa " + usd(C.visa)) +
+      ", insurance " + usd(C.insurance[type]) + ", phone data " + usd(C.phone[type]) + ".";
 
     var total = 0;
     Object.keys(lines).forEach(function (k) { lines[k] = Math.round(lines[k]); total += lines[k]; });
-    return { lines: lines, how: how, total: total, nights: nights, bj: bj, sh: sh };
+    return { lines: lines, how: how, total: total, nights: total_nights, bj: bj, sh: sh, hk: hk,
+      cities: order.map(function (c) { return [CITY[c], n[c]]; }) };
   }
 
   function compute(state) {
@@ -119,8 +174,8 @@
     var C = T.cost;
     var a = person("short", s), b = person("long", s);
     /* One of the four flies from New York: add the difference from a Chicago fare on the same route and dates. */
-    var key = routeKey(C.nights[s.path].short), transit = s.entry === "mixed";
-    var nycFare = fare("nyc", s, key, "short", transit), chiFare = fare("chicago", s, key, "short", transit);
+    var key = routeKey(C.nights[s.path].short), premium = entryFor(s, "short").premium;
+    var nycFare = fare("nyc", s, key, "short", premium), chiFare = fare("chicago", s, key, "short", premium);
     var nyc = Math.round(nycFare - chiFare);
     var nycHow = "One of the four flies from New York: " + usd(nycFare) + " instead of " + usd(chiFare) + " from Chicago.";
     var group = {};
@@ -139,7 +194,13 @@
     return usd(Math.round(n / step) * step);
   }
 
-  window.TripModel = { defaults: defaults, clean: clean, compute: compute, usd: usd, approx: approx,
+  /* "8 nights in Beijing" or "7 Hong Kong, 7 Beijing": where one traveler type sleeps, in order. */
+  function where(p) {
+    return p.cities.length === 1 ? p.nights + " nights in " + p.cities[0][0]
+      : p.nights + " nights (" + p.cities.map(function (c) { return c[1] + " " + c[0]; }).join(", ") + ")";
+  }
+
+  window.TripModel = { defaults: defaults, clean: clean, compute: compute, usd: usd, approx: approx, where: where, CITY: CITY,
     LINES: [["flights", "Flights"], ["hotels", "Hotels"], ["daily", "Food, tickets, getting around"],
             ["guide", "Guide and driver"], ["ground", "Train and airport transfers"], ["entry", "Visa, insurance, phone"]] };
 })();

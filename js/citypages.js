@@ -1,0 +1,231 @@
+/* City pages: photo-led blocks drawn from the planner cards (js/planner-data.js), placed by markers in the views.
+     <header data-city-hero="beijing">…the view's own h1 and intro…</header>   photo header with vibe words
+     <div data-city-compare></div>                                             the three cities side by side
+     <div data-city-picks="beijing" data-types="do,wander" data-limit="6"></div>  top picks with why people go
+     <div data-city-hotels="beijing"></div>                                    hotels by tier
+   Needs js/icons.js, js/planner-data.js and js/planner.js (for the card dialog and "add to a day") first. */
+(function () {
+  "use strict";
+  var P = window.TRIP_PLANNER;
+  if (!P) return;
+  var icon = window.TripIcon || function () { return ""; };
+  var BASE = window.PLANNER_BASE || "";
+  var VIEW = { beijing: "beijing", shanghai: "shanghai", hong_kong: "hongkong" };
+  var CITY_ICON = { beijing: "gate", shanghai: "tower", hong_kong: "sail" };
+  var TYPES = {
+    "do": ["flag", "Do"], wander: ["walk", "Wander"], eat: ["bowl", "Eat"], night: ["moon", "Evening"],
+    trip: ["mountain", "Day trip"], classic: ["temple", "Classic"], event: ["party", "Event"], hotel: ["bed", "Hotel"]
+  };
+  var PLURAL = { "do": "Things to do", wander: "Wander and shop", eat: "Food", night: "Evenings", trip: "Day trips", classic: "Classics with a guide", event: "Events", hotel: "Hotels" };
+  var PICK = { metro: ["train", "Metro"], car: ["car", "Taxi or DiDi"], either: ["route", "Metro or taxi"], driver: ["steering", "Hired driver"], walk: ["walk", "Walk"], ferry: ["ferry", "Ferry"] };
+  var TIERS = [["brand", "Big brands", "Hilton, Hyatt and the other chains: points, big rooms, predictable."],
+    ["boutique", "Boutique", "Smaller places with character, in the lanes and old buildings."],
+    ["value", "Best value", "Clean, central and cheaper, so the money goes on food and evenings."]];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  }
+  function list(a) { return Array.isArray(a) ? a : (a ? [a] : []); }
+  function lang(city) { return (P.cities[city] && P.cities[city].lang) || "zh-Hans"; }
+  function zh(s, city) { return s ? " <span class=\"zh\" lang=\"" + lang(city) + "\">" + esc(s) + "</span>" : ""; }
+  function district(c) { var d = ((P.cities[c.city] || {}).districts || {})[c.district]; return d ? d.name : (c.area_name || ""); }
+  function price(lv) {
+    var n = (lv || "").length;
+    return n ? "<span class=\"pl-price\"><b>" + "$".repeat(n) + "</b>" + "$".repeat(3 - n) + "</span>" : "";
+  }
+  function firstSentence(s, max) {
+    s = String(s || "").trim();
+    var m = /^(.{40,}?[.!?])\s/.exec(s + " ");
+    var out = m ? m[1] : s;
+    return out.length > (max || 220) ? out.slice(0, (max || 220) - 1).replace(/\s+\S*$/, "") + "…" : out;
+  }
+  function thumb(c, cls) {
+    var ph = c.photo;
+    var kind = TYPES[c.type] ? c.type : "do";
+    if (ph && ph.file) {
+      return "<span class=\"pl-thumb " + cls + "\"><img src=\"" + esc(BASE + ph.file) + "\" alt=\"" + esc(ph.alt || c.title) + "\"" + (ph.caption ? " title=\"" + esc(ph.caption) + "\"" : "") + " loading=\"lazy\" data-fallback=\"" + kind + "\"></span>";
+    }
+    return "<span class=\"pl-thumb is-tile " + cls + "\">" + icon(TYPES[kind][0]) + "</span>";
+  }
+  function credit(ph) {
+    if (!ph) return "";
+    var who = esc(ph.credit || "");
+    var lic = ph.licence ? ", " + esc(ph.licence) : "";
+    return ph.page ? "<a href=\"" + esc(ph.page) + "\" target=\"_blank\" rel=\"noopener\">" + icon("camera") + who + lic + "</a>" : who + lic;
+  }
+  function rank(c) {
+    return (c.pick ? 100 - c.pick : 0) + (c.featured ? 8 : 0) + (c.confidence === "high" ? 3 : c.confidence === "medium" ? 2 : 0) + (c.photo ? 2 : 0) +
+      (list(c.tags).indexOf("local-favourite") >= 0 ? 1 : 0) - (list(c.tags).indexOf("touristy") >= 0 ? 1 : 0);
+  }
+  function api() { return window.TripPlanner || null; }
+  function usd(s) { var m = /(\d[\d,]*)/.exec(String(s || "")); return m ? parseInt(m[1].replace(/,/g, ""), 10) : null; }
+  /* "2026-12-03" -> "3 Dec 2026"; anything else is shown as written */
+  function day(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    return m ? +m[3] + " " + "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[+m[2] - 1] + " " + m[1] : String(s || "");
+  }
+
+  /* ---------- the photo header of a city view ---------- */
+  function hero(el) {
+    var key = el.getAttribute("data-city-hero"), city = P.cities[key];
+    if (!city || el.getAttribute("data-done")) return;
+    el.setAttribute("data-done", "1");
+    el.classList.add("city-hero", "c-" + key);
+    /* fact lists and anything marked no-hero stay below the photo, in the page's normal style */
+    var below = Array.prototype.filter.call(el.children, function (k) { return k.matches(".facts, .jump, .no-hero, dl, .note, nav[aria-label='On this page']"); });
+    var after = el;
+    below.forEach(function (k) { after.parentNode.insertBefore(k, after.nextSibling); after = k; });
+    var body = document.createElement("div");
+    body.className = "city-hero-body";
+    while (el.firstChild) body.appendChild(el.firstChild);
+    el.appendChild(body);
+    if (city.hero && city.hero.file) {
+      el.insertAdjacentHTML("afterbegin", "<img src=\"" + esc(BASE + city.hero.file) + "\" alt=\"" + esc(city.hero.alt || city.name) + "\" data-fallback=\"city\">");
+      el.insertAdjacentHTML("beforeend", "<p class=\"credit\">" + credit(city.hero) + "</p>");
+    }
+    var extra = "";
+    if (list(city.vibe).length) extra += "<div class=\"vibe-words\">" + list(city.vibe).map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("") + "</div>";
+    extra += "<div class=\"city-hero-cta\"><a class=\"btn\" href=\"#plan\" data-plan-city=\"" + key + "\">" + icon("calendar") + "Plan days in " + esc(city.name) + "</a>" +
+      (el.getAttribute("data-hotels-link") ? "<a class=\"btn ghost\" href=\"#" + esc(el.getAttribute("data-hotels-link")) + "\">" + icon("bed") + "Hotels</a>" : "") + "</div>";
+    body.insertAdjacentHTML("beforeend", extra);
+  }
+
+  /* ---------- the three cities side by side ---------- */
+  function compare(el) {
+    var keys = Object.keys(P.cities);
+    el.innerHTML = "<div class=\"city-compare\">" + keys.map(function (key) {
+      var city = P.cities[key], cards = P.cards.filter(function (c) { return c.city === key; });
+      var n = function (types) { return cards.filter(function (c) { return types.indexOf(c.type) >= 0; }).length; };
+      var rates = cards.filter(function (c) { return c.type === "hotel" && c.hotel && c.hotel.rate; }).map(function (c) { return usd(c.hotel.rate.usd); }).filter(function (x) { return x; });
+      var counts = [[n(["do", "classic", "event"]), "things to do", "flag"], [n(["wander"]), "places to wander", "walk"], [n(["eat"]), "places to eat", "bowl"], [n(["night"]), "evenings", "moon"], [n(["trip"]), "day trips", "mountain"]]
+        .filter(function (x) { return x[0]; });
+      return "<article class=\"cc c-" + key + "\">" +
+        "<a class=\"cc-img\" href=\"#" + VIEW[key] + "\">" + (city.hero ? "<img src=\"" + esc(BASE + city.hero.file) + "\" alt=\"" + esc(city.hero.alt || city.name) + "\" loading=\"lazy\" data-fallback=\"city\">" : "") +
+        "<span class=\"cc-badge\">" + icon(CITY_ICON[key]) + "</span></a>" +
+        "<div class=\"cc-body\"><h3><a href=\"#" + VIEW[key] + "\">" + esc(city.name) + zh(city.zh, key) + "</a></h3>" +
+        "<p class=\"cc-tag\">" + esc(city.tagline || "") + "</p>" +
+        (list(city.vibe).length ? "<div class=\"cc-vibe\">" + list(city.vibe).map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("") + "</div>" : "") +
+        (list(city.best_for).length ? "<ul class=\"cc-best\">" + list(city.best_for).map(function (b) { return "<li>" + icon("check") + "<span>" + esc(b) + "</span></li>"; }).join("") + "</ul>" : "") +
+        (counts.length ? "<ul class=\"cc-counts\">" + counts.map(function (x) { return "<li>" + icon(x[2]) + "<span><b>" + x[0] + "</b> " + x[1] + "</span></li>"; }).join("") + "</ul>" : "") +
+        (rates.length ? "<p class=\"cc-rate\">" + icon("bed") + "<span>Shortlisted hotels from about <b>US$" + Math.min.apply(null, rates) + "</b> a room a night</span></p>" : "") +
+        "<div class=\"cc-cta\"><a class=\"btn\" href=\"#" + VIEW[key] + "\">" + icon("arrow") + "See " + esc(city.name) + "</a>" +
+        "<a class=\"btn quiet\" href=\"#plan\" data-plan-city=\"" + key + "\">" + icon("calendar") + "Plan days</a></div>" +
+        (city.hero ? "<p class=\"cc-credit\">" + credit(city.hero) + "</p>" : "") + "</div></article>";
+    }).join("") + "</div>";
+  }
+
+  /* ---------- top picks: photo, why people go, and the practical line ---------- */
+  function magCard(c) {
+    var t = TYPES[c.type] || TYPES["do"], pick = c.getting_there && PICK[c.getting_there.pick];
+    var a = api(), inPlan = a && a.inPlan && a.inPlan(c.id);
+    var shut = a && a.closedNote ? a.closedNote(c) : "";
+    return "<article class=\"mag-card t-" + c.type + " c-" + c.city + "\">" +
+      "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" + thumb(c, "mag-img") +
+      (inPlan ? "<span class=\"mag-flag\">" + icon("check") + "In your plan</span>" : "") + "</button>" +
+      "<div class=\"mag-body\">" +
+      "<p class=\"pl-kicker\">" + icon(t[0]) + "<span>" + t[1] + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
+      "<h4><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h4>" +
+      "<p class=\"mag-hook\">" + esc(c.hook || "") + "</p>" +
+      (c.why_popular ? "<p class=\"mag-why\"><b>" + icon("people") + "Why people go</b> " + esc(firstSentence(c.why_popular)) + "</p>" : "") +
+      (c.why_go ? "<p class=\"mag-why\"><b>" + icon("heart") + "Why it suits us</b> " + esc(firstSentence(c.why_go)) + "</p>" : "") +
+      "<div class=\"pl-meta\">" + price(c.price_level) +
+      (c.time_needed ? "<span>" + icon("clock") + esc(c.time_needed) + "</span>" : "") +
+      (pick ? "<span>" + icon(pick[0]) + pick[1] + "</span>" : "") +
+      (shut ? "<span class=\"pl-warn\">" + icon("warn") + esc(shut) + "</span>" : "") + "</div>" +
+      "<div class=\"mag-act\"><button type=\"button\" class=\"btn\" data-card-add=\"" + esc(c.id) + "\">" + icon("plus") + "Add to a day</button>" +
+      "<button type=\"button\" class=\"btn quiet\" data-card-open=\"" + esc(c.id) + "\">" + icon("info") + "Details and photos</button></div>" +
+      "</div></article>";
+  }
+  function picks(el) {
+    var key = el.getAttribute("data-city-picks");
+    if (!P.cities[key]) return;
+    var types = (el.getAttribute("data-types") || "do,wander,eat,night").split(",");
+    var limit = parseInt(el.getAttribute("data-limit") || "6", 10);
+    var ids = (el.getAttribute("data-ids") || "").split(",").filter(Boolean);
+    var tag = el.getAttribute("data-tag") || "";
+    var chosen = el.getAttribute("data-chosen") || "";
+    var pool = P.cards.filter(function (c) {
+      return c.city === key && (ids.length ? ids.indexOf(c.id) >= 0 : types.indexOf(c.type) >= 0) && (!tag || list(c.tags).indexOf(tag) >= 0) && (!chosen || c.type === chosen);
+    });
+    pool.sort(ids.length ? function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); } : function (a, b) { return rank(b) - rank(a) || a.title.localeCompare(b.title); });
+    var total = pool.length;
+    if (!ids.length && !chosen && types.length > 1) {
+      /* "All": the best card of each type in turn, so the first row is a mix rather than six of one kind */
+      var byType = types.map(function (tp) { return pool.filter(function (c) { return c.type === tp; }); }), mixed = [];
+      for (var round = 0; mixed.length < limit && byType.some(function (g) { return g.length > round; }); round++) {
+        byType.forEach(function (g) { if (g[round] && mixed.length < limit) mixed.push(g[round]); });
+      }
+      pool = mixed;
+    }
+    pool = pool.slice(0, limit);
+    var chips = types.length > 1 && !ids.length ? "<div class=\"pl-chips mag-chips\">" + [""].concat(types).map(function (tp) {
+      var n = P.cards.filter(function (c) { return c.city === key && (!tp ? types.indexOf(c.type) >= 0 : c.type === tp); }).length;
+      return n ? "<button type=\"button\" class=\"pl-chip t-" + (tp || "all") + "\" data-mag-type=\"" + tp + "\" aria-pressed=\"" + (chosen === tp) + "\">" + (tp ? icon(TYPES[tp][0]) + PLURAL[tp] : "All") + " <small>" + n + "</small></button>" : "";
+    }).join("") + "</div>" : "";
+    el.innerHTML = chips + (pool.length ? "<div class=\"mag-grid\">" + pool.map(magCard).join("") + "</div>" : "<p class=\"muted\">Cards for this are still being researched.</p>") +
+      (total > pool.length ? "<p class=\"mag-more\"><a href=\"#plan\" data-plan-city=\"" + key + "\" data-plan-type=\"" + esc(chosen || (types.length === 1 ? types[0] : "")) + "\">" + icon("arrow") + "See all " + total + " in the planner</a></p>" : "");
+  }
+
+  /* ---------- hotels by tier ---------- */
+  function hotelCard(c) {
+    var h = c.hotel || {}, r = h.rate || {}, a = api(), isBase = a && a.base && a.base(c.city) === c.id;
+    var fact = function (ic, label, val) { return val ? "<div><dt>" + icon(ic) + label + "</dt><dd title=\"" + esc(val) + "\">" + esc(val) + "</dd></div>" : ""; };
+    /* the face of the card keeps the rate short; how it was read (r.basis) is in the details view */
+    var local = r.local ? (/^\d/.test(String(r.local)) ? (c.city === "hong_kong" ? "HK$" : "CNY ") : "") + r.local : "";
+    var rate = r.usd ? "US$" + String(r.usd).replace(/^US\$/, "") + " a room a night" + (local ? ", " + local : "") + (r.observed ? ", checked " + day(r.observed) : "") : "";
+    return "<article class=\"hotel-card c-" + c.city + (isBase ? " is-base" : "") + "\">" +
+      "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" + thumb(c, "mag-img") +
+      (isBase ? "<span class=\"mag-flag\">" + icon("pin") + "Our base</span>" : "") + "</button>" +
+      "<div class=\"mag-body\">" +
+      "<p class=\"pl-kicker\">" + icon("bed") + "<span>" + esc(h.brand || (h.tier === "boutique" ? "Independent" : "Hotel")) + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
+      "<h4><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h4>" +
+      "<p class=\"mag-hook\">" + esc(c.hook || "") + "</p>" +
+      "<dl class=\"hotel-facts\">" + fact("coin", "Rate", rate) + fact("train", "Metro", h.metro) +
+      fact("walk", "Walk to", h.walkable) + fact("people", "For six", h.rooms_for_six) + fact("cup", "Breakfast", h.breakfast) + fact("star", "Points", h.program) + "</dl>" +
+      ((list(h.pros).length || list(h.cons).length) ? "<div class=\"hotel-pc\">" +
+        (list(h.pros).length ? "<ul class=\"pros\">" + list(h.pros).map(function (p) { return "<li>" + icon("check") + "<span>" + esc(p) + "</span></li>"; }).join("") + "</ul>" : "") +
+        (list(h.cons).length ? "<ul class=\"cons\">" + list(h.cons).map(function (p) { return "<li>" + icon("warn") + "<span>" + esc(p) + "</span></li>"; }).join("") + "</ul>" : "") + "</div>" : "") +
+      "<div class=\"mag-act\">" + (isBase ? "<span class=\"hotel-base\">" + icon("pin") + "Distances in the planner start here</span>" :
+        "<button type=\"button\" class=\"btn\" data-card-base=\"" + esc(c.id) + "\">" + icon("pin") + "Make this our base</button>") +
+      "<button type=\"button\" class=\"btn quiet\" data-card-open=\"" + esc(c.id) + "\">" + icon("info") + "Details and photos</button></div>" +
+      "</div></article>";
+  }
+  function hotels(el) {
+    var key = el.getAttribute("data-city-hotels");
+    var hs = P.cards.filter(function (c) { return c.city === key && c.type === "hotel"; });
+    if (!hs.length) { el.innerHTML = "<p class=\"muted\">The hotel shortlist for this city is still being researched.</p>"; return; }
+    el.innerHTML = "<div class=\"hotel-tiers\">" + TIERS.map(function (tr) {
+      var group = hs.filter(function (c) { return (c.hotel || {}).tier === tr[0]; }).sort(function (a, b) { return rank(b) - rank(a) || (usd((a.hotel.rate || {}).usd) || 9e9) - (usd((b.hotel.rate || {}).usd) || 9e9); });
+      return group.length ? "<section class=\"hotel-tier\"><header><h3>" + icon(tr[0] === "brand" ? "building" : tr[0] === "boutique" ? "gem" : "wallet") + tr[1] + " <small>" + group.length + "</small></h3><p>" + tr[2] + "</p></header>" +
+        "<div class=\"hotel-list\">" + group.map(hotelCard).join("") + "</div></section>" : "";
+    }).join("") + "</div>";
+  }
+
+  /* ---------- draw, and redraw when the plan changes ---------- */
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function draw() {
+    each("[data-city-hero]", hero);
+    each("[data-city-compare]", compare);
+    each("[data-city-picks]", picks);
+    each("[data-city-hotels]", hotels);
+  }
+  document.addEventListener("click", function (e) {
+    var el, a = api();
+    if ((el = e.target.closest("[data-card-open]"))) { if (a) { e.preventDefault(); a.open(el.getAttribute("data-card-open")); } return; }
+    if ((el = e.target.closest("[data-card-add]"))) { if (a) a.add(el.getAttribute("data-card-add")); return; }
+    if ((el = e.target.closest("[data-card-base]"))) {
+      var c = P.cards.filter(function (x) { return x.id === el.getAttribute("data-card-base"); })[0];
+      if (a && c) a.setBase(c.city, c.id);
+      return;
+    }
+    if ((el = e.target.closest("[data-plan-city]"))) { if (a) a.find(el.getAttribute("data-plan-city"), "", el.getAttribute("data-plan-type") || ""); return; }
+    if ((el = e.target.closest("[data-mag-type]"))) {
+      var box = el.closest("[data-city-picks]");
+      box.setAttribute("data-chosen", el.getAttribute("data-mag-type"));
+      picks(box);
+    }
+  });
+  document.addEventListener("trip:plan", function () { each("[data-city-picks]", picks); each("[data-city-hotels]", hotels); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", draw); else draw();
+  window.TripCityPages = { draw: draw };
+})();
