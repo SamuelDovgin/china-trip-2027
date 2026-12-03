@@ -77,6 +77,12 @@
 
 /* hotels */
 .hotel-tiers { display: grid; gap: 1.8rem; }
+/* a long brand and area read as one line of text that wraps, with the bed icon beside the first word
+   and the separating dot staying at the end of a line, never at the start of the next */
+.hotel-card .pl-kicker { display: block; line-height: 1.55; }
+.hotel-card .pl-kicker > .ic { display: inline-block; vertical-align: -0.2em; margin-right: 0.35rem; }
+.hotel-card .pl-kicker > .pl-dot { display: none; }
+.hotel-card .pl-kicker > span:has(+ .pl-dot)::after { content: "\00a0\00b7  "; }
 .hotel-tier > header { display: grid; gap: 0.2rem; margin-bottom: 0.8rem; }
 .hotel-tier h3 { display: flex; align-items: center; gap: 0.5rem; font-size: var(--step-1); }
 .hotel-tier h3 .ic { width: 1.8rem; height: 1.8rem; padding: 0.32rem; border-radius: 9px; background: var(--city-soft, var(--wash)); color: var(--city, var(--seal)); }
@@ -84,6 +90,18 @@
 .hotel-tier > header p { color: var(--muted); font-size: var(--step--1); }
 .hotel-list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .hotel-card.is-base { box-shadow: 0 0 0 3px var(--city), var(--shadow-2); }
+/* hotel cards in a row share their rows, so names, rates, pros and cons start level for comparing */
+@supports (grid-template-rows: subgrid) {
+  .hotel-card { grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
+  .hotel-card > .mag-body { grid-row: span 6; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0.5rem; align-content: start; }
+  .hotel-card .mag-body > * { align-self: start; }
+  .hotel-card .mag-body > .pl-kicker { grid-row: 1; }
+  .hotel-card .mag-body > h4 { grid-row: 2; }
+  .hotel-card .mag-body > .mag-hook { grid-row: 3; }
+  .hotel-card .mag-body > .hotel-facts { grid-row: 4; align-self: stretch; align-content: start; }
+  .hotel-card .mag-body > .hotel-pc { grid-row: 5; }
+  .hotel-card .mag-body > .mag-act { grid-row: 6; align-self: end; margin-top: 0; }
+}
 .hotel-facts { margin: 0; display: grid; gap: 0.35rem; font-size: var(--step--1); padding: 0.6rem 0.7rem; border-radius: 12px; background: var(--wash); }
 .hotel-facts div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.5rem; }
 /* each label sits level with the first line of its value, however many lines the value runs to */

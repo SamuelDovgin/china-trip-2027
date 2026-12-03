@@ -77,6 +77,7 @@ li + li { margin-top: 0.3rem; }
 /* ---------- views ---------- */
 .view { padding-block: 2rem 4rem; }
 .view-head { display: grid; gap: 0.6rem; margin-bottom: 1.75rem; }
+.view-head > .note + .facts { margin-top: 0.4rem; } /* two boxes in a row need more air than lines of text */
 .view-head p { max-width: 68ch; color: var(--muted); font-size: var(--step-1); }
 section + section { margin-top: 2.75rem; }
 section.view + section.view { margin-top: 0; } /* every tab starts at the same height, not only the first */
@@ -115,6 +116,9 @@ section > .note + :not(.srcs) { margin-top: 0.9rem; }
 .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.15rem; display: grid; gap: 0.7rem; align-content: start; }
 .panel > h3, .panel > h4 { margin-bottom: 0.1rem; }
+/* in a row of panels the closing source lines sit level at the bottom */
+.grid > .panel:has(> .srcs:last-child) { display: flex; flex-direction: column; }
+.grid > .panel > .srcs:last-child { margin-top: auto; }
 .plain { display: grid; gap: 0.6rem; align-content: start; }
 
 .chip { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.12rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); white-space: nowrap; }
@@ -257,9 +261,17 @@ details > div { padding: 0 0.95rem 0.95rem; display: grid; gap: 0.6rem; }
 .filter input, .filter select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.5rem 0.7rem; min-width: 0; }
 .filter input { flex: 1 1 16rem; }
 .count { color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
-/* the archive path wraps in a readable column instead of a thin ribbon of letters */
-#src-rows td:last-child { min-width: 17rem; }
-@media (max-width: 640px) {
+/* saved pages: set column shares so the table always fits; long titles, topics and archive paths wrap in place */
+@media (min-width: 761px) {
+  #pages .tbl.wide { table-layout: fixed; min-width: 0; }
+  #pages th:nth-child(1) { width: 40%; }
+  #pages th:nth-child(2) { width: 19%; }
+  #pages th:nth-child(3) { width: 8.5rem; }
+  #src-rows td { overflow-wrap: anywhere; }
+  #src-rows td.num { white-space: normal !important; }
+  #src-rows .chip { white-space: normal; border-radius: 8px; }
+}
+@media (max-width: 760px) {
   .filter input, .filter select { flex: 1 1 100%; }
   /* saved pages and prices become one block per row on a phone, so nothing hides off to the side */
   #pages .tbl.wide, #prices .tbl.wide { min-width: 0; }
@@ -268,7 +280,6 @@ details > div { padding: 0 0.95rem 0.95rem; display: grid; gap: 0.6rem; }
   #pages .tbl tr, #prices .tbl tr { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); }
   #pages .tbl td, #prices .tbl td { padding: 0.12rem 0; border: 0; min-width: 0; white-space: normal !important; text-align: left; }
   #pages .tbl tr:hover td, #prices .tbl tr:hover td { background: none; }
-  #src-rows td:last-child { min-width: 0; }
   #price-rows td:nth-child(2), #price-rows td:nth-child(3) { display: inline; margin-right: 0.35rem; font-weight: 600; }
   #price-rows td:nth-child(3) { font-weight: 400; color: var(--muted); }
 }

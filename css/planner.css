@@ -2,7 +2,7 @@
 .pl-intro { gap: 0.7rem; }
 .pl-legend { list-style: none; padding: 0; margin: 0.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; }
 .pl-legend li { margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--step--1); font-weight: 600; padding: 0.25rem 0.7rem 0.25rem 0.3rem; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-1); }
-.pl-legend-ic { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--type); color: #fff; }
+.pl-legend-ic { display: inline-grid; place-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--type); color: #fff; }
 .pl-legend-ic .ic { width: 0.95rem; height: 0.95rem; }
 
 .planner { display: grid; gap: 1rem; margin-top: 1.2rem; }
@@ -16,6 +16,9 @@
 .pl-field select, .pl-field input, .pl-filters select, .pl-addto select {
   font: inherit; font-size: var(--step--1); color: var(--ink); background: var(--wash); border: 1px solid transparent; border-radius: 10px; padding: 0.5rem 0.6rem; min-width: 0; max-width: 100%; }
 .pl-field select:focus, .pl-field input:focus, .pl-filters select:focus { outline: 2px solid var(--link); outline-offset: 1px; }
+/* date fields draw taller than menus; one height keeps their labels and boxes level side by side */
+.pl-field select, .pl-field input { height: 2.5rem; box-sizing: border-box; }
+.pl-field input[type="date"] { padding-block: 0; }
 .pl-stats { display: flex; gap: 1.1rem; margin-right: auto; padding: 0 0.25rem; }
 .pl-stats div { display: grid; }
 .pl-stats b { font: 800 var(--step-2)/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -33,7 +36,7 @@
 .pl-strip-day > .ic { padding: 0.45rem; stroke-width: 2; }
 .pl-strip-day:not(.has) > .ic { opacity: 0.55; box-shadow: 0 0 0 1.5px var(--line); }
 .pl-strip-day b { font: 700 0.78rem/1.1 var(--font-display); }
-.pl-strip-deck { flex: none; margin-left: auto; display: none; align-items: center; gap: 0.35rem; font: 700 0.78rem/1 var(--font-body); color: var(--paper); background: var(--ink); border: 0; border-radius: 999px; padding: 0.55rem 0.8rem; cursor: pointer; position: sticky; right: 0; box-shadow: -10px 0 12px -4px var(--surface); }
+.pl-strip-deck { flex: none; margin-left: auto; display: none; align-items: center; gap: 0.35rem; font: 700 0.78rem/1 var(--font-body); color: var(--paper); background: var(--ink); border: 0; border-radius: 999px; padding: 0.55rem 0.8rem; cursor: pointer; position: sticky; right: 0; box-shadow: 0 0 0 0.9rem var(--surface), -14px 0 12px 8px var(--surface); }
 @media (max-width: 1079px) { .pl-strip-deck { display: inline-flex; } }
 .pl-strip-day small { font-size: 0.62rem; color: var(--muted); font-weight: 600; line-height: 1; }
 
@@ -111,7 +114,7 @@
 
 @media (min-width: 861px) {
   /* every day header uses the same columns, so the name fields line up down the page */
-  .pl-day-head { display: grid; grid-template-columns: auto minmax(0, 15rem) minmax(0, 1fr) auto; }
+  .pl-day-head { display: grid; grid-template-columns: auto minmax(0, 18.5rem) minmax(0, 1fr) auto; }
   /* two lines are reserved for every hint, so the + buttons sit level across a day */
   .pl-slot-add > span { min-height: 3.1em; }
 }

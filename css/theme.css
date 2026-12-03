@@ -142,6 +142,7 @@ h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); font-weight: 750; letter-sp
 .btn[disabled], .btn[disabled]:hover { background: var(--wash); color: var(--muted); border-color: var(--line); }
 details > summary { border-radius: var(--radius); }
 .scroll-x { border: 0; box-shadow: var(--shadow-1); }
+.board .scroll-x { box-shadow: none; border-radius: 0; background: transparent; } /* the estimate card is already the box */
 .tbl th { background: var(--wash); }
 .tbl tr:hover td { background: color-mix(in srgb, var(--wash) 55%, transparent); }
 .station { border-color: var(--city, var(--ink)); }
@@ -151,7 +152,7 @@ details > summary { border-radius: var(--radius); }
 .path.is-picked { border-color: transparent; box-shadow: 0 0 0 2px var(--seal), var(--shadow-2); }
 .dcard { border: 0; border-top: 5px solid var(--c); }
 .next-cards a.panel:hover { box-shadow: 0 0 0 2px var(--city, var(--seal)), var(--shadow-2); }
-footer.foot { border-top: 0; background: var(--wash); }
+footer.foot { border-top: 0; background: var(--wash); box-shadow: 0 50vh 0 50vh var(--wash); } /* on short pages the footer colour runs to the bottom of the window */
 
 /* section headings carry an icon (wayfinding.js adds it). The icon sits in a left gutter, centred on the
    heading's first line, and a heading that wraps lines up beside it. */

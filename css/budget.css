@@ -13,6 +13,7 @@
 .budget-inputs .budget-group th { background: var(--wash); color: var(--ink); letter-spacing: 0.04em; padding-block: 0.45rem; }
 .budget-inputs td:first-child { min-width: 11rem; max-width: 15rem; }
 .budget-inputs td.n { white-space: normal; text-align: left; min-width: 10rem; max-width: 17rem; }
+.budget-inputs thead th.n { text-align: left; } /* the values are sentences, so the heading starts where they do */
 .budget-inputs td:nth-child(3) { min-width: 16rem; color: var(--muted); }
 #budget-extra ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; }
 .budget-how-inline { display: none; }
