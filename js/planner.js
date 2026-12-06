@@ -21,6 +21,8 @@
   ];
   var SLOT = {};
   SLOTS.forEach(function (s) { SLOT[s.id] = s; });
+  /* A dinner cruise (a card whose boat block serves dinner) also fits the dinner slot, which comes before the evening. */
+  function fitsSlot(c, s) { return s.types.indexOf(c.type) >= 0 || (s.id === "dinner" && !!(c.boat && c.boat.dinner)); }
   var TYPES = {
     "do": { label: "Do", plural: "Things to do", icon: "flag" },
     wander: { label: "Wander", plural: "Wander and shop", icon: "walk" },
@@ -305,6 +307,8 @@
         (hook ? "<p class=\"pl-hook\">" + t(c, hook) + "</p>" : "") +
         "<div class=\"pl-meta\">" + priceLevel(c.price_level) +
           (c.time_needed ? "<span>" + icon("clock") + esc(c.time_needed) + "</span>" : "") +
+          (c.boat && c.boat.dinner ? "<span>" + icon("bowl") + "Dinner on board</span>" : "") +
+          (c.boat && c.boat.private ? "<span>" + icon("people") + "Whole boat</span>" : "") +
           (pick ? "<span>" + icon(pick.icon) + esc(pick.label) + "</span>" : "") +
           (d != null ? "<span title=\"Straight-line distance from " + esc(anchor.name) + "\">" + icon("pin") + kmText(d) + " km" + (anchor.hotel ? " from base" : "") + "</span>" : "") +
           (c.type === "event" && c.event ? "<span>" + icon("calendar") + esc(eventDates(c)) + "</span>" : "") +
@@ -661,7 +665,7 @@
       return "<option value=\"" + d.city + "|" + d.i + "\">Day " + d.n + ", " + fmtDate(d.date) + "</option>";
     }).join("");
     if (!opts) return "<p class=\"pl-kind\">" + esc(P.cities[c.city].name) + " is not on your route. Change the route at the top to plan it.</p>";
-    var best = SLOTS.filter(function (s) { return s.types.indexOf(c.type) >= 0; })[0] || SLOTS[1];
+    var best = SLOTS.filter(function (s) { return fitsSlot(c, s); })[0] || SLOTS[1];
     var slotOpts = SLOTS.map(function (s) { return "<option value=\"" + s.id + "\"" + (s === best ? " selected" : "") + ">" + s.label + "</option>"; }).join("");
     return "<div class=\"pl-addto\"><select id=\"pl-addto-day\" aria-label=\"Day\">" + opts + "</select><select id=\"pl-addto-slot\" aria-label=\"Time of day\">" + slotOpts + "</select>" +
       "<button type=\"button\" class=\"btn\" data-addto=\"" + esc(c.id) + "\">" + icon("plus") + "Add to plan</button></div>";
@@ -673,7 +677,7 @@
     var g = c.getting_there || {}, pick = PICK[g.pick] || null;
     var hook = cardText(c, "hook");
     var map = (c.lat != null) ? "<a class=\"pl-map\" href=\"https://maps.apple.com/?ll=" + c.lat + "," + c.lon + "&q=" + encodeURIComponent(c.title) + "\" target=\"_blank\" rel=\"noopener\" data-map-link>" + icon("pin") + "Open in Apple Maps</a>" : "";
-    var h = c.hotel, ev = c.event;
+    var h = c.hotel, ev = c.event, b = c.boat;
     var hotelBlock = h ? "<section class=\"pl-sec\"><h4>" + icon("bed") + "The hotel</h4><dl class=\"pl-facts\">" +
       factRow("star", "Type", esc({ brand: "Big brand", boutique: "Boutique", value: "Best value" }[h.tier] || h.tier) + (h.brand ? " · " + esc(h.brand) : "")) +
       factRow("gem", "Points", h.program ? t(c, h.program) : "") +
@@ -688,6 +692,13 @@
     var eventBlock = ev ? "<section class=\"pl-sec\"><h4>" + icon("calendar") + "When</h4><dl class=\"pl-facts\">" +
       factRow("calendar", "Dates", esc(eventDates(c)) + " <span class=\"pl-kind\">" + esc({ confirmed: "2027 dates published", pattern: "2027 dates not out yet", permanent: "always there" }[ev.date_status] || ev.date_status || "") + "</span>") +
       factRow("pin", "Where", ev.where ? t(c, ev.where) : "") + factRow("ticket", "Tickets", ev.ticket ? t(c, ev.ticket) : "") + "</dl></section>" : "";
+    var boatBlock = b ? "<section class=\"pl-sec\"><h4>" + icon("boat") + "The boat</h4><dl class=\"pl-facts\">" +
+      factRow("bowl", b.dinner ? "Dinner" : "Food", b.meal ? t(c, b.meal) : (b.dinner ? "Served on board" : "")) +
+      factRow("clock", "On the water", b.length ? t(c, b.length) : "") +
+      factRow("route", "Route", b.route ? t(c, b.route) : "") +
+      factRow("pin", "Boards at", b.pier ? t(c, b.pier) : "") +
+      factRow("calendar", "Sailings", b.sailings ? t(c, b.sailings) : "") +
+      factRow("people", "Aboard", b.private ? "Only your group: the whole boat is yours" : "Shared with other passengers") + "</dl></section>" : "";
     var popular = cardText(c, "why_popular"), reason = cardText(c, "why_go");
     var activities = list(c.what_to_do).filter(function (x) { return contentVisible([x]); });
     var advice = list(c.tips).filter(function (x) { return contentVisible([x]); });
@@ -720,7 +731,7 @@
         "<div class=\"pl-tags\">" + priceLevel(c.price_level) + tagChips(c) + (c.confidence === "low" ? "<span class=\"pl-tag is-warn\">" + icon("warn") + "Thin evidence: check before going</span>" : "") + "</div>" +
         "<div class=\"pl-dactions\">" + addControls(c) +
           favoriteButton(c, "btn quiet", true) + "</div>" +
-        "<div class=\"pl-dcols\"><div class=\"pl-dmain\">" + why + todo + tips + hotelBlock + eventBlock + "</div>" +
+        "<div class=\"pl-dcols\"><div class=\"pl-dmain\">" + why + boatBlock + todo + tips + hotelBlock + eventBlock + "</div>" +
           "<aside class=\"pl-dside\">" + facts + getting +
             (pairs ? "<section class=\"pl-sec\"><h4>" + icon("route") + "Pairs well with</h4><ul class=\"pl-plain\">" + pairs + "</ul></section>" : "") +
             (near ? "<section class=\"pl-sec\"><h4>" + icon("pin") + "Close by</h4><ul class=\"pl-plain\">" + near + "</ul></section>" : "") +
@@ -764,7 +775,10 @@
     }
     var anchor = near || anchorOf(tg.city);
     var types = pickType ? [pickType] : slot.types;
-    var hit = P.cards.filter(function (c) { return matches(c, { city: tg.city, types: types, q: pickQ.toLowerCase() }); });
+    var hit = P.cards.filter(function (c) {
+      return matches(c, { city: tg.city, types: types, q: pickQ.toLowerCase() }) ||
+        (!pickType && fitsSlot(c, slot) && matches(c, { city: tg.city, q: pickQ.toLowerCase() }));  /* dinner cruises in the dinner slot */
+    });
     hit = sorted(hit, anchor ? "near" : "top", anchor);
     var chips = "<button type=\"button\" class=\"pl-chip\" data-pick-type=\"\" aria-pressed=\"" + !pickType + "\">Suggested</button>" +
       TYPE_ORDER.filter(function (k) { return k !== "hotel"; }).map(function (k) {
@@ -797,7 +811,7 @@
   }
   function firstFreeSlot(c, city, i) {
     var p = dayPlan(city, i);
-    var fits = SLOTS.filter(function (s) { return s.types.indexOf(c.type) >= 0; });
+    var fits = SLOTS.filter(function (s) { return fitsSlot(c, s); });
     var free = fits.filter(openFor(c, p))[0];
     return (free || fits[0] || SLOTS[1]).id;
   }
@@ -807,7 +821,7 @@
     if (!c) return;
     var days = tripDays().filter(function (d) { return d.city === c.city; });
     if (!days.length) { toast(P.cities[c.city].name + " is not on your route yet. Pick a route that includes it at the top."); return; }
-    var fits = SLOTS.filter(function (s) { return s.types.indexOf(c.type) >= 0; });
+    var fits = SLOTS.filter(function (s) { return fitsSlot(c, s); });
     var target = null;
     if (lastDay && lastDay.city === c.city) {
       var p = dayPlan(lastDay.city, lastDay.i);

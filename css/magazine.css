@@ -124,6 +124,8 @@
 
 .mag-pick-group { margin-block: 1.25rem 2rem; }
 .mag-pick-group h3 { margin: 0 0 .75rem; }
+.mag-note { margin: -0.4rem 0 0; }
+.mag-note + .mag-pick-group { margin-top: 0.9rem; }
 
 @media (prefers-reduced-motion: reduce) { .cc-img img, .mag-photo img { transition: none; } }
 @media print { .mag-act, .cc-cta, .city-hero-cta, .mag-chips { display: none !important; } }

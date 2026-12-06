@@ -24,6 +24,11 @@
     ["Cocktail bars", ["cocktails"]],
     ["Live music, karaoke & beer", ["live-music", "karaoke", "craft-beer"]]
   ];
+  /* Boat rides: the cards with a boat block, split by whether dinner is served on board; cheapest first in each group. */
+  var BOATS = [
+    ["Dinner cruises", function (c) { return !!c.boat.dinner; }],
+    ["Boat rides without dinner", function (c) { return !c.boat.dinner; }]
+  ];
   var PICK = { metro: ["train", "Metro"], car: ["car", "Taxi or DiDi"], either: ["route", "Metro or taxi"], driver: ["steering", "Hired driver"], walk: ["walk", "Walk"], ferry: ["ferry", "Ferry"] };
   var TIERS = [["brand", "Big brands", "Hilton, Hyatt and the other chains: points, big rooms, predictable."],
     ["boutique", "Boutique", "Smaller places with character, in the lanes and old buildings."],
@@ -68,6 +73,17 @@
   function comparePicks(a, b) { return rank(b) - rank(a) || a.title.localeCompare(b.title); }
   function api() { return window.TripPlanner || null; }
   function usd(s) { var m = /(\d[\d,]*)/.exec(String(s || "")); return m ? parseInt(m[1].replace(/,/g, ""), 10) : null; }
+  /* the middle of a card's per-person US$ range ("18-23" gives 20.5), for cheapest-first lists */
+  function usdMid(c) {
+    var n = String((c.cost || {}).usd || "").replace(/,/g, "").match(/\d+(?:\.\d+)?/g);
+    return n ? (n.length > 1 ? (parseFloat(n[0]) + parseFloat(n[1])) / 2 : parseFloat(n[0])) : null;
+  }
+  /* cheapest good option first: cards resting on thin evidence (confidence low) go after the rest */
+  function cheapestFirst(a, b) {
+    var x = usdMid(a), y = usdMid(b);
+    return (a.confidence === "low") - (b.confidence === "low") ||
+      (x == null ? 9e9 : x) - (y == null ? 9e9 : y) || comparePicks(a, b);
+  }
   /* "2026-12-03" -> "3 Dec 2026"; anything else is shown as written */
   function day(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
@@ -146,6 +162,8 @@
       (reason ? "<p class=\"mag-why\"><b>" + icon("heart") + "Why it suits us</b> " + esc(firstSentence(reason)) + "</p>" : "") +
       "<div class=\"pl-meta\">" + price(c.price_level) +
       (c.time_needed ? "<span>" + icon("clock") + esc(c.time_needed) + "</span>" : "") +
+      (c.boat && c.boat.dinner ? "<span>" + icon("bowl") + "Dinner on board</span>" : "") +
+      (c.boat && c.boat.private ? "<span>" + icon("people") + "Whole boat</span>" : "") +
       (pick ? "<span>" + icon(pick[0]) + pick[1] + "</span>" : "") +
       (shut ? "<span class=\"pl-warn\">" + icon("warn") + esc(shut) + "</span>" : "") + "</div>" +
       "<div class=\"mag-act\"><button type=\"button\" class=\"btn\" data-card-add=\"" + esc(c.id) + "\">" + icon("plus") + "Add to a day</button>" +
@@ -183,6 +201,7 @@
         nightlifeCount++;
       });
     }
+    var boats = hasChips && !tag ? cards.filter(function (c) { return c.boat && types.indexOf(c.type) >= 0; }) : [];
     function chip(tp, label, ic, count, tone) {
       return count ? "<button type=\"button\" class=\"pl-chip" + (tone ? " t-" + tone : "") + "\" data-mag-type=\"" + tp + "\" aria-pressed=\"" +
         (chosen === tp) + "\">" + (ic ? icon(ic) : "") + label + " <small>" + count + "</small></button>" : "";
@@ -191,7 +210,7 @@
       var count = cards.filter(function (c) { return (!tag || list(c.tags).indexOf(tag) >= 0) && (!tp ? types.indexOf(c.type) >= 0 : c.type === tp); }).length;
       var filter = tp ? chip(tp, PLURAL[tp], TYPES[tp][0], count, tp) : chip("", "All", "", count, "all");
       return tp === "night" ? filter + chip("nightlife", "Nightlife", "cocktail", nightlifeCount, "night") : filter;
-    }).join("") + chip("favorites", "Group favorites", "heart", favorites.length) + "</div>" : "";
+    }).join("") + chip("boats", "Boat rides", "boat", boats.length) + chip("favorites", "Group favorites", "heart", favorites.length) + "</div>" : "";
     if (chosen === "favorites" && favorites.length) {
       favorites.sort(function (a, b) { return (a.type === "event") - (b.type === "event") || comparePicks(a, b); });
       el.innerHTML = chips + "<div class=\"mag-grid\">" + favorites.map(magCard).join("") + "</div>";
@@ -205,6 +224,13 @@
       }).join("");
       var nightlifePlanner = api();
       if (nightlifePlanner && nightlifePlanner.bindPhotoCarousels) nightlifePlanner.bindPhotoCarousels(el);
+      return;
+    }
+    if (chosen === "boats" && boats.length) {
+      el.innerHTML = chips + "<p class=\"small muted mag-note\">Cheapest first in each group, with the thinly reviewed ones last. Open a card for the pier, the sailing times and what is served.</p>" +
+        BOATS.map(function (group) { return pickGroup(group[0], boats.filter(group[1]).sort(cheapestFirst)); }).join("");
+      var boatPlanner = api();
+      if (boatPlanner && boatPlanner.bindPhotoCarousels) boatPlanner.bindPhotoCarousels(el);
       return;
     }
     var pool = cards.filter(function (c) {
