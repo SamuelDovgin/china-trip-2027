@@ -1083,9 +1083,10 @@
 <header class="view-head">
   <div class="eyebrow">Before the trip &middot; December 2026 to spring 2027</div>
   <h1>Getting ready</h1>
-  <p>What the six of you need to do before flying, in date order, then the detail behind each step. Every rule and price here was checked against a saved copy of its source on 2 December 2026; the small <b>Source</b> links open the original page. Prices are in US dollars, with yuan where you will see yuan, at $1 = &yen;6.662.</p>
+  <p>What the six of you need to do before flying, in date order, then the detail behind each step. Every rule and price here was checked against a saved copy of its source on 2 December 2026, and the flights again on 6 December; the small <b>Source</b> links open the original page. Prices are in US dollars, with yuan where you will see yuan, at $1 = &yen;6.662.</p>
   <nav class="chips r-toc" aria-label="Sections on this page">
     <a class="chip" href="#ready-timeline">Timeline</a>
+    <a class="chip" href="#ready-flights">Proposed flights</a>
     <a class="chip" href="#entry">Visa and entry</a>
     <a class="chip" href="#ready-money">Money and apps</a>
     <a class="chip" href="#ready-phones">Phones and internet</a>
@@ -1198,6 +1199,25 @@
   </div>
 </section>
 
+<!-- ============ 1b. PROPOSED FLIGHTS (filled by js/flights.js from TRIP.flightPlan) ============ -->
+<section id="ready-flights">
+  <div class="section-head">
+    <h2>Proposed flights</h2>
+    <p class="fp-lede">The tickets we would book for the path picked on the Start page.</p>
+  </div>
+  <div class="grid two fp-cards"></div>
+  <p class="small fp-nyc"></p>
+  <div class="r-sub fp-more">
+    <h3>More legroom, short of business class</h3>
+    <div class="scroll-x tbl-cards-wrap">
+      <table class="tbl wide fp-legroom tbl-cards">
+        <thead><tr><th>Option</th><th>Extra per person, round trip</th><th>What you get</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 2. ENTRY ============ -->
 <section id="entry">
   <div class="section-head">
@@ -1242,7 +1262,7 @@
         <p>US citizens may enter without a visa for up to 240 hours (10 days) under the transit rule <span class="zh">240小时过境免签</span>, but only on the way to a third country or region. It works at Beijing&rsquo;s ports and at Shanghai&rsquo;s <span data-link="pvg">Pudong</span> <span class="zh" data-link="pvg">浦东</span> and <span data-link="sha">Hongqiao</span> <span class="zh" data-link="sha">虹桥</span> airports. The national immigration agency&rsquo;s August 2026 page counts 65 ports in all; the older Beijing and Shanghai FAQs say 60. <a class="r-src" href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html" target="_blank" rel="noopener">Source</a> <a class="r-src" href="https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019778.html" target="_blank" rel="noopener">Source</a> <a class="r-src" href="https://english.shanghai.gov.cn/en-FAQ/index.html" target="_blank" rel="noopener">Source</a></p>
         <ul class="r-list">
           <li>The cheapest fares route through Seoul <span class="zh">首尔</span> both ways, which fails. An official answer turns down US&ndash;Seoul&ndash;Shanghai&ndash;Seoul as a round trip. <a class="r-src" href="https://govt.chinadaily.com.cn/s/202602/04/WS69831274498e36855033a64e/im-a-us-citizen-flying-from-the-us-south-korea-transit-shanghai-south-korea-does-this-route-qualify-for-the-240-hour-visa-free-transit-policy-or-does-it-have-to-involve-a-third-country.html" target="_blank" rel="noopener">Source</a></li>
-          <li>The cheapest routing that qualifies from Chicago (in via Seoul, home via Amman) costs $1,195 against $1,016 for the round trip, and the flight home takes 25 hours 55 minutes. A visa is $140.</li>
+          <li>The cheapest routing that qualifies from Chicago (in via Seoul, home via Amman) cost $1,195 on 2 December, against $1,016 for the round trip that day, and its flight home takes 25 hours 55 minutes. A visa is $140.</li>
           <li>Two weeks is longer than 10 days.</li>
           <li>Airlines have refused boarding when the onward ticket was separate. Air France did so to a US family in Miami in December 2024, then admitted the error. <a class="r-src" href="https://thepointsguy.com/news/denied-boarding-china-visa-mistake" target="_blank" rel="noopener">Source</a></li>
         </ul>
@@ -1519,7 +1539,7 @@
     <div class="note">
       <strong>Korean Air&rsquo;s own pages disagree</strong>
       <p>Its allowance page gives Economy (Saver) one bag on routes to the Americas, and its excess-baggage page charges $200 for a Saver traveller&rsquo;s second bag. Its general &ldquo;Service and Fees&rdquo; page shows the second bag as free but never mentions Saver. <a class="r-src" href="https://www.koreanair.com/contents/footer/others/service-fees?hl=en" target="_blank" rel="noopener">Source</a></p>
-      <p>Go by the fare-specific pages: if the ticket says Saver, count on one bag. Whether the $1,016 fares we found are Saver is <span class="chip warn">unconfirmed</span>; check at booking.</p>
+      <p>Go by the fare-specific pages: if the ticket says Saver, count on one bag. Whether the fares we propose ($1,016 to $1,087) are Saver is <span class="chip warn">unconfirmed</span>; check at booking.</p>
     </div>
     <div class="note">
       <strong>A second bag beats shipping</strong>
@@ -1703,7 +1723,7 @@
       <h3>For the whole group</h3>
       <ul>
         <li><strong>Most travelers do both cities, Beijing first.</strong> In the project's tally of 2025–2026 trip reports, 19 of 25 itineraries combined Beijing and Shanghai (8 of the 19 were escorted tours), and 6 of the 8 that give an order started in Beijing. One route guide also strongly advises starting in Beijing and ending in Shanghai.</li>
-        <li><strong>Flights barely change.</strong> On 2 December 2026 a Chicago ticket into Beijing on 9 April and home from Shanghai on 18 April was $1,016, the same as the Beijing round trip. The real costs are a train ticket ($86 to $105 in second class), a travel day and nights taken from Beijing.</li>
+        <li><strong>Flights barely change.</strong> On 6 December 2026 a Chicago ticket into Beijing on 9 April and home from Shanghai on 18 April was $1,087 with the 1 AM flight home, the same as the Beijing round trip. The real costs are a train ticket ($86 to $105 in second class), a travel day and nights taken from Beijing.</li>
         <li><strong>How long.</strong> Only 3 trip reports compare the two cities, too few to lean on. One traveler from Los Angeles found seven nights in Shanghai too many and suggests three to five. That is one view, not a rule.</li>
       </ul>
       <p class="srcs"><span>Sources:</span> <a href="https://www.wanderinchina.com/itineraries/planning/first-time-china-route-framework/" target="_blank" rel="noopener">WanderInChina route guide</a> <a href="https://www.amysuto.com/desk-of-amy-suto/travel-guide-shanghai-china" target="_blank" rel="noopener">Amy Suto</a> <a href="https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOGoFEgNQVkdqBRIDU0hBcgUSA09SREABSAGYAQM&amp;curr=USD&amp;hl=en&amp;gl=us" target="_blank" rel="noopener">Google Flights, 2 Dec 2026</a> <span>Trip reports: research note <code>first_hand_reports.md</code></span></p>
@@ -2819,6 +2839,7 @@
 <script src="js/budget.js"></script>
 <script src="js/app.js"></script>
 <script src="js/icons.js"></script>
+<script src="js/flights.js"></script>
 <script src="js/planner-data.js"></script>
 <script src="js/planner.js"></script>
 <script src="js/citypages.js"></script>

@@ -53,10 +53,14 @@
 
   /* One traveler's fare from one origin: the cabin's fare for the route, the change for the chosen dates
      from that origin, and the extra that a routing qualifying for visa-free transit costs.
-     The four's open jaw comes home with them on the 18th, priced in economy only (openjawShort). */
+     The four's open jaw comes home on the 18th after eight nights (openjawShort) or on the 19th after nine
+     (openjawNine); a cabin without those fares uses the two's open jaw. */
   function fare(origin, s, route, type, premium) {
-    var F = T.cost.flights, f = F[origin][s.cabin];
-    var base = route === "openjaw" && type === "short" && f.openjawShort != null ? f.openjawShort : f[route];
+    var F = T.cost.flights, f = F[origin][s.cabin], base = f[route];
+    if (route === "openjaw" && type === "short") {
+      var n = nights(T.cost.nights[s.path].short), k = n.bj + n.sh > 8 ? "openjawNine" : "openjawShort";
+      if (f[k] != null) base = f[k];
+    }
     return base + dateAdj(origin, s, route) + (premium ? F.transitPremium[origin] : 0);
   }
   /* The change for the chosen dates. Hong Kong tickets use their own table when one is given. */

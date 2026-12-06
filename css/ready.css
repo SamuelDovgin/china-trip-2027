@@ -95,3 +95,26 @@
   #ready .kv { grid-template-columns: minmax(6rem, 34%) 1fr; }
   #ready .r-phrases td:last-child { white-space: normal; }
 }
+
+/* ---------- Proposed flights (#ready-flights, js/flights.js) ---------- */
+#ready .fp-cards { gap: 0.85rem; }
+#ready .fp-card { gap: 0.55rem; padding: 0.9rem 1rem; }
+#ready .fp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+#ready .fp-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
+#ready .fp-ic { width: 1.05rem; height: 1.05rem; color: var(--seal); }
+#ready .fp-route { margin-top: 0.15rem; font-size: var(--step--1); color: var(--muted); }
+#ready .fp-price { flex: none; text-align: right; line-height: 1.1; }
+#ready .fp-price b { display: block; font-family: var(--font-display); font-size: var(--step-3); font-variant-numeric: tabular-nums; color: var(--seal); }
+#ready .fp-price span { font-size: 0.72rem; color: var(--muted); }
+#ready .fp-legs { display: grid; gap: 0.45rem; padding: 0.55rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#ready .fp-leg { display: grid; grid-template-columns: 2.9rem 1fr; gap: 0.5rem; font-size: var(--step--1); line-height: 1.45; }
+#ready .fp-lab { padding-top: 0.12rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+#ready .fp-arr, #ready .fp-via { color: var(--muted); }
+#ready .fp-via { display: block; font-size: 0.78rem; }
+#ready .fp-card p { margin: 0; font-size: var(--step--1); }
+#ready .fp-alt { color: var(--muted); }
+#ready .fp-nyc { margin: 0.75rem 0 0; max-width: 88ch; }
+#ready .fp-sub { display: block; font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+#ready .fp-legroom td:first-child { min-width: 9.5rem; }
+#ready .fp-legroom td:nth-child(2) { min-width: 9rem; }
+#ready .fp-more[hidden] { display: none; }

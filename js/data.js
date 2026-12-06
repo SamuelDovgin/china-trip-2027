@@ -4,7 +4,9 @@
      [dates]  digests/dates_entry_flights.md     [stay] digests/stay_and_get_around.md
      [sights] digests/sights_and_guides.md       [health] health_safety_law_insurance.md, section 5
      [paths]  paths_reports_shanghai.md           [fhr] first_hand_reports.md (tallies as of 2 Dec 2026)
-   Fares and hotel rates were read on 2 December 2026 for 9-18 April 2027 (9-24 April for the two). */
+     [flights] flights_and_budget_benchmarks.md, section "6 December 2026 re-check"
+   Fares and hotel rates were read on 2 December 2026 for 9-18 April 2027 (9-24 April for the two); economy and
+   premium economy fares were checked again on 6 December 2026. */
 window.TRIP = {
   meta: { draft: "Decision draft from checked research", updated: "3 December 2026" },
 
@@ -38,7 +40,7 @@ window.TRIP = {
         "A ticket into Beijing and home from Shanghai cost the same as a round trip from Chicago for 18 April."
       ],
       cons: [
-        "The four need a ninth night and an eleventh day away, flying home on a Monday; from Chicago that ticket was the same $1,016 on 2 December.",
+        "The four need a ninth night and an eleventh day away, flying home at 1:05 AM on a Monday; from Chicago that ticket was $1,016 on 6 December, $71 less than the Sunday one.",
         "A packing day, a 4.5-hour train and a second hotel for everyone.",
         "Nine nights in Shanghai is long for the two without day trips to Suzhou 苏州 or Hangzhou 杭州."
       ]
@@ -115,7 +117,7 @@ window.TRIP = {
         { id: "A", title: "A: Beijing together, Shanghai for two", short: "A: Beijing, then Shanghai for two",
           note: "Eight nights in Beijing 北京 for all six; the two then take the train to Shanghai 上海 for six. It keeps the four to ten days door to door, with one hotel, one sight a day and no train day, though the four miss Shanghai. If the four can take an eleventh day, B adds Shanghai for about $1,550 more for the group." },
         { id: "B", title: "B: Both cities for everyone", short: "B: both cities, nine nights",
-          note: "Beijing five nights, then Shanghai four for the four (home on a Monday) and nine for the two. The trip-shape research rates it the best fit for a shopping-first group if the four have nine nights; their Monday ticket home from Shanghai was the same $1,016 from Chicago, but they pay for a ninth night, a train and a second hotel." },
+          note: "Beijing five nights, then Shanghai four for the four (home on a Monday) and nine for the two. The trip-shape research rates it the best fit for a shopping-first group if the four have nine nights; their Monday ticket home from Shanghai was $1,016 from Chicago on 6 December, $71 less than the Sunday one, but they pay for a ninth night, a train and a second hotel." },
         { id: "C", title: "C: Shanghai for the four", short: "C: Shanghai for the four",
           note: "Eight nights in Shanghai, the easier city with the most shopping; the two go on to Beijing for six. The four miss the Great Wall and the Forbidden City, and the two end in the harder city." },
         { id: "D", title: "D: Both cities in eight nights", short: "D: both cities in eight nights", rec: true,
@@ -127,12 +129,12 @@ window.TRIP = {
     {
       id: "cabin", title: "How to fly", ask: "Which cabin? Every priced fare has one stop.", by: "Mid-December 2026",
       why: "Flights are the largest single cost for each traveler, and there is no nonstop from Chicago; Google rated mid-April fares from Chicago as low on 2 December.",
-      more: "#ready", moreLabel: "Flights and bags",
+      more: "#ready-flights", moreLabel: "Proposed flights",
       options: [
         { id: "economy", title: "Economy, one stop", short: "Economy via Seoul", rec: true,
-          note: "Korean Air via Seoul: $1,016 round trip from Chicago and $993 from New York with 2- to 3-hour connections, and $1,066 for the two flying home from Shanghai. Our pick: the cheapest from both cities, and six seats on one booking held the same price. To Hong Kong (path E): $1,311 from Chicago via Taipei and $1,073 from New York via Seoul." },
+          note: "Korean Air via Seoul, with 2- to 3-hour connections: $1,087 round trip from Chicago with the 1 AM flight home that lands the same morning ($1,016 with 13 to 23 hours in Seoul), $1,017 from New York, and $1,066 for the two flying home from Shanghai on 24 April. Our pick: the cheapest from both cities, and on 2 December six seats on one booking held the same price. To Hong Kong (path E): $1,311 from Chicago via Taipei and $1,073 from New York via Seoul." },
         { id: "premium", title: "Premium economy", short: "Premium economy",
-          note: "About $2,500 from Chicago (EVA via Taipei 台北), roughly 2.5 times economy. Google flags 11 of 12 Chicago-Beijing results as partly economy on the way out; unmixed fares with normal connections exist only to Shanghai. To Hong Kong: $2,448 via Los Angeles, also partly economy, or $3,292 on Cathay Pacific's nonstop." },
+          note: "$2,371 to $2,409 from Chicago on 6 December (EVA via Taipei 台北), about $1,300 more than economy, on a flight that leaves O'Hare at 12:30 AM, apart from the group. Into Beijing the Taipei-Beijing flight is economy. Korean Air's extra-legroom seats cost about $264 a person instead. To Hong Kong: $2,448 via Los Angeles, also partly economy, or $3,292 on Cathay Pacific's nonstop." },
         { id: "business", title: "Business class", short: "Business",
           note: "$6,653 from Chicago with a normal connection ($5,084 only with an 11-hour layover in Tokyo) and $5,699 from New York: five to seven times economy. To Hong Kong: $6,614 from Chicago via Seattle, or $6,902 on Cathay Pacific's nonstop." }
       ]
@@ -202,25 +204,30 @@ window.TRIP = {
       E: { short: { hk: 7 }, long: { hk: 7, bj: 7 } }
     },
     flights: {
-      /* Round trip per person, taxes in, cheapest fare with a connection under about 5 hours [dates section 4].
+      /* Round trip per person, taxes in [dates section 4; flights]. Economy and premium economy from Chicago and
+         New York are the tickets under Proposed flights on the Ready page (flightPlan below), as priced on
+         6 December 2026 with the flight home that lands the same day (it leaves around 1 AM): change both together.
+         Business is from 2 December: the cheapest fare with a connection under about 5 hours.
          beijing and shanghai: 9-18 April. openjaw: into Beijing 9 April, home from Shanghai 24 April (the two).
-         openjawShort: the same ticket home on 18 April, priced in economy only (the four on paths B and D).
-         Path C's two fly into Shanghai and home from Beijing, which was not priced: the open jaw stands in.
+         openjawShort: the four's open jaw home on 18 April, after eight nights (path D). openjawNine: home on
+         19 April, after nine nights (path B). Where a cabin has neither, the open jaw stands in.
+         Path C's two fly into Shanghai and home from Beijing. From Chicago that ticket cost the same as the open
+         jaw in economy and premium economy on 6 December, so the open jaw stands in.
          hongkong: round trip 9-16 April (path E, the four). hkbj: into Hong Kong 9 April, home from Beijing 24 April
          (path E, the two), on fares whose return does not connect in Hong Kong [hk: hong_kong_entry_flights_routing.md]. */
       chicago: {
-        economy: { beijing: 1016, openjaw: 1066, openjawShort: 1016, shanghai: 1016,
-                   hongkong: 1311, hkbj: 1267 },      // EVA via Taipei; Korean Air via Seoul both ways [hk]
-        premium: { beijing: 2528, openjaw: 2568, shanghai: 2568,
-                   hongkong: 2448, hkbj: 2538 },      // EVA; mostly partly economy [dates]. United via LA; EVA [hk]
+        economy: { beijing: 1087, openjaw: 1066, openjawShort: 1087, openjawNine: 1016, shanghai: 1087,
+                   hongkong: 1311, hkbj: 1267 },      // Korean Air via Seoul [flights]. EVA via Taipei; Korean Air via Seoul both ways [hk]
+        premium: { beijing: 2371, openjaw: 2409, openjawShort: 2409, openjawNine: 2371, shanghai: 2371,
+                   hongkong: 2448, hkbj: 2538 },      // EVA via Taipei, partly economy into Beijing [flights]. United via LA; EVA [hk]
         business: { beijing: 6653, openjaw: 6488, shanghai: 5145,
                     hongkong: 6614, hkbj: 6403 }      // normal connections [dates]. Cathay via Seattle; EVA [hk]
       },
       nyc: {
-        economy: { beijing: 993, openjaw: 1067, openjawShort: 1017, shanghai: 1017,
-                   hongkong: 1073, hkbj: 1129 },      // Korean Air; JFK 2:00 AM [dates]. Korean Air via Seoul [hk]
-        premium: { beijing: 2023, openjaw: 4985, shanghai: 2439,
-                   hongkong: 2310, hkbj: 3993 },      // thin result lists [dates]. United via LA; EVA, two results [hk]
+        economy: { beijing: 1017, openjaw: 1067, openjawShort: 1017, openjawNine: 1017, shanghai: 1017,
+                   hongkong: 1073, hkbj: 1129 },      // Korean Air, the 1:20 PM flight from JFK [flights]. Korean Air via Seoul [hk]
+        premium: { beijing: 1505, openjaw: 2659, openjawShort: 2708, openjawNine: 2509, shanghai: 1352,
+                   hongkong: 2310, hkbj: 3993 },      // Air China; American and JAL via Tokyo [flights]. United via LA; EVA, two results [hk]
         business: { beijing: 5699, openjaw: 7451, shanghai: 5699,
                     hongkong: 5574, hkbj: 7852 }      // ANA [dates]. Philippine via Manila; Korean Air [hk]
       },
@@ -272,26 +279,26 @@ window.TRIP = {
         how: "Mid-market rate on X-Rates; every yuan price on the site is converted at this rate.", seen: "2 Dec 2026",
         url: "https://www.x-rates.com/calculator/?from=USD&to=CNY&amount=1",
         dir: "archive/snapshots/x-rates.com/calculator-from-usd-to-cny-amount-1-939a29c3/20261202T193955Z" },
-      { line: "flights", what: "Economy round trip from Chicago, 9-18 April 2027", value: "Beijing $1,016; Shanghai $1,016; into Beijing, home from Shanghai $1,066 on 24 April ($1,016 on 18 April)",
-        how: "Cheapest fare with a connection under about 5 hours on Google Flights (Korean Air via Seoul), one adult, taxes in; six seats on one booking priced the same as one. Into Beijing on 9 April and home from Shanghai on Monday 19 April (path B for the four) was also $1,016.", seen: "2 Dec 2026",
-        url: "https://www.google.com/travel/flights?q=Flights%20to%20Beijing%20from%20Chicago%20on%202027-04-09%20through%202027-04-18&curr=USD&hl=en&gl=us",
-        dir: "archive/snapshots/google.com/travel-flights-q-flights-20to-20beijing-20from-20chicago-20on-202027-0-e1f75051/20261202T191644Z" },
-      { line: "flights", what: "Premium economy round trip from Chicago, 9-18 April 2027", value: "Beijing $2,528; Shanghai $2,568; open jaw $2,568",
-        how: "Cheapest premium economy fares on Google Flights (EVA via Taipei); most are flagged as partly economy on the way out, and the only unmixed Beijing fare was $2,990 with a 12-hour layover.", seen: "2 Dec 2026",
+      { line: "flights", what: "Economy from Chicago, out 9 April 2027", value: "Beijing $1,087; Shanghai $1,087; into Beijing, home from Shanghai $1,087 on 18 April, $1,016 on 19 April, $1,066 on 24 April",
+        how: "Korean Air via Seoul on Google Flights, one adult, taxes in, with the flight home that leaves around 1 AM and lands in Chicago the same morning; the $1,016 shown first on the 18 April tickets comes with 13 to 23 hours in Seoul. On 2 December six seats on one booking priced the same as one.", seen: "6 Dec 2026",
+        url: "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0xOGoHCAESA1BFS2oHCAESA1BLWHIHCAESA09SREABSAFwAYIBCwj___________8BmAEB&tfu=CnRDalJJV2t0c1RXRmZXbFZ5VFZsQlVVWkxWV2RDUnkwdExTMHRMVzlyY1dreU9DMXVNa0ZCUVVGQlIzTldha0Z6U2xGb1FsVkJFZ3BMUlRNNGZFdEZPRFl6R2dzSXk1a0dFQUlhQTFWVFJEZ2NjTXVaQmc9PRICCAAiAxIBMA&hl=en&gl=us&curr=USD",
+        dir: "archive/snapshots/google.com/travel-flights-search-tfs-cbwqahpoegoymdi3lta0lta5ih4ka09srbikmjayny0w-cd04360b/20261206T163458Z" },
+      { line: "flights", what: "Premium economy from Chicago, out 9 April 2027", value: "Beijing $2,371; Shanghai $2,371; into Beijing, home from Shanghai $2,409 on 18 or 24 April, $2,371 on 19 April",
+        how: "Cheapest premium economy on Google Flights: EVA via Taipei, leaving O'Hare at 12:30 AM; into Beijing the Taipei-Beijing flight is economy. Times home were not checked.", seen: "6 Dec 2026",
         url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOGoFEgNQRUtqBRIDUEtYcgUSA09SREABSAKYAQE&curr=USD&hl=en&gl=us",
-        dir: "archive/snapshots/google.com/travel-flights-search-tfs-giescjiwmjctmdqtmdlqbridt1jecgusa1bfs3ifegnq-7c889c5d/20261202T201555Z" },
+        dir: "archive/snapshots/google.com/travel-flights-search-tfs-giescjiwmjctmdqtmdlqbridt1jecgusa1bfs3ifegnq-7c889c5d/20261206T163456Z" },
       { line: "flights", what: "Business round trip from Chicago, 9-18 April 2027", value: "Beijing $6,653; Shanghai $5,145; open jaw $6,488",
         how: "Cheapest business fares with a normal connection (Philippine to Beijing, ANA to Shanghai, EVA open jaw); $5,084 to Beijing only with an 11h40 layover.", seen: "2 Dec 2026",
         url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOGoFEgNQRUtqBRIDUEtYcgUSA09SREABSAOYAQE&curr=USD&hl=en&gl=us",
         dir: "archive/snapshots/google.com/travel-flights-search-tfs-giescjiwmjctmdqtmdlqbridt1jecgusa1bfs3ifegnq-d1f65755/20261202T201641Z" },
-      { line: "flights", what: "Economy round trip from New York, 9-18 April 2027", value: "Beijing $993; Shanghai $1,017; open jaw $1,067 on 24 April ($1,017 on 18 April)",
-        how: "Cheapest fare on Google Flights (Korean Air via Seoul, leaving JFK at 2:00 AM); the 1:20 PM flight that lands with the Chicago group is $1,017.", seen: "2 Dec 2026",
-        url: "https://www.google.com/travel/flights?q=Flights%20to%20Beijing%20from%20New%20York%20on%202027-04-09%20through%202027-04-18&curr=USD&hl=en&gl=us",
-        dir: "archive/snapshots/google.com/travel-flights-q-flights-20to-20beijing-20from-20new-20york-20on-20202-99b50a02/20261202T193056Z" },
-      { line: "flights", what: "Premium economy round trip from New York, 9-18 April 2027", value: "Beijing $2,023; Shanghai $2,439; open jaw $4,985",
-        how: "Cheapest premium economy fares on Google Flights; every result was flagged partly economy, and the open jaw showed only six results.", seen: "2 Dec 2026",
+      { line: "flights", what: "Economy from New York, out 9 April 2027", value: "Beijing $1,017; Shanghai $1,017; into Beijing, home from Shanghai $1,067 on 24 April ($1,017 on 18 or 19 April)",
+        how: "Korean Air via Seoul on the 1:20 PM flight from JFK, which meets the Chicago group's flight in Seoul; the $993 fares change airports in Seoul. The flight home was not chosen, so the price with the 1 AM flight may be higher.", seen: "6 Dec 2026",
+        url: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMThqBRIDUEVLagUSA1BLWHIFEgNKRktyBRIDRVdSQAFIAZgBAQ&curr=USD&hl=en&gl=us",
+        dir: "archive/snapshots/google.com/travel-flights-search-tfs-gigscjiwmjctmdqtmdlqbridskzlagusa0vxunifegnq-51daca9e/20261206T163455Z" },
+      { line: "flights", what: "Premium economy from New York, out 9 April 2027", value: "Beijing $1,505; Shanghai $1,352; into Beijing, home from Shanghai $2,708 on 18 April, $2,509 on 19 April, $2,659 on 24 April",
+        how: "Cheapest with no more than one stop and no long wait: Air China nonstop to Beijing; Air China via Beijing to Shanghai, partly economy; American and JAL via Tokyo on the open jaws, partly economy. Times home were not checked.", seen: "6 Dec 2026",
         url: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMThqBRIDUEVLagUSA1BLWHIFEgNKRktyBRIDRVdSQAFIApgBAQ&curr=USD&hl=en&gl=us",
-        dir: "archive/snapshots/google.com/travel-flights-search-tfs-gigscjiwmjctmdqtmdlqbridskzlagusa0vxunifegnq-0d6ffd57/20261202T201711Z" },
+        dir: "archive/snapshots/google.com/travel-flights-search-tfs-gigscjiwmjctmdqtmdlqbridskzlagusa0vxunifegnq-0d6ffd57/20261206T163456Z" },
       { line: "flights", what: "Business round trip from New York, 9-18 April 2027", value: "Beijing $5,699; Shanghai $5,699; open jaw $7,451",
         how: "Cheapest business fares with a normal connection on Google Flights (ANA via Tokyo).", seen: "2 Dec 2026",
         url: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMThqBRIDUEVLagUSA1BLWHIFEgNKRktyBRIDRVdSQAFIA5gBAQ&curr=USD&hl=en&gl=us",
@@ -440,6 +447,84 @@ window.TRIP = {
         url: "https://www.travelofchina.com/china-tour-guide-cost/",
         dir: "archive/snapshots/travelofchina.com/china-tour-guide-cost-43fbd319/20261202T192007Z" }
     ]
+  },
+
+  /* Proposed flights on the Ready page (#ready-flights, js/flights.js): for each path on the Start page, the
+     ticket we would book for the four and for the two. One adult, taxes in, as Google Flights showed them on
+     6 December 2026 [flights]. home[0] is the flight home we propose; any others are Korean Air's other flights
+     home on the same ticket. The prices of home[0], nyc, premium and premiumNyc are also the budget's fares in
+     cost.flights: change both together. links are the live searches, as tools/check_flights.py builds them. */
+  flightPlan: {
+    checked: "6 December 2026",
+    /* Korean Air from O'Hare on Friday 9 April; from JFK the 1:20 PM flight meets it in Seoul.
+       premium: EVA Air via Taipei; mixed means the Taipei-Beijing flight is economy. */
+    out: {
+      bj: { leave: "Fri 9 Apr, 12:20 PM", land: "Sat 10 Apr, 9:30 PM", seoul: "3 h 10 min",
+            premium: { leave: "Fri 9 Apr, 12:30 AM", night: "Thursday", land: "Sat 10 Apr, 12:35 PM", earlier: "nine", mixed: true } },
+      sh: { leave: "Fri 9 Apr, 12:20 PM", land: "Sat 10 Apr, 8:10 PM", seoul: "2 h 5 min",
+            premium: { leave: "Fri 9 Apr, 12:30 AM", night: "Thursday", land: "Sat 10 Apr, 12:05 PM", earlier: "eight", mixed: false } }
+    },
+    tickets: {
+      bjrt: { into: "bj", from: "bj", home: [
+                { price: 1087, leave: "Sun 18 Apr, 1:30 AM", night: "Saturday", land: "Sun 18 Apr, 9:40 AM", seoul: "6 h" },
+                { price: 1016, leave: "Sun 18 Apr, 6:30 PM", land: "Mon 19 Apr, 9:40 AM", seoul: "13 h" }],
+              nyc: 1017, premium: 2371, premiumNyc: { price: 1505, how: "Air China, nonstop from JFK at 2:05 AM Friday, so late on Thursday night" } },
+      shrt: { into: "sh", from: "sh", home: [
+                { price: 1087, leave: "Sun 18 Apr, 1:05 AM", night: "Saturday", land: "Sun 18 Apr, 9:40 AM", seoul: "6 h 35 min" },
+                { price: 1016, leave: "Sun 18 Apr, 8:50 AM", land: "Mon 19 Apr, 9:40 AM", seoul: "22 h 45 min" }],
+              nyc: 1017, premium: 2371, premiumNyc: { price: 1352, how: "Air China via Beijing to Hongqiao 虹桥; the Beijing-Shanghai flight is economy" } },
+      oj18: { into: "bj", from: "sh", home: [
+                { price: 1087, leave: "Sun 18 Apr, 1:05 AM", night: "Saturday", land: "Sun 18 Apr, 9:40 AM", seoul: "6 h 35 min" },
+                { price: 1087, leave: "Sun 18 Apr, 4:20 PM", land: "Mon 19 Apr, 9:40 AM", seoul: "15 h 20 min" }],
+              nyc: 1017, premium: 2409, premiumNyc: { price: 2708, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
+      oj19: { into: "bj", from: "sh", home: [
+                { price: 1016, leave: "Mon 19 Apr, 1:05 AM", night: "Sunday", land: "Mon 19 Apr, 9:40 AM", seoul: "6 h 35 min" }],
+              nyc: 1017, premium: 2371, premiumNyc: { price: 2509, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
+      oj24: { into: "bj", from: "sh", home: [
+                { price: 1066, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h 35 min" }],
+              nyc: 1067, premium: 2409, premiumNyc: { price: 2659, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
+      roj24: { into: "sh", from: "bj", home: [
+                { price: 1066, leave: "Sat 24 Apr, 1:30 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h" }],
+              nyc: 1017, premium: 2409, premiumNyc: { price: 2590, how: "China Airlines via Taipei 台北, 2 h 50 min change" } }
+    },
+    paths: { A: { four: "bjrt", two: "oj24" }, B: { four: "oj19", two: "oj24" }, C: { four: "shrt", two: "roj24" }, D: { four: "oj18", two: "oj24" } },
+    /* Korean Air's extra-legroom seat, per flight in economy; flights from Seoul are charged in won.
+       KRW per USD from X-Rates, 6 December 2026. */
+    legroom: { long: 150, longKrw: 150000, short: 30, shortKrw: 30000, krwPerUsd: 1317.23,
+               url: "https://www.koreanair.com/contents/booking/additional-service/seat-selection/preferred-seat/economy?hl=en" },
+    nycHome: "Korean Air also flies home to JFK at 4:20 PM from Pudong and 4:50 PM from Beijing, landing at 11 PM the same day.",
+    links: {
+      bjrt: {
+        url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOGoFEgNQRUtqBRIDUEtYcgUSA09SREABSAGYAQE&curr=USD&hl=en&gl=us",
+        nyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMThqBRIDUEVLagUSA1BLWHIFEgNKRktyBRIDRVdSQAFIAZgBAQ&curr=USD&hl=en&gl=us",
+        premium: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOGoFEgNQRUtqBRIDUEtYcgUSA09SREABSAKYAQE&curr=USD&hl=en&gl=us",
+        premiumNyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMThqBRIDUEVLagUSA1BLWHIFEgNKRktyBRIDRVdSQAFIApgBAQ&curr=USD&hl=en&gl=us" },
+      shrt: {
+        url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BWR3IFEgNTSEEaIRIKMjAyNy0wNC0xOGoFEgNQVkdqBRIDU0hBcgUSA09SREABSAGYAQE&curr=USD&hl=en&gl=us",
+        nyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQVkdyBRIDU0hBGigSCjIwMjctMDQtMThqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIAZgBAQ&curr=USD&hl=en&gl=us",
+        premium: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BWR3IFEgNTSEEaIRIKMjAyNy0wNC0xOGoFEgNQVkdqBRIDU0hBcgUSA09SREABSAKYAQE&curr=USD&hl=en&gl=us",
+        premiumNyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQVkdyBRIDU0hBGigSCjIwMjctMDQtMThqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIApgBAQ&curr=USD&hl=en&gl=us" },
+      oj18: {
+        url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOGoFEgNQVkdqBRIDU0hBcgUSA09SREABSAGYAQM&curr=USD&hl=en&gl=us",
+        nyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMThqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIAZgBAw&curr=USD&hl=en&gl=us",
+        premium: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOGoFEgNQVkdqBRIDU0hBcgUSA09SREABSAKYAQM&curr=USD&hl=en&gl=us",
+        premiumNyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMThqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIApgBAw&curr=USD&hl=en&gl=us" },
+      oj19: {
+        url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOWoFEgNQVkdqBRIDU0hBcgUSA09SREABSAGYAQM&curr=USD&hl=en&gl=us",
+        nyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMTlqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIAZgBAw&curr=USD&hl=en&gl=us",
+        premium: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOWoFEgNQVkdqBRIDU0hBcgUSA09SREABSAKYAQM&curr=USD&hl=en&gl=us",
+        premiumNyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMTlqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIApgBAw&curr=USD&hl=en&gl=us" },
+      oj24: {
+        url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0yNGoFEgNQVkdqBRIDU0hBcgUSA09SREABSAGYAQM&curr=USD&hl=en&gl=us",
+        nyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMjRqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIAZgBAw&curr=USD&hl=en&gl=us",
+        premium: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0yNGoFEgNQVkdqBRIDU0hBcgUSA09SREABSAKYAQM&curr=USD&hl=en&gl=us",
+        premiumNyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMjRqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIApgBAw&curr=USD&hl=en&gl=us" },
+      roj24: {
+        url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BWR3IFEgNTSEEaIRIKMjAyNy0wNC0yNGoFEgNQRUtqBRIDUEtYcgUSA09SREABSAGYAQM&curr=USD&hl=en&gl=us",
+        nyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQVkdyBRIDU0hBGigSCjIwMjctMDQtMjRqBRIDUEVLagUSA1BLWHIFEgNKRktyBRIDRVdSQAFIAZgBAw&curr=USD&hl=en&gl=us",
+        premium: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BWR3IFEgNTSEEaIRIKMjAyNy0wNC0yNGoFEgNQRUtqBRIDUEtYcgUSA09SREABSAKYAQM&curr=USD&hl=en&gl=us",
+        premiumNyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQVkdyBRIDU0hBGigSCjIwMjctMDQtMjRqBRIDUEVLagUSA1BLWHIFEgNKRktyBRIDRVdSQAFIApgBAw&curr=USD&hl=en&gl=us" }
+    }
   },
 
   scenarios: [
