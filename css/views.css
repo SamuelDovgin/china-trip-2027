@@ -32,3 +32,16 @@
 
 /* the three levels of help share their rows, so price, notes and "What it buys" start level in all three */
 #gd-levels .grid.three > .panel { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0.7rem; }
+
+/* Hotel ranking on the city pages (#bj-hotels, #sh-hotels): a tier table and a where-to-book panel
+   above the hotel cards. On phones js/tables.js turns the table into cards and the tier rows into headings. */
+.hotel-rank { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
+.hotel-rank > h3 { margin: 0; }
+.hotel-rank .rank-note { margin: 0; max-width: 76ch; color: var(--muted); font-size: var(--step--1); }
+.hotel-rank .srcs { margin-top: 0; }
+.rank-tbl tr.rank-group td { background: var(--wash); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-block: 0.35rem; }
+.rank-tbl td .small { display: block; margin-top: 0.15rem; color: var(--muted); }
+.rank-how { margin-bottom: 1.4rem; }
+.rank-how ul { display: grid; gap: 0.4rem; margin: 0; max-width: 80ch; }
+.rank-how li { margin: 0; }
+.rank-tbl .rank-n { display: inline-block; min-width: 1.35rem; margin-right: 0.1rem; padding: 0 0.3rem; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 0.7rem; font-weight: 700; line-height: 1.35rem; text-align: center; font-variant-numeric: tabular-nums; vertical-align: 0.05em; }

@@ -524,6 +524,16 @@ window.TRIP_LINKS = [
   {k:"h_atoursh",en:["Atour Hotel Shanghai Huangpu Xintiandi","Atour Xintiandi"],zh:["上海黄浦新天地地铁站亚朵酒店"],city:"sh",map:"上海黄浦新天地地铁站亚朵酒店",card:"sh-hotel-atour-xintiandi"},
   {k:"h_habo",en:["Habo Hotel Shanghai","Habo Hotel","Habo"],zh:["上海书香心泊酒店"],city:"sh",map:"上海书香心泊酒店",card:"sh-hotel-habo-hotel"},
   {k:"h_peninsulash",en:["The Peninsula Shanghai","The Peninsula","Peninsula"],zh:["上海半岛酒店"],city:"sh",map:"上海半岛酒店",own:["The Peninsula","Peninsula"]},
+  /* Hotels in the ranked tables on the city pages (prices of 5 December 2026) */
+  {k:"h_hiextoh",en:["Holiday Inn Express Temple of Heaven"],zh:["北京前门富力智选假日酒店"],city:"bj",url:"https://us.trip.com/hotels/detail/?cityId=1&hotelId=436167&checkIn=2027-04-10&checkOut=2027-04-14&adult=2&children=0&crn=1&curr=CNY&locale=en-US",map:"北京前门富力智选假日酒店"},
+  {k:"h_newworldbj",en:["New World Beijing"],zh:["北京新世界酒店"],city:"bj",url:"https://us.trip.com/hotels/detail/?cityId=1&hotelId=634858&checkIn=2027-04-10&checkOut=2027-04-14&adult=2&children=0&crn=1&curr=CNY&locale=en-US",map:"北京新世界酒店"},
+  {k:"h_kunlun",en:["The Kunlun Jing An"],zh:["上海静安昆仑大酒店"],city:"sh",url:"https://us.trip.com/hotels/detail/?cityId=2&hotelId=14077038&checkIn=2027-04-14&checkOut=2027-04-18&adult=2&children=0&crn=1&curr=CNY&locale=en-US",map:"上海静安昆仑大酒店"},
+  {k:"h_donghu",en:["Donghu Collection Hotel"],zh:["上海东湖宾馆·悠选"],city:"sh",url:"https://us.trip.com/hotels/detail/?cityId=2&hotelId=445579&checkIn=2027-04-14&checkOut=2027-04-18&adult=2&children=0&crn=1&curr=CNY&locale=en-US",map:"上海东湖宾馆"},
+  {k:"h_dthengshan",en:["DoubleTree by Hilton Hengshan Road"],city:"sh",url:"https://www.hilton.com/en/book/reservation/rooms/?ctyhocn=SHAAADI&arrivalDate=2027-04-14&departureDate=2027-04-18&room1NumAdults=2",map:"DoubleTree by Hilton Shanghai Hengshan Road"},
+  {k:"h_hyattplacets",en:["Hyatt Place Tianshan Plaza"],zh:["上海天山广场凯悦嘉轩酒店"],city:"sh",url:"https://us.trip.com/hotels/detail/?cityId=2&hotelId=15726737&checkIn=2027-04-14&checkOut=2027-04-18&adult=2&children=0&crn=1&curr=CNY&locale=en-US",map:"上海天山广场凯悦嘉轩酒店"},
+  {k:"h_centralsh",en:["Central Hotel"],zh:["上海王宝和大酒店"],city:"sh",url:"https://us.trip.com/hotels/detail/?cityId=2&hotelId=387239&checkIn=2027-04-14&checkOut=2027-04-18&adult=2&children=0&crn=1&curr=CNY&locale=en-US",map:"上海王宝和大酒店"},
+  {k:"h_okura",en:["Okura Garden"],zh:["花园饭店"],city:"sh",url:"https://us.trip.com/hotels/detail/?cityId=2&hotelId=369832&checkIn=2027-04-14&checkOut=2027-04-18&adult=2&children=0&crn=1&curr=CNY&locale=en-US",map:"上海花园饭店"},
+  {k:"h_hamptonnb",en:["Hampton by Hilton North Bund Siping Road"],zh:["上海北外滩四平路希尔顿欢朋酒店"],city:"sh",url:"https://us.trip.com/hotels/detail/?cityId=2&hotelId=127002906&checkIn=2027-04-14&checkOut=2027-04-18&adult=2&children=0&crn=1&curr=CNY&locale=en-US",map:"上海北外滩四平路希尔顿欢朋酒店"},
 
   /* Airlines, publishers and shipping */
   {k:"koreanair",en:["Korean Air"],city:"cn",url:"https://www.koreanair.com/contents/plan-your-travel/baggage/checked-baggage/free-baggage?hl=en"},
