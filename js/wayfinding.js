@@ -7,7 +7,7 @@
   if (!icon) return;
   var VIEW = {
     start: ["compass", "Start here"], beijing: ["gate", "Beijing"], guide: ["steering", "Guide and driver"],
-    ready: ["passport", "Getting ready"], shanghai: ["tower", "Shanghai"], hongkong: ["sail", "Hong Kong"],
+    flights: ["plane", "Flights"], ready: ["passport", "Getting ready"], shanghai: ["tower", "Shanghai"], hongkong: ["sail", "Hong Kong"],
     plan: ["calendar", "Plan the days"], budget: ["wallet", "Budget"], sources: ["book", "Sources"], brief: ["doc", "One-page brief"],
     settings: ["settings", "Settings"]
   };
@@ -17,6 +17,7 @@
     [/not in the estimate|trap|scam|avoid/i, "warn"],
     [/which city|three cities|city feels|compare/i, "compass"],
     [/top picks|highlights|favourite/i, "star"],
+    [/schedule/i, "calendar"],
     [/flight|getting there|fly/i, "plane"],
     [/where to stay|hotel|stay\b|sleep/i, "bed"],
     [/getting around|transport|metro/i, "train"],

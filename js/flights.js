@@ -1,4 +1,4 @@
-/* flights.js - Proposed flights on the Ready page (#ready-flights): the tickets we would book for the path
+/* flights.js - Proposed flights on the Flights page (#ready-flights): the tickets we would book for the path
    picked on the Start page, each with a link to its live search, and the ways to more legroom short of
    business class. Drawn from TRIP.flightPlan in data.js; redrawn when the path or the dates change. */
 (function () {
@@ -119,7 +119,7 @@
   render();
 })();
 
-/* Compare flights on the Ready page (#ready-compare): every flight out we priced with its flights home, ranked by
+/* Compare flights on the Flights page (#ready-compare): every flight out we priced with its flights home, ranked by
    price, with filters for the city, the day out and the day home. Drawn from TRIP.flightOptions in data.js. The
    city follows the path picked on the Start page (paths A, B and D start in Beijing, C in Shanghai) until a reader
    picks one here; picking another path sets it again. */
@@ -195,7 +195,7 @@
   function render(focus) {
     var p = path(), c = city();
     root.querySelector(".fc-lede").innerHTML = "Every flight we priced on " + esc(O.checked) + " for the second week of April with changes of under 7 hours, " +
-      "each with its flights home. All land at " + CITY[c].air + zh(CITY[c].airZh) + ". The city follows the path picked on the " +
+      "each with its flights home. All land at <span class=\"xl-no\">" + CITY[c].air + "</span>" + zh(CITY[c].airZh) + ". The city follows the path picked on the " +
       "<a href=\"#decide\">Start page</a>: path " + esc(p) + " starts in " + CITY[cityOf(p)].en + ".";
     root.querySelector(".fc-filters").innerHTML = group("Start in", "city", [["bj", "Beijing" + zh("北京")], ["sh", "Shanghai" + zh("上海")]], c) +
       group("Leave", "leave", LEAVE, pick.leave) + group("Home", "home", HOME, pick.home);
@@ -219,5 +219,116 @@
     render([b.getAttribute("data-fc"), b.getAttribute("data-v")]);
   });
   document.addEventListener("trip:path", function () { pick.city = null; render(); });
+  render();
+})();
+
+/* Flight schedule on the Flights page (#flights-schedule): the tickets proposed for the path picked on the Start
+   page, flight by flight in local time: the six's flight out (and the New York flight that meets it in Seoul), the
+   four's flight home, and the two's for now. Drawn from TRIP.flightPlan (tickets, paths, legs, flights, airports). */
+(function () {
+  "use strict";
+  var T = window.TRIP, F = T && T.flightPlan, root = document.getElementById("flights-schedule");
+  if (!F || !F.legs || !root) return;
+  var CITY = { bj: { en: "Beijing", zh: "北京" }, sh: { en: "Shanghai", zh: "上海" } };
+  var DAYS = { Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday" };
+  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function prose(s) { return esc(s).replace(/'/g, "&rsquo;"); }
+  function zh(s) { return " <span class=\"zh\" lang=\"zh-Hans\">" + s + "</span>"; }
+  function mins(s) { var h = /(\d+) h/.exec(s), m = /(\d+) min/.exec(s); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0); }
+  function dur(n) { var h = Math.floor(n / 60), m = n % 60; return (h ? h + " h" : "") + (h && m ? " " : "") + (m ? m + " min" : ""); }
+  function clock(t) { var m = /^(\d+):(\d\d) (AM|PM)$/.exec(t); return ((+m[1] % 12) + (m[3] === "PM" ? 12 : 0)) * 60 + +m[2]; }
+  function day(s) { return s.split(",")[0]; }                       // "Sun 18 Apr, 1:05 AM" -> "Sun 18 Apr"
+  function time(s) { return s.split(", ")[1]; }                     // -> "1:05 AM"
+  function next(d) { var p = d.split(" "); return WD[(WD.indexOf(p[0]) + 1) % 7] + " " + (+p[1] + 1) + " " + p[2]; }
+  function longDay(d) { var p = d.split(" "); return DAYS[p[0]] + " " + p[1] + " " + ({ Apr: "April" }[p[2]] || p[2]); }
+  function city(k) { return CITY[k].en + zh(CITY[k].zh); }
+  function place(code) { var a = F.airports[code]; return "<span class=\"xl-no\">" + prose(a[0]) + "</span>" + (a[1] ? zh(a[1]) : "") + " <span class=\"fs-code xl-no\">" + code + "</span>"; }
+  function icon(name, cls) { return window.TripIcon ? window.TripIcon(name, cls) : ""; }
+
+  function li(cls, timeHtml, rail, what) {
+    return "<li class=\"" + cls + "\"><span class=\"fs-time\">" + timeHtml + "</span><span class=\"fs-rail\" aria-hidden=\"true\">" + rail +
+      "</span><span class=\"fs-what\">" + what + "</span></li>";
+  }
+  function stop(cls, t, d, code, note) {
+    return li("fs-stop " + cls, "<b>" + t + "</b>" + (d ? "<span>" + d + "</span>" : ""), "", place(code) + (note ? "<span class=\"fs-note\">" + note + "</span>" : ""));
+  }
+  function flight(L) {
+    return li("fs-fly", "", icon("plane", "fs-plane"), "<b>" + L.no + "</b> <span class=\"xl-no\">Korean Air</span> &middot; " + L.plane + " &middot; " +
+      L.time + " &middot; legroom " + L.legroom + " in" + (L.late ? " <span class=\"chip warn\">Often 30+ min late</span>" : ""));
+  }
+  function wait(n, where) { return li("fs-wait", "", "", dur(n) + " in " + where + " to change planes"); }
+
+  /* One journey from its first flight's day: a stop at each airport, the flights between, the wait in Seoul. The day
+     is shown where the journey starts, where it moves to the next day, and where it ends. */
+  function journey(codes, d, startNote, endNote) {
+    var html = "", shown = "";
+    codes.forEach(function (k, i) {
+      var L = F.legs[k], last = i === codes.length - 1;
+      html += stop(i ? "fs-mid" : "fs-start", L.leave, d !== shown ? d : "", L.from, i ? "" : startNote);
+      shown = d;
+      html += flight(L);
+      if (L.next) d = next(d);
+      html += stop(last ? "fs-end" : "fs-mid", L.land, last || d !== shown ? d : "", L.to, last ? endNote : "");
+      shown = d;
+      if (!last) html += wait(clock(F.legs[codes[i + 1]].leave) - clock(L.land), "Seoul");
+    });
+    return "<ol class=\"fs-line\">" + html + "</ol>";
+  }
+  function total(codes) {
+    var n = 0;
+    codes.forEach(function (k, i) {
+      n += mins(F.legs[k].time);
+      if (i) n += clock(F.legs[k].leave) - clock(F.legs[codes[i - 1]].land);
+    });
+    return n;
+  }
+  function card(who, chip, route, codes, d, startNote, endNote, foot) {
+    return "<article class=\"panel fs-card\"><header class=\"fs-head\"><div><div class=\"fs-who\">" + icon("plane", "fs-ic") + who +
+      " <span class=\"chip\">" + chip + "</span></div><div class=\"fs-route\">" + route + "</div></div>" +
+      "<div class=\"fs-total\"><b>" + dur(total(codes)) + "</b>in all</div></header>" +
+      journey(codes, d, startNote, endNote) + (foot || "") + "</article>";
+  }
+
+  function render() {
+    var s = (window.TripPicks && window.TripPicks.get()) || {};
+    var id = s.path || "D", p = F.paths[id];
+    var lede = root.querySelector(".fs-lede"), cards = root.querySelector(".fs-cards"), more = root.querySelector(".fs-more");
+    if (!p) {
+      lede.innerHTML = "No flights are proposed for path " + esc(id) + ". Pick one of paths A to D on the <a href=\"#decide\">Start page</a> to see them.";
+      cards.innerHTML = more.innerHTML = "";
+      return;
+    }
+    var four = F.tickets[p.four], two = F.tickets[p.two], h = four.home[0], h2 = two.home[0], o = F.out[four.into];
+    var outCodes = F.flights.out[four.into], homeCodes = F.flights.home[four.from], into = F.legs[outCodes[outCodes.length - 1]];
+    var nyc = F.legs[F.flights.nyc], meet = clock(F.legs[outCodes[1]].leave) - clock(nyc.land);
+    lede.innerHTML = "For <b>path " + esc(id) + "</b>, picked on the <a href=\"#decide\">Start page</a>: all six fly out together on " +
+      longDay(day(o.leave)) + " and land in " + city(four.into) + " on " + DAYS[day(o.land).split(" ")[0]] + " night, and the four fly home from " +
+      city(four.from) + " late on " + h.night + " night (" + time(h.leave) + " on " + longDay(day(h.leave)) + "). " +
+      "Times are local: in April, Seoul is 14 hours ahead of Chicago, and Beijing and Shanghai are 13. " +
+      "Flight details as Google Flights showed them on 7 December 2026; airlines can change times before April." +
+      (s.dates && s.dates !== "apr" ? " <span class=\"chip warn\">Mid-April flights</span> The dates picked on the Start page were not checked." : "");
+    var foot = "<p class=\"fs-nyc\"><b>From New York:</b> " + nyc.no + " leaves JFK at " + nyc.leave + " on " + DAYS[day(o.leave).split(" ")[0]] +
+      " (<span class=\"xl-no\">Korean Air</span>, " + nyc.plane + ", " + nyc.time + ", legroom " + nyc.legroom + " in) and lands in Seoul at " + nyc.land +
+      " on " + DAYS[day(o.land).split(" ")[0]] + ", " + dur(meet) + " before " + F.legs[outCodes[1]].no + ". Google marks it often 30+ minutes late" +
+      (F.flights.nycAlt && F.flights.nycAlt[four.into] ? ", so the change is tight. <span class=\"xl-no\">" + prose(F.flights.nycAlt[four.into]) + "</span>" : ".") + "</p>";
+    var homeOk = F.legs[homeCodes[0]].leave === time(h.leave);
+    cards.innerHTML =
+      card("All six fly out", esc(day(o.leave)), "Chicago O&rsquo;Hare to " + city(four.into) + ", one change in Seoul", outCodes, day(o.leave),
+        "", DAYS[day(o.land).split(" ")[0]] + " night: the first night is in " + CITY[four.into].en, foot) +
+      (homeOk ? card("The four fly home", esc(day(h.leave)), city(four.from) + " to Chicago O&rsquo;Hare, one change in Seoul", homeCodes, day(h.leave),
+        "Late on " + h.night + " night: the last evening ends at the airport", DAYS[day(h.land).split(" ")[0]] + " morning, local time") : "");
+    more.innerHTML = "<div class=\"panel fs-two\"><div class=\"fs-who\">" + icon("plane", "fs-ic") + "The two fly home later <span class=\"chip\">not picked yet</span></div>" +
+      "<p>For now <a href=\"#ready-flights\">Proposed flights</a> assumes " + time(h2.leave) + " on " + longDay(day(h2.leave)) + " (late on " + h2.night +
+      " night) from " + city(two.from) + ", " + h2.seoul + " in Seoul, at O&rsquo;Hare at " + time(h2.land) + ". The group will pick the two&rsquo;s flights home later.</p></div>" +
+      "<div class=\"note fs-notes\"><strong>Good to know</strong><ul class=\"r-list\">" +
+      "<li>On the way home the wait in Seoul is early in the morning, from " + F.legs[homeCodes[0]].land + " to " + F.legs[homeCodes[1]].leave + ".</li>" +
+      "<li>The long flights have above-average legroom (33 in); the short ones to and from China have 30 or 31 in. Extra-legroom seats are priced under <a href=\"#ready-flights\">Proposed flights</a>.</li>" +
+      "</ul></div>";
+  }
+
+  document.addEventListener("trip:path", render);
+  document.addEventListener("change", function (e) { if (e.target && e.target.name === "pick-dates") render(); });
   render();
 })();

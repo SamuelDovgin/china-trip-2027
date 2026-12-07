@@ -205,7 +205,7 @@ window.TRIP = {
     },
     flights: {
       /* Round trip per person, taxes in [dates section 4; flights]. Economy and premium economy from Chicago and
-         New York are the tickets under Proposed flights on the Ready page (flightPlan below), as priced on
+         New York are the tickets under Proposed flights on the Flights page (flightPlan below), as priced on
          6 December 2026 with the flight home that lands the same day (it leaves around 1 AM): change both together.
          Business is from 2 December: the cheapest fare with a connection under about 5 hours.
          beijing and shanghai: 9-18 April. openjaw: into Beijing 9 April, home from Shanghai 24 April (the two).
@@ -449,7 +449,7 @@ window.TRIP = {
     ]
   },
 
-  /* Proposed flights on the Ready page (#ready-flights, js/flights.js): for each path on the Start page, the
+  /* Proposed flights on the Flights page (#ready-flights, js/flights.js): for each path on the Start page, the
      ticket we would book for the four and for the two. One adult, taxes in, as Google Flights showed them on
      6 December 2026 [flights]. home[0] is the flight home we propose; any others are Korean Air's other flights
      home on the same ticket. The prices of home[0], nyc, premium and premiumNyc are also the budget's fares in
@@ -493,6 +493,23 @@ window.TRIP = {
     legroom: { long: 150, longKrw: 150000, short: 30, shortKrw: 30000, krwPerUsd: 1317.23,
                url: "https://www.koreanair.com/contents/booking/additional-service/seat-selection/preferred-seat/economy?hl=en" },
     nycHome: "Korean Air also flies home to JFK at 4:20 PM from Pudong and 4:50 PM from Beijing, landing at 11 PM the same day.",
+    /* Each Korean Air flight on these tickets, for the Flight schedule on the Flights page, as Google Flights showed it
+       with "Flight details" open on 7 December 2026 [flights]: local times; next means it lands the next day; legroom
+       in inches. The flights home were the same on Sunday 18 and Monday 19 April. */
+    airports: { ORD: ["Chicago O'Hare", ""], JFK: ["New York JFK", ""], ICN: ["Seoul Incheon", ""],
+                PEK: ["Beijing Capital", "首都机场"], PVG: ["Shanghai Pudong", "浦东机场"] },
+    legs: {
+      KE38: { no: "KE 38", from: "ORD", to: "ICN", leave: "12:20 PM", land: "4:50 PM", next: true, time: "14 h 30 min", plane: "Boeing 777", legroom: 33 },
+      KE863: { no: "KE 863", from: "ICN", to: "PEK", leave: "8:00 PM", land: "9:30 PM", time: "2 h 30 min", plane: "Boeing 737", legroom: 30 },
+      KE891: { no: "KE 891", from: "ICN", to: "PVG", leave: "6:55 PM", land: "8:10 PM", time: "2 h 15 min", plane: "Boeing 737", legroom: 30 },
+      KE864: { no: "KE 864", from: "PEK", to: "ICN", leave: "1:30 AM", land: "4:40 AM", time: "2 h 10 min", plane: "Boeing 737", legroom: 30 },
+      KE894: { no: "KE 894", from: "PVG", to: "ICN", leave: "1:05 AM", land: "4:05 AM", time: "2 h", plane: "Airbus A321neo", legroom: 31 },
+      KE37: { no: "KE 37", from: "ICN", to: "ORD", leave: "10:40 AM", land: "9:40 AM", time: "13 h", plane: "Boeing 777", legroom: 33 },
+      KE82: { no: "KE 82", from: "JFK", to: "ICN", leave: "1:20 PM", land: "5:50 PM", next: true, time: "15 h 30 min", plane: "Airbus A380", legroom: 33, late: true }
+    },
+    /* The flights on each ticket, by city; nyc meets the flight out in Seoul. Into Shanghai its change is only 1 h 5 min. */
+    flights: { out: { bj: ["KE38", "KE863"], sh: ["KE38", "KE891"] }, home: { bj: ["KE864", "KE37"], sh: ["KE894", "KE37"] }, nyc: "KE82",
+               nycAlt: { sh: "Korean Air's 2:00 AM Friday flight from JFK (late Thursday night) waits 2 h 20 min in Seoul and lands at Pudong at 9:40 AM on Saturday, for the same $1,017." } },
     links: {
       bjrt: {
         url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOGoFEgNQRUtqBRIDUEtYcgUSA09SREABSAGYAQE&curr=USD&hl=en&gl=us",
@@ -527,9 +544,10 @@ window.TRIP = {
     }
   },
 
-  /* Compare flights on the Ready page (#ready-compare, js/flights.js): each flight out we priced together with
+  /* Compare flights on the Flights page (#ready-compare, js/flights.js): each flight out we priced together with
      its flights home, for the second week of April, keeping only changes of under 7 hours [flights]. One adult,
-     economy, taxes in, from O'Hare, as Google Flights showed them on 7 December 2026 with the flight out chosen:
+     economy, taxes in, from O'Hare, as Google Flights showed them on 7 December 2026 with the flight out chosen
+     (Korean Air into Beijing home Sunday as re-read that night, when it fell from $1,087 to $1,016):
      price is the round trip with the flight home in that row, and link names the page in links that shows it.
      days counts the full days on the ground, first to last (plus: part days); off is the work time it takes.
      leftOut: what was priced and dropped, and why. The prices are also in data/prices/live_prices.csv. */
@@ -540,7 +558,7 @@ window.TRIP = {
       { city: "bj", air: "Korean Air", via: "Seoul", link: "ke-bj-19", price: 1016, days: 8, first: "Sun 11", last: "Sun 18", off: ["Friday", "Monday"],
         out: { leave: "Fri 9 Apr, 12:20 PM", land: "Sat 10 Apr, 9:30 PM", wait: "3 h 10 min in Seoul" },
         home: { leave: "Mon 19 Apr, 1:30 AM", land: "Mon 19 Apr, 9:40 AM", wait: "6 h in Seoul" } },
-      { city: "bj", air: "Korean Air", via: "Seoul", link: "ke-bj-18", price: 1087, days: 7, first: "Sun 11", last: "Sat 17", off: ["Friday"],
+      { city: "bj", air: "Korean Air", via: "Seoul", link: "ke-bj-18", price: 1016, days: 7, first: "Sun 11", last: "Sat 17", off: ["Friday"],
         out: { leave: "Fri 9 Apr, 12:20 PM", land: "Sat 10 Apr, 9:30 PM", wait: "3 h 10 min in Seoul" },
         home: { leave: "Sun 18 Apr, 1:30 AM", land: "Sun 18 Apr, 9:40 AM", wait: "6 h in Seoul" } },
       { city: "bj", air: "Turkish Airlines", via: "Istanbul", link: "tk-09-19", price: 1181, days: 8, first: "Sun 11", last: "Sun 18", off: ["Monday"],
@@ -607,7 +625,7 @@ window.TRIP = {
     ],
     leftOut: {
       bj: [
-        "Korean Air's 6:30 PM flight home waits 13 h in Seoul. It costs the same as the 1:30 AM flight on a Monday, and $71 less on a Sunday.",
+        "Korean Air's 6:30 PM flight home waits 13 h in Seoul, for the same price as the 1:30 AM flight.",
         "Qatar Airways via Doha, Friday 7:20 PM: 9 h 35 min in Doha ($1,140).",
         "ANA via Tokyo, Friday 5:45 PM: 11 h 40 min at Haneda ($1,193).",
         "EVA Air via Taipei <span class=\"zh\" lang=\"zh-Hans\">台北</span>, 12:30 AM Saturday: 9 h 45 min in Taipei.",

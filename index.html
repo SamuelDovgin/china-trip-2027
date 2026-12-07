@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/budget.css">
+<link rel="stylesheet" href="css/flights.css">
 <link rel="stylesheet" href="css/hongkong.css">
 <link rel="stylesheet" href="css/links.css">
 <link rel="stylesheet" href="css/magazine.css">
@@ -44,6 +45,7 @@
       <a href="#plan">Plan the days</a>
       <a href="#beijing">Beijing</a>
       <a href="#guide">Guide and driver</a>
+      <a href="#flights">Flights</a>
       <a href="#ready">Getting ready</a>
       <a href="#shanghai">Shanghai</a>
       <a href="#hongkong" data-hong-kong>Hong Kong</a>
@@ -108,6 +110,7 @@
     <a class="panel" href="#beijing"><h3>Beijing <span class="zh" lang="zh-Hans">北京</span></h3><p>Where to stay, a draft day plan, the Great Wall day, what to book and when, shopping, food and evenings.</p></a>
     <a class="panel" href="#hongkong" data-hong-kong><h3>Hong Kong <span class="zh" lang="zh-Hant">香港</span></h3><p>Path E: a first week there for all six, the two's route on to Beijing, hotels, shopping, food and evenings.</p></a>
     <a class="panel" href="#guide"><h3>Guide and driver</h3><p>Three levels of help and what each costs for six, what recent travelers did, and the companies to ask.</p></a>
+    <a class="panel" href="#flights"><h3>Flights</h3><p>The proposed flights leg by leg in local time, the tickets with prices and legroom, and every other option we priced.</p></a>
     <a class="panel" href="#ready"><h3>Getting ready</h3><p>A dated checklist from now to the flight home: visas, money apps, phones, health, insurance and luggage.</p></a>
     <a class="panel" href="#shanghai"><h3>Shanghai <span class="zh" lang="zh-Hans">上海</span></h3><p>The second week for the two: hotels, shopping districts, food, day trips and a draft week.</p></a>
     <a class="panel" href="#budget"><h3>Budget</h3><p>Every cost line worked out, three spending levels side by side, and the source of each number.</p></a>
@@ -1076,6 +1079,71 @@
 </div>
 </section>
 
+<!-- ============================== FLIGHTS ============================== -->
+<section class="view" id="flights" hidden>
+<div class="wrap">
+<!--VIEW:flights-->
+<header class="view-head">
+  <div class="eyebrow">Proposed schedule &middot; April 2027</div>
+  <h1>Flights</h1>
+  <p>The flights we propose for the path picked on the <a href="#decide">Start page</a>, flight by flight in local time, then the tickets with their prices and every other option we priced. Checked on Google Flights on 6 and 7 December 2026. Prices change daily, so check again before booking.</p>
+  <nav class="chips r-toc" aria-label="Sections on this page">
+    <a class="chip" href="#flights-schedule">Flight schedule</a>
+    <a class="chip" href="#ready-flights">Proposed flights</a>
+    <a class="chip" href="#ready-compare">Compare flights</a>
+  </nav>
+</header>
+
+<!-- ============ 1. FLIGHT SCHEDULE (filled by js/flights.js from TRIP.flightPlan) ============ -->
+<section id="flights-schedule">
+  <div class="section-head"><h2>Flight schedule</h2><p class="fs-lede"></p></div>
+  <div class="grid two fs-cards"></div>
+  <div class="grid two fs-more"></div>
+</section>
+
+<!-- ============ 2. PROPOSED FLIGHTS (filled by js/flights.js from TRIP.flightPlan; the ids are the ones these sections
+     had on the Getting ready page, so old links still open them) ============ -->
+<section id="ready-flights">
+  <div class="section-head">
+    <h2>Proposed flights</h2>
+    <p class="fp-lede">The tickets we would book for the path picked on the Start page.</p>
+  </div>
+  <div class="grid two fp-cards"></div>
+  <p class="small fp-nyc"></p>
+  <div class="r-sub fp-more">
+    <h3>More legroom, short of business class</h3>
+    <div class="scroll-x tbl-cards-wrap">
+      <table class="tbl wide fp-legroom tbl-cards">
+        <thead><tr><th>Option</th><th>Extra per person, round trip</th><th>What you get</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. COMPARE FLIGHTS (filled by js/flights.js from TRIP.flightOptions) ============ -->
+<section id="ready-compare">
+  <div class="section-head">
+    <h2>Compare flights</h2>
+    <p class="fc-lede"></p>
+  </div>
+  <div class="fc-filters"></div>
+  <p class="fc-how">Ranked by price: the round trip for one adult in economy from O&rsquo;Hare, taxes included, with the flight home in that row. At the same price, shorter waits and then more days come first. <b>Live price</b> opens Google Flights with the flight out already chosen.</p>
+  <div class="scroll-x tbl-cards-wrap">
+    <table class="tbl wide rank-tbl fc-tbl tbl-cards">
+      <thead><tr><th>Option</th><th>Flight out</th><th>Flight home</th><th>Days there</th><th>Time off work</th><th class="fc-price">Round trip</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="grid two fc-more">
+    <div class="panel fc-out"><h3>Priced and left out</h3><ul class="r-list"></ul></div>
+    <div class="note fc-notes"><strong>Good to know</strong><ul class="r-list"></ul></div>
+  </div>
+</section>
+<!--/VIEW:flights-->
+</div>
+</section>
+
 <!-- ============================== GETTING READY ============================== -->
 <section class="view" id="ready" hidden>
 <div class="wrap">
@@ -1083,11 +1151,9 @@
 <header class="view-head">
   <div class="eyebrow">Before the trip &middot; December 2026 to spring 2027</div>
   <h1>Getting ready</h1>
-  <p>What the six of you need to do before flying, in date order, then the detail behind each step. Every rule and price here was checked against a saved copy of its source on 2 December 2026, and the flights again on 6 and 7 December; the small <b>Source</b> links open the original page. Prices are in US dollars, with yuan where you will see yuan, at $1 = &yen;6.662.</p>
+  <p>What the six of you need to do before flying, in date order, then the detail behind each step. Every rule and price here was checked against a saved copy of its source on 2 December 2026; the small <b>Source</b> links open the original page. The flights have their own page, <a href="#flights">Flights</a>. Prices are in US dollars, with yuan where you will see yuan, at $1 = &yen;6.662.</p>
   <nav class="chips r-toc" aria-label="Sections on this page">
     <a class="chip" href="#ready-timeline">Timeline</a>
-    <a class="chip" href="#ready-flights">Proposed flights</a>
-    <a class="chip" href="#ready-compare">Compare flights</a>
     <a class="chip" href="#entry">Visa and entry</a>
     <a class="chip" href="#ready-money">Money and apps</a>
     <a class="chip" href="#ready-phones">Phones and internet</a>
@@ -1101,7 +1167,7 @@
 <section id="ready-timeline">
   <div class="section-head">
     <h2>Timeline</h2>
-    <p>The checklist follows the mid-April window: fly out Friday 9 April, land at Beijing Capital <span class="zh">首都机场</span> on Saturday 10 April at 9:30 PM, and the four fly home on Sunday 18 April. The two who stay on are assumed to take the train to Shanghai <span class="zh">上海</span> that day and fly home on Saturday 24 April. For late March or mid-May, take the dates from this table.</p>
+    <p>The checklist follows the mid-April window: fly out Friday 9 April, land at Beijing Capital <span class="zh">首都机场</span> on Saturday 10 April at 9:30 PM, and the four fly home on Sunday 18 April. The two who stay on are assumed to take the train to Shanghai <span class="zh">上海</span> that day and fly home on Saturday 24 April. For late March or mid-May, take the dates from this table. Each flight, with its times and the change in Seoul, is on the <a href="#flights">Flights</a> page.</p>
   </div>
 
   <div class="scroll-x">
@@ -1197,45 +1263,6 @@
       <li>Mobile Passport Control lets up to 12 people send one submission, up to 4 hours before landing; O&rsquo;Hare and JFK take it. Each person&rsquo;s duty-free $800 stays separate. <a class="r-src" href="https://www.cbp.gov/travel/us-citizens/mobile-passport-control" target="_blank" rel="noopener">Source</a></li>
       <li>Declare all food. Leave meat products behind. See <a href="#ready-luggage">Luggage and shopping</a>.</li>
     </ul>
-  </div>
-</section>
-
-<!-- ============ 1b. PROPOSED FLIGHTS (filled by js/flights.js from TRIP.flightPlan) ============ -->
-<section id="ready-flights">
-  <div class="section-head">
-    <h2>Proposed flights</h2>
-    <p class="fp-lede">The tickets we would book for the path picked on the Start page.</p>
-  </div>
-  <div class="grid two fp-cards"></div>
-  <p class="small fp-nyc"></p>
-  <div class="r-sub fp-more">
-    <h3>More legroom, short of business class</h3>
-    <div class="scroll-x tbl-cards-wrap">
-      <table class="tbl wide fp-legroom tbl-cards">
-        <thead><tr><th>Option</th><th>Extra per person, round trip</th><th>What you get</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 1c. COMPARE FLIGHTS (filled by js/flights.js from TRIP.flightOptions) ============ -->
-<section id="ready-compare">
-  <div class="section-head">
-    <h2>Compare flights</h2>
-    <p class="fc-lede"></p>
-  </div>
-  <div class="fc-filters"></div>
-  <p class="fc-how">Ranked by price: the round trip for one adult in economy from O&rsquo;Hare, taxes included, with the flight home in that row. At the same price, shorter waits and then more days come first. <b>Live price</b> opens Google Flights with the flight out already chosen.</p>
-  <div class="scroll-x tbl-cards-wrap">
-    <table class="tbl wide rank-tbl fc-tbl tbl-cards">
-      <thead><tr><th>Option</th><th>Flight out</th><th>Flight home</th><th>Days there</th><th>Time off work</th><th class="fc-price">Round trip</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <div class="grid two fc-more">
-    <div class="panel fc-out"><h3>Priced and left out</h3><ul class="r-list"></ul></div>
-    <div class="note fc-notes"><strong>Good to know</strong><ul class="r-list"></ul></div>
   </div>
 </section>
 

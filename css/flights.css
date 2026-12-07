@@ -1,0 +1,116 @@
+/* Flights view (#flights): the flight schedule, the proposed tickets and every option priced. Built only from the
+   tokens in site.css, so it follows the light and dark themes. Everything is scoped to #flights; the "on this
+   page" pills, Source links, subsections and bullet lists match the Getting ready page (css/ready.css). */
+#flights .r-toc { margin-top: 0.2rem; gap: 0.4rem; }
+#flights .r-toc .chip { font-size: var(--step--1); letter-spacing: 0; padding: 0.3rem 0.75rem; color: var(--ink); background: var(--surface); text-decoration: none; white-space: normal; }
+#flights .r-toc .chip:hover { border-color: var(--ink); }
+#flights a.r-src { display: inline-block; margin-left: 0.2rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; white-space: nowrap; }
+#flights a.r-src:hover,
+#flights a.r-src:focus-visible { color: var(--link); text-decoration-color: currentColor; }
+#flights .r-sub { margin-top: 1.75rem; display: grid; gap: 0.85rem; }
+#flights .panel p,
+#flights .note p { max-width: 72ch; }
+#flights .note { align-content: start; }
+#flights .r-list { margin: 0.35rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+#flights .r-list li + li { margin-top: 0; }
+
+/* ---------- Flight schedule (#flights-schedule, js/flights.js) ---------- */
+#flights .fs-lede { max-width: 80ch; }
+#flights .fs-cards { gap: 0.85rem; align-items: start; }
+#flights .fs-card { display: grid; gap: 0.55rem; padding: 0.9rem 1rem; }
+#flights .fs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+#flights .fs-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
+#flights .fs-ic { width: 1.05rem; height: 1.05rem; color: var(--seal); }
+#flights .fs-route { margin-top: 0.15rem; font-size: var(--step--1); color: var(--muted); }
+#flights .fs-total { flex: none; text-align: right; line-height: 1.15; font-size: 0.72rem; color: var(--muted); }
+#flights .fs-total b { display: block; font-family: var(--font-display); font-size: var(--step-1); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+/* the itinerary: time on the left, a rail with a dot at each airport, then the airport or the flight */
+#flights .fs-line { list-style: none; margin: 0; padding: 0.15rem 0 0; border-top: 1px solid var(--line); }
+#flights .fs-line > li { display: grid; grid-template-columns: 4.6rem 1.2rem minmax(0, 1fr); column-gap: 0.45rem; margin: 0; padding: 0; }
+#flights .fs-line > li::before { content: none; }
+#flights .fs-time { padding: 0.3rem 0 0.2rem; text-align: right; font-size: var(--step--1); line-height: 1.3; }
+#flights .fs-time b { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+#flights .fs-time span { display: block; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+#flights .fs-rail { position: relative; display: flex; align-items: center; justify-content: center; }
+#flights .fs-rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 0; margin-left: -1px; border-left: 2px solid var(--line); }
+#flights .fs-wait .fs-rail::before { border-left-style: dashed; }
+#flights .fs-start .fs-rail::before { top: 0.75rem; }
+#flights .fs-end .fs-rail::before { bottom: auto; height: 0.75rem; }
+#flights .fs-stop .fs-rail::after { content: ""; position: absolute; left: 50%; top: 0.5rem; width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; box-sizing: border-box; border: 2px solid var(--seal); border-radius: 50%; background: var(--surface); }
+#flights .fs-start .fs-rail::after, #flights .fs-end .fs-rail::after { background: var(--seal); }
+#flights .fs-plane { position: relative; width: 0.85rem; height: 0.85rem; padding: 0.1rem 0; color: var(--seal); background: var(--surface); transform: rotate(180deg); }
+#flights .fs-what { padding: 0.3rem 0 0.2rem; font-size: var(--step--1); line-height: 1.4; }
+#flights .fs-stop .fs-what { font-weight: 600; color: var(--ink); }
+#flights .fs-fly .fs-what, #flights .fs-wait .fs-what { padding: 0.4rem 0 0.5rem; color: var(--muted); }
+#flights .fs-fly .fs-what b { color: var(--ink); }
+#flights .fs-fly .chip { margin-left: 0.25rem; vertical-align: 0.06em; }
+#flights .fs-code { margin-left: 0.15rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; color: var(--muted); }
+#flights .fs-note { display: block; font-weight: 400; color: var(--muted); }
+#flights .fs-nyc { margin: 0; padding-top: 0.55rem; border-top: 1px solid var(--line); font-size: var(--step--1); }
+#flights .fs-more { margin-top: 0.85rem; gap: 0.85rem; }
+#flights .fs-two { display: grid; gap: 0.4rem; padding: 0.9rem 1rem; align-content: start; }
+#flights .fs-two .fs-who { font-size: var(--step-0); }
+#flights .fs-two p { margin: 0; font-size: var(--step--1); }
+#flights .fs-notes .r-list { font-size: var(--step--1); }
+@media screen and (max-width: 640px) {
+  #flights .fs-line > li { grid-template-columns: 4.1rem 1rem minmax(0, 1fr); column-gap: 0.35rem; }
+  #flights .fs-card, #flights .fs-two { padding: 0.8rem 0.85rem; }
+}
+
+/* ---------- Proposed flights (#ready-flights, js/flights.js) ---------- */
+#flights .fp-cards { gap: 0.85rem; }
+#flights .fp-card { gap: 0.55rem; padding: 0.9rem 1rem; }
+#flights .fp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+#flights .fp-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
+#flights .fp-ic { width: 1.05rem; height: 1.05rem; color: var(--seal); }
+#flights .fp-route { margin-top: 0.15rem; font-size: var(--step--1); color: var(--muted); }
+#flights .fp-price { flex: none; text-align: right; line-height: 1.1; }
+#flights .fp-price b { display: block; font-family: var(--font-display); font-size: var(--step-3); font-variant-numeric: tabular-nums; color: var(--seal); }
+#flights .fp-price span { font-size: 0.72rem; color: var(--muted); }
+#flights .fp-legs { display: grid; gap: 0.45rem; padding: 0.55rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#flights .fp-leg { display: grid; grid-template-columns: 2.9rem 1fr; gap: 0.5rem; font-size: var(--step--1); line-height: 1.45; }
+#flights .fp-lab { padding-top: 0.12rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+#flights .fp-arr, #flights .fp-via { color: var(--muted); }
+#flights .fp-via { display: block; font-size: 0.78rem; }
+#flights .fp-card p { margin: 0; font-size: var(--step--1); }
+#flights .fp-alt { color: var(--muted); }
+#flights .fp-nyc { margin: 0.75rem 0 0; max-width: 88ch; }
+#flights .fp-sub { display: block; font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+#flights .fp-legroom td:first-child { min-width: 9.5rem; }
+#flights .fp-legroom td:nth-child(2) { min-width: 9rem; }
+#flights .fp-more[hidden] { display: none; }
+
+/* ---------- Compare flights (#ready-compare, js/flights.js) ---------- */
+#flights .fc-filters { display: flex; flex-wrap: wrap; gap: 0.45rem 1.4rem; margin-bottom: 0.6rem; }
+#flights .fc-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+#flights .fc-lab { margin-right: 0.1rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+#flights .fc-group .zh { font-weight: 500; }
+#flights .fc-how { margin: 0 0 0.65rem; max-width: 80ch; font-size: var(--step--1); color: var(--muted); }
+#flights .fc-tbl td:first-child { min-width: 13rem; }
+#flights .fc-tbl td.fc-leg { min-width: 10.5rem; }
+#flights .fc-tbl td.fc-days { width: 10rem; }
+#flights .fc-tbl td.fc-off { width: 8.5rem; }
+#flights .fc-tbl .fc-arr { color: var(--muted); }
+#flights .fc-tbl .fc-when { white-space: nowrap; }
+#flights .fc-tbl td.tbl-title .chip { margin-left: 0.25rem; vertical-align: 0.06em; }
+#flights .fc-tbl td.fc-leg .chip { margin-top: 0.3rem; white-space: normal; }
+#flights .fc-tbl td.fc-days b { font-variant-numeric: tabular-nums; }
+#flights .fc-tbl td.fc-price, #flights .fc-tbl th.fc-price { text-align: right; white-space: nowrap; }
+#flights .fc-tbl td.fc-price b { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--seal); }
+#flights .fc-tbl tr.fc-top td { background: color-mix(in srgb, var(--jade) 7%, var(--surface)); }
+#flights .fc-live { display: block; margin-top: 0.2rem; font-size: 0.72rem; font-weight: 600; }
+#flights .fc-more { margin-top: 0.85rem; gap: 0.85rem; }
+#flights .fc-more .r-list { font-size: var(--step--1); }
+#flights .fc-more .panel > h3 { font-size: var(--step-0); }
+@media screen and (max-width: 640px) {
+  #flights .fc-filters { gap: 0.5rem; }
+  #flights .fc-tbl tbody td.tbl-title { order: -2; flex: 1 1 0; min-width: 0; }
+  #flights .fc-tbl tbody td.fc-price { order: -1; flex: none; text-align: right; }
+  #flights .fc-tbl tbody td.fc-price::before { content: none; }
+  #flights .fc-tbl tbody td.fc-leg, #flights .fc-tbl tbody td.fc-days, #flights .fc-tbl tbody td.fc-off { width: auto; flex-basis: 100%; }
+  #flights .fc-tbl tbody td.fc-days .small { display: inline; margin-left: 0.35rem; }
+  #flights .fc-tbl tbody td.fc-price .small, #flights .fc-tbl tbody td.fc-price .fc-live { display: inline; margin: 0 0 0 0.35rem; }
+  #flights .fc-tbl tbody td.fc-price b { display: block; }
+  #flights .fc-tbl tr.fc-top td { background: none; }
+  #flights .fc-tbl tbody tr.fc-top { box-shadow: var(--shadow-1), inset 0 0 0 1.5px var(--jade); }
+}
