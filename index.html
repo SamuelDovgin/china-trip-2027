@@ -1083,10 +1083,11 @@
 <header class="view-head">
   <div class="eyebrow">Before the trip &middot; December 2026 to spring 2027</div>
   <h1>Getting ready</h1>
-  <p>What the six of you need to do before flying, in date order, then the detail behind each step. Every rule and price here was checked against a saved copy of its source on 2 December 2026, and the flights again on 6 December; the small <b>Source</b> links open the original page. Prices are in US dollars, with yuan where you will see yuan, at $1 = &yen;6.662.</p>
+  <p>What the six of you need to do before flying, in date order, then the detail behind each step. Every rule and price here was checked against a saved copy of its source on 2 December 2026, and the flights again on 6 and 7 December; the small <b>Source</b> links open the original page. Prices are in US dollars, with yuan where you will see yuan, at $1 = &yen;6.662.</p>
   <nav class="chips r-toc" aria-label="Sections on this page">
     <a class="chip" href="#ready-timeline">Timeline</a>
     <a class="chip" href="#ready-flights">Proposed flights</a>
+    <a class="chip" href="#ready-compare">Compare flights</a>
     <a class="chip" href="#entry">Visa and entry</a>
     <a class="chip" href="#ready-money">Money and apps</a>
     <a class="chip" href="#ready-phones">Phones and internet</a>
@@ -1215,6 +1216,26 @@
         <tbody></tbody>
       </table>
     </div>
+  </div>
+</section>
+
+<!-- ============ 1c. COMPARE FLIGHTS (filled by js/flights.js from TRIP.flightOptions) ============ -->
+<section id="ready-compare">
+  <div class="section-head">
+    <h2>Compare flights</h2>
+    <p class="fc-lede"></p>
+  </div>
+  <div class="fc-filters"></div>
+  <p class="fc-how">Ranked by price: the round trip for one adult in economy from O&rsquo;Hare, taxes included, with the flight home in that row. At the same price, shorter waits and then more days come first. <b>Live price</b> opens Google Flights with the flight out already chosen.</p>
+  <div class="scroll-x tbl-cards-wrap">
+    <table class="tbl wide rank-tbl fc-tbl tbl-cards">
+      <thead><tr><th>Option</th><th>Flight out</th><th>Flight home</th><th>Days there</th><th>Time off work</th><th class="fc-price">Round trip</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="grid two fc-more">
+    <div class="panel fc-out"><h3>Priced and left out</h3><ul class="r-list"></ul></div>
+    <div class="note fc-notes"><strong>Good to know</strong><ul class="r-list"></ul></div>
   </div>
 </section>
 

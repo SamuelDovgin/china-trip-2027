@@ -103,6 +103,7 @@
       ", picked on the <a href=\"#decide\">Start page</a>. Prices are for one adult, taxes included, as Google Flights showed them on " +
       esc(F.checked) + ". They change daily, so each link opens the live search. The flights home we propose leave around 1 AM, " +
       "so the last evening in China is the night before the date on the ticket." +
+      (T.flightOptions ? " Other airlines and days, priced on " + esc(T.flightOptions.checked) + ", are under <a href=\"#ready-compare\">Compare flights</a> below." : "") +
       (s.dates && s.dates !== "apr" ? " <span class=\"chip warn\">Mid-April fares</span> The dates picked on the Start page were not checked." : "");
     cards.innerHTML = card("four", p.four) + card("two", p.two);
     nyc.innerHTML = "<b>From New York:</b> the same Korean Air tickets from JFK started at " + usd(four.nyc) + " for the four and " +
@@ -115,5 +116,108 @@
   window.TripFlights = { render: render };
   document.addEventListener("trip:path", render);
   document.addEventListener("change", function (e) { if (e.target && e.target.name === "pick-dates") render(); });
+  render();
+})();
+
+/* Compare flights on the Ready page (#ready-compare): every flight out we priced with its flights home, ranked by
+   price, with filters for the city, the day out and the day home. Drawn from TRIP.flightOptions in data.js. The
+   city follows the path picked on the Start page (paths A, B and D start in Beijing, C in Shanghai) until a reader
+   picks one here; picking another path sets it again. */
+(function () {
+  "use strict";
+  var T = window.TRIP, O = T && T.flightOptions, root = document.getElementById("ready-compare");
+  if (!O || !root) return;
+  var CITY = { bj: { en: "Beijing", zh: "北京", air: "Beijing Capital", airZh: "首都机场", paths: "A, B and D" },
+               sh: { en: "Shanghai", zh: "上海", air: "Shanghai Pudong", airZh: "浦东机场", paths: "C" } };
+  var DAYS = { Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday" };
+  var EVE = { Sun: "Saturday", Mon: "Sunday", Tue: "Monday", Wed: "Tuesday", Thu: "Wednesday", Fri: "Thursday", Sat: "Friday" };
+  var LEAVE = [["Fri", "Friday 9 April"], ["Thu", "Thursday 8 April"], ["any", "Either"]];
+  var HOME = [["any", "Sunday or Monday"], ["Sun", "Sunday 18"], ["Mon", "Monday 19"]];
+  var pick = { city: null, leave: "Fri", home: "any" };      // city null: follow the path picked on the Start page
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function prose(s) { return String(s).replace(/'/g, "&rsquo;"); }   // data.js prose: typographic apostrophes
+  function usd(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function zh(s) { return " <span class=\"zh\" lang=\"zh-Hans\">" + s + "</span>"; }
+  function wday(s) { return s.split(" ")[0]; }                                  // "Fri 9 Apr, 8:05 PM" -> "Fri"
+  function time(s) { return s.split(", ")[1]; }                                 // -> "8:05 PM"
+  function mins(s) { var h = /(\d+) h/.exec(s), m = /(\d+) min/.exec(s); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0); }
+  function lateNight(s) { return /^(12|1|2):\d\d AM$/.test(time(s)); }          // leaves after midnight: the night before
+  function and(list) { return list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1]; }
+  function path() { var s = (window.TripPicks && window.TripPicks.get()) || {}; return s.path || "D"; }
+  function cityOf(p) { return p === "C" ? "sh" : "bj"; }
+  function city() { return pick.city || cityOf(path()); }
+
+  function group(label, key, opts, cur) {
+    return "<div class=\"fc-group\" role=\"group\" aria-label=\"" + label + "\"><span class=\"fc-lab\">" + label + "</span>" +
+      opts.map(function (o) {
+        return "<button type=\"button\" class=\"pl-chip\" data-fc=\"" + key + "\" data-v=\"" + o[0] + "\" aria-pressed=\"" + (o[0] === cur) + "\">" + o[1] + "</button>";
+      }).join("") + "</div>";
+  }
+
+  function row(o, i, top) {
+    var td = function (label, cls, html) { return "<td class=\"" + cls + "\" data-label=\"" + label + "\">" + html + "</td>"; };
+    var arr = " <span class=\"fc-arr\" aria-hidden=\"true\">&rarr;</span> ", h = o.home;
+    var badges = (i === 0 ? " <span class=\"chip ok\">Cheapest</span>" : "") + (o.off.length ? "" : " <span class=\"chip ok\">No time off</span>");
+    return "<tr" + (i === 0 ? " class=\"fc-top\"" : "") + ">" +
+      "<td class=\"tbl-title\"><span class=\"rank-n\">" + (i + 1) + "</span> <strong class=\"xl-no\">" + esc(o.air) + "</strong>" + badges +
+        "<span class=\"small\">via " + esc(o.via) + ", " + DAYS[wday(o.out.leave)] + " to " + DAYS[wday(h.land)] + "</span></td>" +
+      td("Flight out", "fc-leg", "<span class=\"fc-when\"><b>" + wday(o.out.leave) + " " + time(o.out.leave) + "</b>" + arr + wday(o.out.land) + " " + time(o.out.land) + "</span>" +
+        "<span class=\"small\">" + esc(o.out.wait) + "</span>") +
+      td("Flight home", "fc-leg", "<span class=\"fc-when\"><b>" + wday(h.leave) + " " + time(h.leave) + "</b>" + arr +
+        (wday(h.land) !== wday(h.leave) ? wday(h.land) + " " : "") + time(h.land) + "</span>" +
+        "<span class=\"small\">" + (lateNight(h.leave) ? "Late " + EVE[wday(h.leave)] + " night; " : "") + esc(h.wait) + "</span>" +
+        (h.warn ? "<span class=\"chip warn\">" + esc(h.warn) + "</span>" : "")) +
+      td("Days there", "fc-days", "<b>" + o.days + "</b><span class=\"small\">" + o.first + " to " + o.last +
+        (o.plus ? ", plus " + esc(o.plus) : "") + "</span>") +
+      td("Time off work", "fc-off", o.off.length ? esc(and(o.off)) : "None") +
+      td("Round trip", "fc-price", "<b>" + usd(o.price) + "</b><span class=\"small\">" +
+        (i === 0 ? "per person" : o.price === top ? "same price" : "+" + usd(o.price - top)) + "</span>" +
+        "<a class=\"fc-live\" href=\"" + esc(O.links[o.link]) + "\" target=\"_blank\" rel=\"noopener\">Live price</a>") +
+      "</tr>";
+  }
+
+  function notes(c, p) {
+    var n = [], F = T.flightPlan, t = F && F.paths[p] && F.tickets[F.paths[p].four];
+    if (cityOf(p) !== c) n.push("You picked path " + esc(p) + " on the Start page, which starts in " + CITY[cityOf(p)].en + ". " + CITY[c].en + " is the start for path" + (c === "sh" ? " C." : "s A, B and D."));
+    if (c === "bj" && t && t.from !== t.into) n.push("On path " + esc(p) + " the four fly home from Shanghai" + zh("上海") + ", not Beijing. These prices are round trips to Beijing. " +
+      "Only Korean Air was priced into Beijing and home from Shanghai: " + usd(t.home[0].price) + " with the flight home on " + DAYS[wday(t.home[0].land)] + ", on " + esc(F.checked) + ".");
+    n.push("The two who stay longer fly out with the group. Their flights home are picked later, so their price is not shown here.");
+    n.push(c === "bj" ? "Turkish lands at 5:40 AM: book the first hotel from the night before, so the room is ready." :
+      "ANA lands at 12:45 AM: book the first hotel from the night before, so there is a room to go to.");
+    n.push("<b>From New York:</b> " + prose(O.nyc[c]) + " New York on a Thursday was not checked.");
+    if (pick.leave !== "Fri") n.push("Korean Air on a Thursday was not priced with its flights home, so it is not listed.");
+    n.push("Leaving in the first week (1 or 2 April) costs about the same, but lands in the Qingming" + zh("清明") + " holiday, 3 to 5 April, which is best avoided.");
+    if (F) n.push("Extra legroom was priced on Korean Air only, under <a href=\"#ready-flights\">Proposed flights</a>. That section still shows Korean Air at the " + esc(F.checked) + " prices until the group picks a flight here.");
+    return n;
+  }
+
+  function render(focus) {
+    var p = path(), c = city();
+    root.querySelector(".fc-lede").innerHTML = "Every flight we priced on " + esc(O.checked) + " for the second week of April with changes of under 7 hours, " +
+      "each with its flights home. All land at " + CITY[c].air + zh(CITY[c].airZh) + ". The city follows the path picked on the " +
+      "<a href=\"#decide\">Start page</a>: path " + esc(p) + " starts in " + CITY[cityOf(p)].en + ".";
+    root.querySelector(".fc-filters").innerHTML = group("Start in", "city", [["bj", "Beijing" + zh("北京")], ["sh", "Shanghai" + zh("上海")]], c) +
+      group("Leave", "leave", LEAVE, pick.leave) + group("Home", "home", HOME, pick.home);
+    var list = O.options.filter(function (o) {
+      return o.city === c && (pick.leave === "any" || wday(o.out.leave) === pick.leave) && (pick.home === "any" || wday(o.home.land) === pick.home);
+    }).sort(function (a, b) {
+      return a.price - b.price || (mins(a.out.wait) + mins(a.home.wait)) - (mins(b.out.wait) + mins(b.home.wait)) || b.days - a.days;
+    });
+    root.querySelector(".fc-tbl tbody").innerHTML = list.length ? list.map(function (o, i) { return row(o, i, list[0].price); }).join("") :
+      "<tr><td colspan=\"6\">None of the flights we priced fits these days.</td></tr>";
+    var li = function (s) { return "<li>" + s + "</li>"; };
+    root.querySelector(".fc-out ul").innerHTML = O.leftOut[c].map(function (s) { return li(prose(s)); }).join("");
+    root.querySelector(".fc-notes ul").innerHTML = notes(c, p).map(li).join("");
+    if (focus) { var b = root.querySelector("[data-fc=\"" + focus[0] + "\"][data-v=\"" + focus[1] + "\"]"); if (b) b.focus(); }
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-fc]");
+    if (!b) return;
+    pick[b.getAttribute("data-fc")] = b.getAttribute("data-v");
+    render([b.getAttribute("data-fc"), b.getAttribute("data-v")]);
+  });
+  document.addEventListener("trip:path", function () { pick.city = null; render(); });
   render();
 })();
