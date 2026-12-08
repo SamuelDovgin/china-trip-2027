@@ -547,8 +547,10 @@ window.TRIP = {
   /* Compare flights on the Flights page (#ready-compare, js/flights.js): each flight out we priced together with
      its flights home, for the second week of April, keeping only changes of under 7 hours [flights]. One adult,
      economy, taxes in, from O'Hare, as Google Flights showed them on 7 December 2026 with the flight out chosen
-     (Korean Air into Beijing home Sunday as re-read that night, when it fell from $1,087 to $1,016):
-     price is the round trip with the flight home in that row, and link names the page in links that shows it.
+     (Korean Air into Beijing home Sunday as re-read that night, when it fell from $1,087 to $1,016). city is the
+     route: bj or sh for a round trip to that city, bjsh for one ticket into Beijing and home from Shanghai (read
+     late that night). price is the whole ticket with the flight home in that row, and link names the page in links
+     that shows it.
      days counts the full days on the ground, first to last (plus: part days); off is the work time it takes.
      leftOut: what was priced and dropped, and why. The prices are also in data/prices/live_prices.csv. */
   flightOptions: {
@@ -585,6 +587,34 @@ window.TRIP = {
       { city: "bj", air: "Turkish Airlines", via: "Istanbul", link: "tk-08-18", price: 1216, days: 8, first: "Sat 10", last: "Sat 17", off: ["Friday"],
         out: { leave: "Thu 8 Apr, 8:05 PM", land: "Sat 10 Apr, 5:40 AM", wait: "1 h 5 min in Istanbul" },
         home: { leave: "Sun 18 Apr, 12:05 AM", land: "Sun 18 Apr, 9:35 AM", wait: "1 h in Istanbul" } },
+      /* Into Beijing Capital 首都机场 and home from Shanghai Pudong 浦东机场 (paths B and D), read late on 7 December */
+      { city: "bjsh", air: "Korean Air", via: "Seoul", link: "ke-oj-09-19", price: 1016, days: 8, first: "Sun 11", last: "Sun 18", off: ["Friday", "Monday"],
+        out: { leave: "Fri 9 Apr, 12:20 PM", land: "Sat 10 Apr, 9:30 PM", wait: "3 h 10 min in Seoul" },
+        home: { leave: "Mon 19 Apr, 1:05 AM", land: "Mon 19 Apr, 9:40 AM", wait: "6 h 35 min in Seoul" } },
+      { city: "bjsh", air: "Korean Air", via: "Seoul", link: "ke-oj-09-18", price: 1016, days: 7, first: "Sun 11", last: "Sat 17", off: ["Friday"],
+        out: { leave: "Fri 9 Apr, 12:20 PM", land: "Sat 10 Apr, 9:30 PM", wait: "3 h 10 min in Seoul" },
+        home: { leave: "Sun 18 Apr, 1:05 AM", land: "Sun 18 Apr, 9:40 AM", wait: "6 h 35 min in Seoul" } },
+      { city: "bjsh", air: "EVA Air", via: "Taipei", link: "br-oj-09-19", price: 1357, days: 8, first: "Sun 11", last: "Sun 18", plus: "half of Saturday", off: ["Friday", "Monday"],
+        out: { leave: "Fri 9 Apr, 12:30 AM", land: "Sat 10 Apr, 12:35 PM", wait: "3 h 50 min in Taipei" },
+        home: { leave: "Mon 19 Apr, 1:10 PM", land: "Mon 19 Apr, 9:00 PM", wait: "4 h 55 min in Taipei" } },
+      { city: "bjsh", air: "Turkish Airlines", via: "Istanbul", link: "tk-oj-09-18", price: 1373, days: 8, first: "Sun 11", last: "Sun 18", off: ["Monday"],
+        out: { leave: "Fri 9 Apr, 8:05 PM", land: "Sun 11 Apr, 5:40 AM", wait: "1 h 5 min in Istanbul" },
+        home: { leave: "Sun 18 Apr, 10:25 PM", land: "Mon 19 Apr, 9:35 AM", wait: "1 h 10 min in Istanbul" } },
+      { city: "bjsh", air: "EVA Air", via: "Taipei", link: "br-oj-09-18", price: 1468, days: 7, first: "Sun 11", last: "Sat 17", plus: "half of Saturday", off: ["Friday"],
+        out: { leave: "Fri 9 Apr, 12:30 AM", land: "Sat 10 Apr, 12:35 PM", wait: "3 h 50 min in Taipei" },
+        home: { leave: "Sun 18 Apr, 1:10 PM", land: "Sun 18 Apr, 9:00 PM", wait: "4 h 55 min in Taipei" } },
+      { city: "bjsh", air: "United and Air Canada", via: "Vancouver", link: "ua-oj-09-18", price: 1536, days: 7, first: "Sun 11", last: "Sat 17", plus: "Saturday evening and Sunday morning", off: ["Friday"],
+        out: { leave: "Fri 9 Apr, 8:48 AM", land: "Sat 10 Apr, 4:55 PM", wait: "1 h 26 min in Vancouver" },
+        home: { leave: "Sun 18 Apr, 3:55 PM", land: "Sun 18 Apr, 8:00 PM", wait: "2 h 30 min in Vancouver" } },
+      { city: "bjsh", air: "Korean Air", via: "Seoul", link: "ke-oj-08-19", price: 966, days: 9, first: "Sat 10", last: "Sun 18", off: ["Thursday", "Friday", "Monday"],
+        out: { leave: "Thu 8 Apr, 12:20 PM", land: "Fri 9 Apr, 9:30 PM", wait: "3 h 10 min in Seoul" },
+        home: { leave: "Mon 19 Apr, 1:05 AM", land: "Mon 19 Apr, 9:40 AM", wait: "6 h 35 min in Seoul" } },
+      { city: "bjsh", air: "Korean Air", via: "Seoul", link: "ke-oj-08-18", price: 966, days: 8, first: "Sat 10", last: "Sat 17", off: ["Thursday", "Friday"],
+        out: { leave: "Thu 8 Apr, 12:20 PM", land: "Fri 9 Apr, 9:30 PM", wait: "3 h 10 min in Seoul" },
+        home: { leave: "Sun 18 Apr, 1:05 AM", land: "Sun 18 Apr, 9:40 AM", wait: "6 h 35 min in Seoul" } },
+      { city: "bjsh", air: "Turkish Airlines", via: "Istanbul", link: "tk-oj-08-18", price: 1251, days: 9, first: "Sat 10", last: "Sun 18", off: ["Friday", "Monday"],
+        out: { leave: "Thu 8 Apr, 8:05 PM", land: "Sat 10 Apr, 5:40 AM", wait: "1 h 5 min in Istanbul" },
+        home: { leave: "Sun 18 Apr, 10:25 PM", land: "Mon 19 Apr, 9:35 AM", wait: "1 h 10 min in Istanbul" } },
       /* Into Shanghai Pudong 浦东机场 (path C) */
       { city: "sh", air: "Korean Air", via: "Seoul", link: "ke-sh-18", price: 1016, days: 7, first: "Sun 11", last: "Sat 17", off: ["Friday"],
         out: { leave: "Fri 9 Apr, 12:20 PM", land: "Sat 10 Apr, 8:10 PM", wait: "2 h 5 min in Seoul" },
@@ -630,6 +660,14 @@ window.TRIP = {
         "ANA via Tokyo, Friday 5:45 PM: 11 h 40 min at Haneda ($1,193).",
         "EVA Air via Taipei <span class=\"zh\" lang=\"zh-Hans\">台北</span>, 12:30 AM Saturday: 9 h 45 min in Taipei.",
         "United and Air Canada via Vancouver, Friday 8:48 AM: a quick change on the way out, but the flight home waits 17 h 50 min in Vancouver."],
+      bjsh: [
+        "Korean Air's 4:20 PM flight home waits 15 h 20 min in Seoul ($1,087 with the Friday flight out, $1,037 with Thursday's).",
+        "Korean Air out with Emirates home via Dubai, 12:05 AM Sunday: 4 h 30 min in Dubai, but 28 h 40 min in all ($1,288).",
+        "Turkish Airlines' flight home on a Monday night lands on Tuesday morning ($1,353 out Friday, $1,231 out Thursday).",
+        "United and Air Canada home on Monday: Air Canada via Toronto waits 11 h 45 min ($1,310); the 3:55 PM flight via Vancouver was not listed that day.",
+        "ANA via Tokyo, Friday 5:45 PM: 11 h 40 min at Haneda ($1,182 to $1,193).",
+        "Qatar Airways via Doha, Friday 7:20 PM: 9 h 35 min in Doha ($1,248 to $1,288).",
+        "EVA Air via Taipei <span class=\"zh\" lang=\"zh-Hans\">台北</span> at 12:30 AM on Thursday or Saturday: 10 h 45 min or 9 h 45 min in Taipei."],
       sh: [
         "Korean Air's daytime flights home wait 15 h 20 min or 20 h 10 min in Seoul, for the same price as the 1:05 AM flight or $71 more.",
         "Turkish Airlines via Istanbul, Friday 8:05 PM: 10 h 40 min in Istanbul ($1,503).",
@@ -637,9 +675,10 @@ window.TRIP = {
         "Air Canada via Toronto, Friday 8:45 AM: a quick change on the way out, but the flight home waits 11 h 45 min in Toronto.",
         "Delta via Detroit, Friday 7:00 AM: $1,511, more than American; its flights home were not checked."]
     },
-    /* From New York: the flight that meets the group's, round trip home on Sunday 18 April. */
+    /* From New York: the flight that meets the group's, and the ticket's price home on Sunday 18 April. */
     nyc: {
       bj: "Turkish's 7:55 PM Friday flight from JFK meets the group's flight in Istanbul ($1,194). Korean Air's 1:20 PM Friday flight from JFK meets it in Seoul ($1,017 on 6 December).",
+      bjsh: "Korean Air's 1:20 PM Friday flight from JFK meets the group's flight in Seoul; home from Pudong at 1:05 AM or 4:20 PM, $1,017 on Sunday or Monday.",
       sh: "United from Newark at 3:00 PM Friday joins the group's ANA flight at O'Hare ($1,282). Korean Air's 1:20 PM Friday flight from JFK meets the group's flight in Seoul ($1,017 on 6 December)."
     },
     links: {
@@ -647,6 +686,15 @@ window.TRIP = {
       "ke-bj-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0xOWoHCAESA1BFS2oHCAESA1BLWHIHCAESA09SREABSAFwAYIBCwj___________8BmAEB&hl=en&gl=us&curr=USD",
       "ke-sh-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQVkcqAktFMgM4OTFqBwgBEgNPUkRyBwgBEgNQVkdyBwgBEgNTSEEaJxIKMjAyNy0wNC0xOGoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAEB&hl=en&gl=us&curr=USD",
       "ke-sh-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQVkcqAktFMgM4OTFqBwgBEgNPUkRyBwgBEgNQVkdyBwgBEgNTSEEaJxIKMjAyNy0wNC0xOWoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAEB&hl=en&gl=us&curr=USD",
+      "ke-oj-08-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA4Ih4KA09SRBIKMjAyNy0wNC0wOBoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTA5GgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0xOGoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ke-oj-08-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA4Ih4KA09SRBIKMjAyNy0wNC0wOBoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTA5GgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0xOWoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ke-oj-09-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0xOGoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ke-oj-09-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0xOWoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "tk-oj-08-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpnEgoyMDI3LTA0LTA4Ih0KA09SRBIKMjAyNy0wNC0wOBoDSVNUKgJUSzIBNiIfCgNJU1QSCjIwMjctMDQtMDkaA1BFSyoCVEsyAzE5NmoHCAESA09SRHIHCAESA1BFS3IHCAESA1BLWBonEgoyMDI3LTA0LTE4agcIARIDUFZHagcIARIDU0hBcgcIARIDT1JEQAFIAXABggELCP___________wGYAQM&hl=en&gl=us&curr=USD",
+      "tk-oj-09-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpnEgoyMDI3LTA0LTA5Ih0KA09SRBIKMjAyNy0wNC0wORoDSVNUKgJUSzIBNiIfCgNJU1QSCjIwMjctMDQtMTAaA1BFSyoCVEsyAzE5NmoHCAESA09SRHIHCAESA1BFS3IHCAESA1BLWBonEgoyMDI3LTA0LTE4agcIARIDUFZHagcIARIDU0hBcgcIARIDT1JEQAFIAXABggELCP___________wGYAQM&hl=en&gl=us&curr=USD",
+      "ua-oj-09-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhppEgoyMDI3LTA0LTA5IiAKA09SRBIKMjAyNy0wNC0wORoDWVZSKgJVQTIEMTk1NSIeCgNZVlISCjIwMjctMDQtMDkaA1BFSyoCQUMyAjI5agcIARIDT1JEcgcIARIDUEVLcgcIARIDUEtYGicSCjIwMjctMDQtMThqBwgBEgNQVkdqBwgBEgNTSEFyBwgBEgNPUkRAAUgBcAGCAQsI____________AZgBAw&hl=en&gl=us&curr=USD",
+      "br-oj-09-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDVFBFKgJCUjICNTUiHwoDVFBFEgoyMDI3LTA0LTEwGgNQRUsqAkJSMgM3MTZqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0xOGoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "br-oj-09-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDVFBFKgJCUjICNTUiHwoDVFBFEgoyMDI3LTA0LTEwGgNQRUsqAkJSMgM3MTZqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0xOWoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
       "tk-08-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpnEgoyMDI3LTA0LTA4Ih0KA09SRBIKMjAyNy0wNC0wOBoDSVNUKgJUSzIBNiIfCgNJU1QSCjIwMjctMDQtMDkaA1BFSyoCVEsyAzE5NmoHCAESA09SRHIHCAESA1BFS3IHCAESA1BLWBonEgoyMDI3LTA0LTE4agcIARIDUEVLagcIARIDUEtYcgcIARIDT1JEQAFIAXABggELCP___________wGYAQE&hl=en&gl=us&curr=USD",
       "tk-08-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhpnEgoyMDI3LTA0LTA4Ih0KA09SRBIKMjAyNy0wNC0wOBoDSVNUKgJUSzIBNiIfCgNJU1QSCjIwMjctMDQtMDkaA1BFSyoCVEsyAzE5NmoHCAESA09SRHIHCAESA1BFS3IHCAESA1BLWBonEgoyMDI3LTA0LTE5agcIARIDUEVLagcIARIDUEtYcgcIARIDT1JEQAFIAXABggELCP___________wGYAQE&hl=en&gl=us&curr=USD",
       "tk-09-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpnEgoyMDI3LTA0LTA5Ih0KA09SRBIKMjAyNy0wNC0wORoDSVNUKgJUSzIBNiIfCgNJU1QSCjIwMjctMDQtMTAaA1BFSyoCVEsyAzE5NmoHCAESA09SRHIHCAESA1BFS3IHCAESA1BLWBonEgoyMDI3LTA0LTE4agcIARIDUEVLagcIARIDUEtYcgcIARIDT1JEQAFIAXABggELCP___________wGYAQE&hl=en&gl=us&curr=USD",
