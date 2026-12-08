@@ -89,6 +89,7 @@
 #flights .ft-legs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.55rem 1.5rem; padding: 0.55rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 #flights .ft-leg { min-width: 0; font-size: var(--step--1); line-height: 1.45; }
 #flights .ft-leg.ft-all { grid-column: 1 / -1; }
+#flights .ft-sub { grid-column: 1 / -1; margin-top: 0.15rem; padding-top: 0.5rem; border-top: 1px dashed var(--line); font-size: var(--step--1); font-weight: 700; line-height: 1.3; color: var(--muted); }   /* other times and days, over the rows below it */
 #flights .ft-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
 #flights .ft-price { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.25; font-variant-numeric: tabular-nums; color: var(--seal); }
 #flights .ft-notes { margin-top: 0.85rem; }
@@ -96,6 +97,7 @@
 #flights .ft-notes[hidden] { display: none; }
 @media screen and (max-width: 640px) {
   #flights .ft-legs { grid-template-columns: minmax(0, 1fr); }
+  #flights .ft-gap { display: none; }                      /* keeps New York's row on the right on wide screens */
 }
 
 /* ---------- Compare flights (#ready-compare, js/flights.js) ---------- */

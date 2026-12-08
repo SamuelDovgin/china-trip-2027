@@ -710,32 +710,35 @@ window.TRIP = {
 
   /* The two's flights home on the Flights page (#flights-two, js/flights.js). Of the two who stay longer, one flies
      home to Chicago and one to New York; both fly out with the group on Friday 9 April (Korean Air 38 from O'Hare, or
-     Korean Air 82 from JFK to meet it in Seoul). Four ways home, cheapest first, with the flights we would book
-     first and the others in alt, as Google Flights showed them on 7 December 2026 with that flight out already
-     chosen [flights: "7 December 2026, last check"]. price is the whole ticket, out and home, one adult, economy,
-     taxes in; two: Google sells it as two tickets, the flight out and the flight home. Priced for the two ending
-     the trip in Shanghai (paths A, B and D); on path C they end in Beijing, which was not priced.
+     Korean Air 82 from JFK to meet it in Seoul). The plan, from the organizer on 8 December 2026: after the four
+     leave, the two stay four more nights (nights), in Shanghai or in Chongqing, then go to the airport together and take the
+     same Korean Air flight to Seoul, where they part, so both land as soon as they can. Four ways home, cheapest
+     first, as Google Flights showed them on 7 and 8 December 2026 with the flight out already chosen [flights:
+     "7 December 2026, last check", "Chongqing at the end", "8 December 2026" and "8 December 2026, four more
+     nights"]. price is the whole ticket, out and home, one adult, economy, taxes in. Priced for the two ending the
+     trip in Shanghai (paths A, B and D); on path C they end in Beijing, which was not priced.
      four: home with the four, on the four's ticket for the path (flightPlan.paths), $1,016 and $1,017 on every
        path; New York joins the four's flight from Pudong to Seoul (read for paths B and D), and from Beijing
        (path A) only the 6 December note in flightPlan.nycHome is known.
-     sh: two weeks, home from Shanghai: the two's ticket under Proposed flights.
-     sooner (in sh, ckg and vn): home a day or two sooner, on Friday 23 or Thursday 22 April, on the same Korean Air
-       flights through Seoul, read on 8 December 2026 [flights: "8 December 2026"]; for ckg and vn, hop is the flight
-       there a day or two sooner (Monday 19 or Sunday 18 April), so the two keep three days there.
-     ckg: a few days in Chongqing at the end, home from there on one Korean Air ticket each (read later on 7 December
-       2026 [flights: "7 December 2026, Chongqing at the end"]). hop is the flight there, a ticket of its own, on
-       Tuesday 20 April like Vietnam's (on tourist visas any day would do); Spring Airlines is a low-cost airline and
-       its cheapest fare has no checked bag (addons_side_trips_stopovers.md, section 10). back: the flight back to
-       Shanghai on Friday 23 April, if the two flew home from Pudong instead.
-     vn: a few days in Vietnam at the end, home from Ho Chi Minh City. hop is the flight there, a ticket of its own,
-       on Tuesday 20 April, the last day the two could leave China on visa-free transit (entry_rules_and_timing.md).
-       chi and nyc: Korean Air's 11:45 PM flight on Friday 23 April, read on 8 December 2026; it lands at the same
-       times as the 12:10 AM flight on Saturday that the hub showed before, and to Chicago it is one ticket and $85 less.
-       entry: Vietnam's e-visa for a US passport, $25 for one entry, and the pre-arrival form at Tan Son Nhat
+     homes (in sh, ckg and vn): the flights home by the day they land, Thursday 22 to Saturday 24 April; chi and nyc
+       leave on the same flight. other: other times that day, each for one of the two (who), with what sets it apart
+       and how it goes. The card takes the day four nights after the four's flight home (Thursday on paths A and D, Friday
+       on path B) and lists the other days below it; tag marks Saturday in sh, the two weeks the budget still counts
+       (cost.nights, cost.flights.openjaw) and the two's ticket under Proposed flights.
+     hops (in ckg and vn): the flight there by day, a ticket of its own, taken the day of the four's flight home
+       (Sunday 18 April on path D, Monday 19 on path B), after a last night in Shanghai; other: other flights that day;
+       also: the other nonstops that day. Tuesday 20 April was the flight there in the two-weeks plan of 7 December.
+     ckg: Chongqing. Spring Airlines is a low-cost airline and its cheapest fare has no checked bag
+       (addons_side_trips_stopovers.md, section 10). full: the full-service nonstops from Shanghai. back: the flight
+       back to Shanghai on Friday 23 April, for flying home from Pudong instead.
+     vn: Vietnam, home from Ho Chi Minh City on Korean Air's 11:45 PM flight; note: the 12:10 AM flight that day.
+       transit: the last day the two could leave China on visa-free transit (entry_rules_and_timing.md). entry:
+       Vietnam's e-visa for a US passport, $25 for one entry, and the pre-arrival form at Tan Son Nhat
        (addons_side_trips_stopovers.md, section 9; the fee is also in data/prices/addons_side_trips_stopovers.csv).
      The prices are also in data/prices/live_prices.csv; link names the page in links. */
   twoHome: {
     checked: "7 and 8 December 2026",
+    nights: 4,
     four: {
       checked: "7 December 2026",
       chi: 1016, nyc: 1017,
@@ -745,52 +748,93 @@ window.TRIP = {
       nycBj: "Korean Air's 4:50 PM flight from Beijing lands at JFK at 11 PM the same day."   // flightPlan.nycHome, 6 December
     },
     sh: {
-      chi: { price: 1066, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h 35 min", link: "sh-chi" },
-      nyc: { price: 1067, leave: "Sat 24 Apr, 4:20 PM", land: "Sat 24 Apr, 11:00 PM", seoul: "1 h 45 min", link: "sh-nyc" },
-      alt: ["To New York the 1:05 AM flight costs the same, so the two can leave together and part in Seoul: 4 h 20 min there, JFK at 10:00 AM. We would take the 4:20 PM flight, for the shorter wait and a last morning in Shanghai.",
-            "To Chicago, Korean Air's 4:20 PM flight waits 15 h 20 min in Seoul, for $21 more."],
-      sooner: [
-        { chi: { price: 1066, leave: "Fri 23 Apr, 1:05 AM", night: "Thursday", land: "Fri 23 Apr, 9:40 AM", link: "sh-chi-23" },
-          nyc: { price: 1067, leave: "Fri 23 Apr, 4:20 PM", land: "Fri 23 Apr, 11:00 PM", link: "sh-nyc-23" } },
-        { chi: { price: 1016, leave: "Thu 22 Apr, 1:05 AM", night: "Wednesday", land: "Thu 22 Apr, 9:40 AM", link: "sh-chi-22" },
-          nyc: { price: 1017, leave: "Thu 22 Apr, 4:20 PM", land: "Thu 22 Apr, 11:00 PM", link: "sh-nyc-22" } }]
+      homes: [
+        { chi: { price: 1016, leave: "Thu 22 Apr, 1:05 AM", night: "Wednesday", land: "Thu 22 Apr, 9:40 AM", seoul: "6 h 35 min", link: "sh-chi-22" },
+          nyc: { price: 1017, leave: "Thu 22 Apr, 1:05 AM", night: "Wednesday", land: "Thu 22 Apr, 10:00 AM", seoul: "4 h 20 min", link: "sh-nyc-22" },
+          other: [
+            { who: "chi", what: "landing at midnight", price: 1143, leave: "Thu 22 Apr, 1:10 PM", land: "Thu 22 Apr, 11:59 PM", link: "sh-chi-22",
+              how: "Korean Air to Seattle, 3 h 35 min in Seoul, then Alaska Airlines, 3 h 58 min in Seattle; sold as two tickets" },
+            { who: "nyc", what: "later", price: 1017, leave: "Thu 22 Apr, 4:20 PM", land: "Thu 22 Apr, 11:00 PM", seoul: "1 h 45 min", link: "sh-nyc-22",
+              note: "the shortest trip, but on their own" }] },
+        { chi: { price: 1066, leave: "Fri 23 Apr, 1:05 AM", night: "Thursday", land: "Fri 23 Apr, 9:40 AM", seoul: "6 h 35 min", link: "sh-chi-23" },
+          nyc: { price: 1067, leave: "Fri 23 Apr, 1:05 AM", night: "Thursday", land: "Fri 23 Apr, 10:00 AM", seoul: "4 h 20 min", link: "sh-nyc-23" },
+          other: [
+            { who: "chi", what: "landing at midnight", price: 1143, leave: "Fri 23 Apr, 8:50 AM", land: "Fri 23 Apr, 11:59 PM", link: "sh-chi-23",
+              how: "Korean Air to Seattle, 7 h 40 min in Seoul, then Alaska Airlines, 3 h 58 min in Seattle; sold as two tickets" },
+            { who: "nyc", what: "later", price: 1067, leave: "Fri 23 Apr, 4:20 PM", land: "Fri 23 Apr, 11:00 PM", seoul: "1 h 45 min", link: "sh-nyc-23",
+              note: "the shortest trip, but on their own" }] },
+        { chi: { price: 1066, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h 35 min", link: "sh-chi" },
+          nyc: { price: 1067, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "4 h 20 min", link: "sh-nyc" },
+          other: [
+            { who: "nyc", what: "later", price: 1067, leave: "Sat 24 Apr, 4:20 PM", land: "Sat 24 Apr, 11:00 PM", seoul: "1 h 45 min", link: "sh-nyc",
+              note: "the shortest trip, but on their own" }],
+          tag: "the two weeks the budget counts" }],
+      alt: ["Korean Air flies from Seoul to Chicago once a day, landing at O'Hare at 9:40 AM, and to New York four times a day, landing at JFK at 10:00 AM, 11:10 AM, 9:00 PM and 11:00 PM. So the two can leave together on the 1:05 AM flight and both land in the morning. To New York, every Korean Air flight from Pudong between 8:50 AM and 4:20 PM lands at 11:00 PM for the same price, and landing at 9:00 PM costs more."]
     },
     ckg: {
-      city: "Chongqing", zh: "重庆", days: "three",
-      hop: { air: "Spring Airlines", price: 145, leave: "Tue 20 Apr, 4:05 PM", land: "Tue 20 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg" },
-      chi: { price: 1137, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi" },
-      nyc: { price: 1138, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 50 min", link: "ckg-nyc" },
-      full: { low: 311, high: 355 },          // the full-service airlines' nonstops from Shanghai that Tuesday
+      city: "Chongqing", zh: "重庆",
+      hops: [
+        { air: "Spring Airlines", price: 145, leave: "Sun 18 Apr, 4:05 PM", land: "Sun 18 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg-18",
+          other: [
+            { what: "morning", air: "Spring Airlines", price: 145, leave: "Sun 18 Apr, 7:40 AM", land: "Sun 18 Apr, 10:20 AM", time: "2 h 40 min", note: "the same low fare" },
+            { what: "full service", air: "Air China", price: 319, leave: "Sun 18 Apr, 11:45 AM", land: "Sun 18 Apr, 2:40 PM", time: "2 h 55 min", note: "China Eastern flies all day from $347" }] },
+        { air: "Spring Airlines", price: 145, leave: "Mon 19 Apr, 4:05 PM", land: "Mon 19 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg-19",
+          other: [
+            { what: "morning", air: "Spring Airlines", price: 145, leave: "Mon 19 Apr, 7:40 AM", land: "Mon 19 Apr, 10:20 AM", time: "2 h 40 min", note: "the same low fare" },
+            { what: "full service", air: "Air China", price: 319, leave: "Mon 19 Apr, 11:45 AM", land: "Mon 19 Apr, 2:40 PM", time: "2 h 55 min", note: "China Eastern flies all day from $347" }] },
+        { air: "Spring Airlines", price: 145, leave: "Tue 20 Apr, 4:05 PM", land: "Tue 20 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg" }],
+      homes: [
+        { chi: { price: 1087, leave: "Thu 22 Apr, 2:15 AM", night: "Wednesday", land: "Thu 22 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi-22" },
+          nyc: { price: 1088, leave: "Thu 22 Apr, 2:15 AM", night: "Wednesday", land: "Thu 22 Apr, 10:00 AM", seoul: "1 h 50 min", link: "ckg-nyc-22" } },
+        { chi: { price: 1137, leave: "Fri 23 Apr, 2:15 AM", night: "Thursday", land: "Fri 23 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi-23" },
+          nyc: { price: 1138, leave: "Fri 23 Apr, 2:15 AM", night: "Thursday", land: "Fri 23 Apr, 10:00 AM", seoul: "1 h 50 min", link: "ckg-nyc-23" } },
+        { chi: { price: 1137, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi" },
+          nyc: { price: 1138, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 50 min", link: "ckg-nyc" } }],
+      full: { low: 311, high: 355 },          // the full-service airlines' nonstops from Shanghai, 18 to 20 April
       back: { price: 182, leave: "8:05 PM", link: "ckg-sha" },
       /* Chongqing itself, for our view and Good to know (addons_side_trips_stopovers.md, section 10): yuan for a taxi
          from the airport to Jiefangbei and its minutes, the Yangtze River cableway one way, hot pot a person; late-April
          average high and low in degrees C and rainy days in April; the fastest train from Shanghai. */
       guide: { taxi: [45, 55], taxiMin: 35, cable: 30, hotpot: [50, 100], high: 23, low: 15, rainDays: 12, train: "nine hours" },
-      alt: ["Both leave on the same flight and part in Seoul. To New York, Korean Air's later flight from Seoul lands at JFK at 11:10 AM for the same price (3 h 25 min in Seoul).",
-            "Spring Airlines is a low-cost airline: its cheapest fare includes one cabin bag of up to 7 kg (about 15 lb) and no checked bag, so add a suitcase online when booking, which costs less than at the airport. Spring also flies at 7:40 AM from Hongqiao Airport, landing at 10:20 AM, for the same $145.",
-            "Full-service airlines fly nonstop from Shanghai all day for $311 to $355: Air China at 11:45 AM from Hongqiao Airport ($319), or China Eastern, with eight flights, at $347."],
-      sooner: [
-        { hop: { price: 145, leave: "Mon 19 Apr, 4:05 PM", link: "sha-ckg-19" },
-          chi: { price: 1137, leave: "Fri 23 Apr, 2:15 AM", night: "Thursday", land: "Fri 23 Apr, 9:40 AM", link: "ckg-chi-23" },
-          nyc: { price: 1138, leave: "Fri 23 Apr, 2:15 AM", night: "Thursday", land: "Fri 23 Apr, 10:00 AM", link: "ckg-nyc-23" } },
-        { hop: { price: 145, leave: "Sun 18 Apr, 4:05 PM", link: "sha-ckg-18" },
-          chi: { price: 1087, leave: "Thu 22 Apr, 2:15 AM", night: "Wednesday", land: "Thu 22 Apr, 9:40 AM", link: "ckg-chi-22" },
-          nyc: { price: 1088, leave: "Thu 22 Apr, 2:15 AM", night: "Wednesday", land: "Thu 22 Apr, 10:00 AM", link: "ckg-nyc-22" } }]
+      alt: ["Chongqing has one Korean Air flight a day to Seoul, at 2:15 AM, so both take it and part there. To New York the same flight can also land at 11:10 AM, 9:00 PM or 11:00 PM for the same price, only after a longer wait in Seoul.",
+            "Spring Airlines is a low-cost airline: its cheapest fare includes one cabin bag of up to 7 kg (about 15 lb) and no checked bag, so add a suitcase online when booking, which costs less than at the airport."]
     },
     vn: {
-      city: "Ho Chi Minh City", days: "three",
-      hop: { air: "Vietnam Airlines", price: 159, leave: "Tue 20 Apr, 3:10 PM", land: "Tue 20 Apr, 6:30 PM", time: "4 h 20 min", link: "pvg-sgn" },
-      chi: { price: 1097, leave: "Fri 23 Apr, 11:45 PM", land: "Sat 24 Apr, 9:40 AM", seoul: "3 h 40 min", link: "sgn-chi-23" },
-      nyc: { price: 1098, leave: "Fri 23 Apr, 11:45 PM", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 25 min", link: "sgn-nyc-23" },
-      alt: ["Both leave on the same flight and part in Seoul. Korean Air's 12:10 AM flight, 25 minutes later, lands at the same times for the same $1,098 to New York, but costs $1,182 to Chicago, sold as two tickets.",
-            "Other nonstops to Ho Chi Minh City that Tuesday: Vietjet at 2:15 AM ($140), China Eastern at 10:15 PM ($166), Juneyao Airlines at 9:05 PM ($191) and China Southern at 8:45 AM ($200)."],
-      sooner: [
-        { hop: { air: "China Southern", price: 200, leave: "Mon 19 Apr, 8:45 AM", land: "Mon 19 Apr, 12:00 PM", link: "pvg-sgn-19", also: "Vietnam Airlines at 3:10 PM is $216 that day" },
-          chi: { price: 1097, leave: "Thu 22 Apr, 11:45 PM", land: "Fri 23 Apr, 9:40 AM", link: "sgn-chi-22" },
-          nyc: { price: 1098, leave: "Thu 22 Apr, 11:45 PM", land: "Fri 23 Apr, 10:00 AM", link: "sgn-nyc-22" } },
-        { hop: { air: "China Southern", price: 200, leave: "Sun 18 Apr, 8:45 AM", land: "Sun 18 Apr, 12:00 PM", link: "pvg-sgn-18" },
-          chi: { price: 1229, leave: "Wed 21 Apr, 11:45 PM", land: "Thu 22 Apr, 9:40 AM", link: "sgn-chi-21" },
-          nyc: { price: 1048, leave: "Wed 21 Apr, 11:45 PM", land: "Thu 22 Apr, 10:00 AM", link: "sgn-nyc-21" } }],
+      city: "Ho Chi Minh City",
+      hops: [
+        { air: "China Southern", price: 200, leave: "Sun 18 Apr, 8:45 AM", land: "Sun 18 Apr, 12:00 PM", time: "4 h 15 min", link: "pvg-sgn-18",
+          other: [
+            { what: "with the four", air: "Vietjet", price: 89, leave: "Sun 18 Apr, 2:15 AM", land: "Sun 18 Apr, 5:40 AM", time: "4 h 25 min",
+              note: "late on Saturday night, from Pudong with the four; a low-cost airline, bags cost extra, and it lands before dawn" },
+            { what: "afternoon", air: "Vietnam Airlines", price: 216, leave: "Sun 18 Apr, 3:10 PM", land: "Sun 18 Apr, 6:30 PM", time: "4 h 20 min" }],
+          also: "China Eastern at 10:15 PM ($169) and Juneyao Airlines at 9:05 PM ($176)" },
+        { air: "China Southern", price: 200, leave: "Mon 19 Apr, 8:45 AM", land: "Mon 19 Apr, 12:00 PM", time: "4 h 15 min", link: "pvg-sgn-19",
+          other: [
+            { what: "with the four", air: "Vietjet", price: 182, leave: "Mon 19 Apr, 2:15 AM", land: "Mon 19 Apr, 5:40 AM", time: "4 h 25 min",
+              note: "late on Sunday night, from Pudong with the four; a low-cost airline, bags cost extra, and it lands before dawn" },
+            { what: "afternoon", air: "Vietnam Airlines", price: 216, leave: "Mon 19 Apr, 3:10 PM", land: "Mon 19 Apr, 6:30 PM", time: "4 h 20 min" }],
+          also: "Juneyao Airlines at 9:05 PM ($164) and China Eastern at 10:15 PM ($232)" },
+        { air: "Vietnam Airlines", price: 159, leave: "Tue 20 Apr, 3:10 PM", land: "Tue 20 Apr, 6:30 PM", time: "4 h 20 min", link: "pvg-sgn",
+          also: "Vietjet at 2:15 AM ($140), China Eastern at 10:15 PM ($166), Juneyao Airlines at 9:05 PM ($191) and China Southern at 8:45 AM ($200)" }],
+      homes: [
+        { chi: { price: 1229, leave: "Wed 21 Apr, 11:45 PM", land: "Thu 22 Apr, 9:40 AM", seoul: "3 h 40 min", link: "sgn-chi-21" },
+          nyc: { price: 1048, leave: "Wed 21 Apr, 11:45 PM", land: "Thu 22 Apr, 10:00 AM", seoul: "1 h 25 min", link: "sgn-nyc-21" },
+          other: [
+            { who: "chi", what: "landing at midnight", price: 1153, leave: "Thu 22 Apr, 7:30 AM", land: "Thu 22 Apr, 11:59 PM", link: "sgn-chi-22",
+              how: "Korean Air to Seattle, 4 h 40 min in Seoul, then Alaska Airlines, 3 h 58 min in Seattle; sold as two tickets" },
+            { who: "nyc", what: "later", price: 1048, leave: "Thu 22 Apr, 12:05 PM", land: "Thu 22 Apr, 11:00 PM", seoul: "1 h 40 min", link: "sgn-nyc-22",
+              note: "a last night in the city, on their own" }],
+          note: "Korean Air's 12:10 AM flight, 25 minutes later, lands at the same times for the same prices." },
+        { chi: { price: 1097, leave: "Thu 22 Apr, 11:45 PM", land: "Fri 23 Apr, 9:40 AM", seoul: "3 h 40 min", link: "sgn-chi-22" },
+          nyc: { price: 1098, leave: "Thu 22 Apr, 11:45 PM", land: "Fri 23 Apr, 10:00 AM", seoul: "1 h 25 min", link: "sgn-nyc-22" },
+          other: [
+            { who: "nyc", what: "later", price: 1098, leave: "Fri 23 Apr, 12:05 PM", land: "Fri 23 Apr, 11:00 PM", seoul: "1 h 40 min", link: "sgn-nyc-23",
+              note: "a last night in the city, on their own" }],
+          note: "Korean Air's 12:10 AM flight, 25 minutes later, lands at the same times for the same $1,098 to New York, but costs $1,227 to Chicago." },
+        { chi: { price: 1097, leave: "Fri 23 Apr, 11:45 PM", land: "Sat 24 Apr, 9:40 AM", seoul: "3 h 40 min", link: "sgn-chi-23" },
+          nyc: { price: 1098, leave: "Fri 23 Apr, 11:45 PM", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 25 min", link: "sgn-nyc-23" },
+          note: "Korean Air's 12:10 AM flight, 25 minutes later, lands at the same times for the same $1,098 to New York, but costs $1,182 to Chicago, sold as two tickets." }],
+      transit: "Tue 20 Apr",
       hanoi: { chi: 1284, nyc: 1174, hop: 148,
                note: "Air China flies nonstop from Pudong at 8:20 AM or 2:20 PM ($148), and Korean Air leaves Noi Bai at 11:30 PM on Friday, with 4 h 50 min in Seoul to Chicago (one ticket) and 2 h 35 min to New York (two tickets)." },
       entry: { evisa: 25, wait: "3 to 5 working days", portal: "https://evisa.gov.vn/", form: "https://prearrival.immigration.gov.vn/",
