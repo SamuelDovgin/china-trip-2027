@@ -1,6 +1,7 @@
 /* flights.js - Proposed flights on the Flights page (#ready-flights): the tickets we would book for the path
-   picked on the Start page, each with a link to its live search, and the ways to more legroom short of
-   business class. Drawn from TRIP.flightPlan in data.js; redrawn when the path or the dates change. */
+   picked on the Start page, each with a link to its live search (on the two's ticket from Shanghai, also the same
+   flight home a day or two sooner and Chongqing at the end, from TRIP.twoHome), and the ways to more legroom short
+   of business class. Drawn from TRIP.flightPlan in data.js; redrawn when the path or the dates change. */
 (function () {
   "use strict";
   var T = window.TRIP, F = T && T.flightPlan;
@@ -20,6 +21,35 @@
   function time(s) { return s.split(", ")[1]; }          // "Sun 18 Apr, 1:05 AM" -> "1:05 AM"
   function longDay(s) { var p = day(s).split(" "); return DAYS[p[0]] + " " + p[1] + " " + ({ Apr: "April" }[p[2]] || p[2]); }
   function pair(a, b) { return a === b ? usd(a) + " for either ticket" : usd(a) + " for the four, " + usd(b) + " for the two"; }
+  function num(s) { return +day(s).split(" ")[1]; }      // "Sat 24 Apr, 1:05 AM" -> 24
+  function word(n) { return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n); }
+
+  /* For the two's ticket home from Shanghai (paths A, B and D), from TRIP.twoHome: the same flight a day or two
+     sooner, and Chongqing at the end, which we would pick if they want one more city when they have at least four
+     Shanghai nights first (paths B and D). The two's flights home on the Flights page has the details. */
+  function twoMore(t, id) {
+    var H = T.twoHome, h = t.home[0];
+    if (!H || t.from !== "sh") return "";
+    var S = H.sh, C = H.ckg, L = H.links, out = "";
+    if (S.sooner && S.sooner.every(function (o) { return time(o.chi.leave) === time(h.leave); }))
+      out += "<p class=\"fp-alt\"><b>Home sooner:</b> the same " + time(h.leave) + " flight costs " + S.sooner.map(function (o) {
+        var d = o.chi.price - h.price;
+        return (d ? usd(Math.abs(d)) + (d > 0 ? " more" : " less") + " (" + usd(o.chi.price) + ")" : "the same") + " on " + longDay(o.chi.land);
+      }).join(" and ") + ", leaving late the night before.</p>";
+    if (!C) return out;
+    var path = T.paths.filter(function (x) { return x.id === id; })[0] || {};
+    var shN = ((path.long || []).filter(function (x) { return x.city === "Shanghai"; })[0] || {}).nights || 0;
+    var before = num(C.hop.leave) - (num(S.chi.leave) - shN);          // Shanghai nights before the flight to Chongqing
+    var both = usd(C.chi.price) + (C.nyc.price !== C.chi.price ? " (" + usd(C.nyc.price) + " from New York)" : "");
+    var more = link(L[C.chi.link], "Live search") + " &middot; " + link(L[C.hop.link], "Shanghai to Chongqing") + " &middot; <a href=\"#flights-two\">all four ways home</a>";
+    return out + "<p class=\"fp-alt\">" + (before >= 4 ?
+      "<b>Or Chongqing" + zh(C.zh) + " at the end</b>, our pick if the two want one more city: after " + word(before) + " nights in Shanghai, " + C.hop.air +
+        " from Hongqiao Airport" + zh("虹桥机场") + " at " + time(C.hop.leave) + " on " + longDay(C.hop.leave) + " (" + usd(C.hop.price) + ", a ticket of its own), " +
+        C.days + " days there, and this ticket with the flight home from Chongqing instead, at " + time(C.chi.leave) + " on " + longDay(C.chi.leave) +
+        " (late on " + C.chi.night + " night): " + both + ", " + usd(C.chi.price + C.hop.price) + " in all. " :
+      "<b>Chongqing" + zh(C.zh) + " at the end</b>, our pick for one more city on paths B and D, does not fit path " + esc(id) + ": the two would reach Shanghai only " +
+        word(before) + " nights before the flight there. ") + more + "</p>";
+  }
 
   function route(t) {
     return t.into === t.from ? "Round trip to " + city(t.into) : "Into " + city(t.into) + ", home from " + city(t.from);
@@ -30,8 +60,9 @@
       "<span class=\"fp-via\">" + via + "</span></div></div>";
   }
 
-  /* One group's ticket: the flight out, the flight home we propose, and any other flight home on the same ticket. */
-  function card(who, key) {
+  /* One group's ticket: the flight out, the flight home we propose, and any other flight home on the same ticket;
+     extra is more paragraphs (the two's other days home and Chongqing). */
+  function card(who, key, extra) {
     var t = F.tickets[key], o = F.out[t.into], h = t.home[0];
     var other = t.home.slice(1).map(function (x) {
       return (x.price === h.price ? "At the same price: " : "For " + usd(x.price) + ": ") + "the " + time(x.leave) + " flight on " +
@@ -48,7 +79,7 @@
       "</div>" +
       "<p class=\"fp-tip\"><b>" + time(h.leave) + " is late on " + h.night + " night.</b> Leave the hotel by about 10 PM, and keep " +
       h.night + " night&rsquo;s room so there is somewhere to rest until then.</p>" +
-      (other ? "<p class=\"fp-alt\">" + other + "</p>" : "") +
+      (other ? "<p class=\"fp-alt\">" + other + "</p>" : "") + (extra || "") +
       "<p class=\"fp-links\">" + link(F.links[key].url, "Live search on Google Flights") + " <span aria-hidden=\"true\">&middot;</span> " +
       link("https://www.koreanair.com/", "Korean Air") + "</p>" +
       "</article>";
@@ -102,11 +133,11 @@
     lede.innerHTML = "The tickets we would book for <b>path " + esc(id) + "</b>" + (name ? " (" + esc(name) + ")" : "") +
       ", picked on the <a href=\"#decide\">Start page</a>. Prices are for one adult, taxes included, as Google Flights showed them on " +
       esc(F.checked) + ". They change daily, so each link opens the live search. The flights home we propose leave around 1 AM, " +
-      "so the last evening in China is the night before the date on the ticket. The two&rsquo;s other ways home, with the four or by way of Vietnam, are under " +
+      "so the last evening in China is the night before the date on the ticket. The two&rsquo;s other ways home, with the four or by way of Chongqing or Vietnam, are under " +
       "<a href=\"#flights-two\">The two&rsquo;s flights home</a>." +
       (T.flightOptions ? " Other airlines and days, priced on " + esc(T.flightOptions.checked) + ", are under <a href=\"#ready-compare\">Compare flights</a> below." : "") +
       (s.dates && s.dates !== "apr" ? " <span class=\"chip warn\">Mid-April fares</span> The dates picked on the Start page were not checked." : "");
-    cards.innerHTML = card("four", p.four) + card("two", p.two);
+    cards.innerHTML = card("four", p.four) + card("two", p.two, twoMore(two, id));
     nyc.innerHTML = "<b>From New York:</b> the same Korean Air tickets from JFK started at " + usd(four.nyc) + " for the four and " +
       usd(two.nyc) + " for the two. Take the 1:20 PM Friday flight: it joins the group&rsquo;s flight in Seoul and lands with them. " +
       "Times home were not checked from New York, so the price with the 1 AM flight may be a little higher. " +
@@ -333,7 +364,7 @@
     more.innerHTML = "<div class=\"panel fs-two\"><div class=\"fs-who\">" + icon("plane", "fs-ic") + "The two fly home later <span class=\"chip\">not picked yet</span></div>" +
       "<p>For now <a href=\"#ready-flights\">Proposed flights</a> assumes " + time(h2.leave) + " on " + longDay(day(h2.leave)) + " (late on " + h2.night +
       " night) from " + city(two.from) + ", " + h2.seoul + " in Seoul, at O&rsquo;Hare at " + time(h2.land) + ". One of the two flies home to Chicago and one to New York; " +
-      (two.from === "sh" ? "three ways home (with the four, after two weeks, or by way of Vietnam) are compared" : "the other ways home were priced only for the paths that end in Shanghai, A, B and D,") +
+      (two.from === "sh" ? "four ways home (with the four, after two weeks, or by way of Chongqing or Vietnam) are compared" : "the other ways home were priced only for the paths that end in Shanghai, A, B and D,") +
       " under <a href=\"#flights-two\">The two&rsquo;s flights home</a>.</p></div>" +
       "<div class=\"note fs-notes\"><strong>Good to know</strong><ul class=\"r-list\">" +
       "<li>On the way home the wait in Seoul is early in the morning, from " + F.legs[homeCodes[0]].land + " to " + F.legs[homeCodes[1]].leave + ".</li>" +
@@ -347,15 +378,18 @@
 })();
 
 /* The two's flights home on the Flights page (#flights-two): of the two who stay longer, one flies home to Chicago
-   and one to New York. Three ways home, cheapest first: with the four (on the four's ticket for the path picked on
-   the Start page), two weeks and home from Shanghai, or a few days in Vietnam and home from Ho Chi Minh City; each
-   with the flights we would book. Drawn from TRIP.twoHome, with the four's flights from TRIP.flightPlan. Priced for
-   the two ending the trip in Shanghai (paths A, B and D); path C ends in Beijing and was not priced. */
+   and one to New York. Four ways home, cheapest first for the two together: with the four (on the four's ticket for
+   the path picked on the Start page), two weeks and home from Shanghai, a few days in Chongqing and home from there,
+   or a few days in Vietnam and home from Ho Chi Minh City; each with the flights we would book, ways 2 to 4 also
+   home a day or two sooner (their sooner lists), and our view on Chongqing. Drawn from TRIP.twoHome, with the
+   four's flights from TRIP.flightPlan. Priced for the two ending the trip in Shanghai (paths A, B and D); path C
+   ends in Beijing and was not priced. */
 (function () {
   "use strict";
   var T = window.TRIP, H = T && T.twoHome, F = T && T.flightPlan, root = document.getElementById("flights-two");
   if (!H || !F || !root) return;
-  var AIR = { bj: "Beijing Capital" + zh("首都机场"), sh: "Shanghai Pudong" + zh("浦东机场") };
+  var AIR = { bj: "Beijing Capital" + zh("首都机场"), sh: "Shanghai Pudong" + zh("浦东机场"), hq: "Hongqiao Airport" + zh("虹桥机场"),
+              ckg: "Chongqing Jiangbei" + zh("江北机场") };
   var DAYS = { Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday" };
   var ORD = "O&rsquo;Hare", JFK = "JFK";
 
@@ -380,10 +414,24 @@
   function via(f, extra) {
     return "Korean Air, " + f.seoul + " change in Seoul" + (f.night ? "; leaves late on " + f.night + " night" : "") + (extra ? "; " + extra : "");
   }
+  function span(a, b) { return a === b ? usd(a) : usd(Math.min(a, b)) + " to " + usd(Math.max(a, b)); }
+  function vs(a, b) { var d = b - a; return Math.abs(d) <= 30 ? "about the same" : usd(Math.abs(d)) + (d > 0 ? " less" : " more"); }   // a against b
+  function word(n) { return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n); }
+  function aprDay(d) { var w = new Date(2027, 3, d).getDay(); return ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][w] + " " + d + " April"; }
+  function diff(n) { return n === 0 ? "the same" : usd(Math.abs(n)) + (n > 0 ? " more" : " less"); }
+  function at(f) { return time(f.leave) + " on " + DAYS[f.leave.slice(0, 3)] + (f.night ? " (late on " + f.night + " night)" : ""); }   // "2:15 AM on Friday (late on Thursday night)"
+  /* A ticket home a day or two sooner against the way's own ticket: the same price, the same change for both, or each its own. */
+  function costVs(o, b) {
+    var dc = o.chi.price - b.chi.price, dn = o.nyc.price - b.nyc.price;
+    if (dc !== dn) return ": " + usd(o.chi.price) + " to Chicago, " + diff(dc) + ", and " + usd(o.nyc.price) + " to New York, " + diff(dn);
+    return dc ? ", for " + diff(dc) + ": " + usd(o.chi.price) + " to Chicago and " + usd(o.nyc.price) + " to New York" :
+      ", for the same " + usd(o.chi.price) + " and " + usd(o.nyc.price);
+  }
+  /* chips: text, or { t: text, c: "pick" } for a coloured one */
   function card(n, title, chips, route, legs, after, links) {
     return "<article class=\"panel fp-card ft-card\">" +
       "<header class=\"fp-head\"><div><div class=\"fp-who\">" + icon("plane", "fp-ic") + n + ". " + title +
-      chips.map(function (c) { return "<span class=\"chip\">" + c + "</span>"; }).join("") + "</div>" +
+      chips.map(function (c) { return "<span class=\"chip" + (c.c ? " " + c.c : "") + "\">" + (c.t || c) + "</span>"; }).join("") + "</div>" +
       "<div class=\"fp-route\">" + route + "</div></div></header>" +
       "<div class=\"ft-legs\">" + legs + "</div>" +
       after.map(function (s) { return "<p class=\"fp-alt\">" + s + "</p>"; }).join("") +
@@ -398,21 +446,62 @@
       lede.innerHTML = !p ? "No flights are proposed for path " + esc(id) + ". Pick one of paths A to D on the <a href=\"#decide\">Start page</a> to see them." :
         "On path " + esc(id) + " the two end the trip in Beijing" + zh("北京") + ", and these ways home were priced from Shanghai" + zh("上海") +
         ", for paths A, B and D. Their ticket home from Beijing is under <a href=\"#ready-flights\">Proposed flights</a>; pick path A, B or D on the " +
-        "<a href=\"#decide\">Start page</a> to see the three ways home.";
+        "<a href=\"#decide\">Start page</a> to see the four ways home.";
       cards.innerHTML = "";
       notes.hidden = true;
       return;
     }
     notes.hidden = false;
-    var t4 = F.tickets[p.four], h4 = t4.home[0], W = H.four, S = H.sh, V = H.vn, L = H.links, O = T.flightOptions;
+    var t4 = F.tickets[p.four], h4 = t4.home[0], W = H.four, S = H.sh, C = H.ckg, V = H.vn, L = H.links, O = T.flightOptions;
     var vnChi = V.chi.price + V.hop.price, vnNyc = V.nyc.price + V.hop.price;
+    var ckChi = C.chi.price + C.hop.price, ckNyc = C.nyc.price + C.hop.price;
     var more = num(S.chi.leave) - num(h4.leave);           // days the two stay on after the four's last evening
+    var shape = (T.paths || []).filter(function (x) { return x.id === id; })[0] || {};
+    var shN = ((shape.long || []).filter(function (x) { return x.city === "Shanghai"; })[0] || {}).nights || 0;
+    var arrive = num(S.chi.leave) - shN;                         // the April day the two reach Shanghai on this path
+    var before = num(C.hop.leave) - arrive;                      // the two's nights in Shanghai before the flight to Chongqing
+    var go = before >= 4;                                        // paths B and D; on A the two reach Shanghai two nights before
+    var tie = Math.abs((ckChi + ckNyc) - (vnChi + vnNyc + 2 * V.entry.evisa)) <= 30;   // Chongqing and Vietnam about the same for the two
+    var soonDays = (S.sooner || []).map(function (o) { return longDay(o.chi.land); });
 
-    lede.innerHTML = "Of the two who stay longer, one flies home to Chicago and one to New York. Three ways home, cheapest first, with the flights we would book for each; " +
-      "which way is up to the two. Each price is the whole ticket for one adult in economy, taxes in: out with the group on " + longDay(F.out.bj.leave) +
+    lede.innerHTML = "Of the two who stay longer, one flies home to Chicago and one to New York. Four ways home, cheapest first for the two together" +
+      (tie ? " (Chongqing and Vietnam about the same)" : "") + ", with the flights we would book for each; " +
+      "which way is up to the two" + (go ? ", and if they want one more city, we would pick Chongqing" + zh(C.zh) + " (way 3)" :
+        ", and on path " + esc(id) + " we would end the trip in Shanghai (way 2), as the two reach it only " + word(before) + " nights before the flight to Chongqing") +
+      ". Each price is the whole ticket for one adult in economy, taxes in: out with the group on " + longDay(F.out.bj.leave) +
       " and home on that flight, as Google Flights showed it on " + esc(H.checked) + ". Each link opens that live search with the flight out already chosen. " +
-      "Against going home with the four, two weeks in Shanghai costs " + usd(S.chi.price - W.chi) + " more a person, and Vietnam at the end " +
-      usd(vnChi - W.chi) + " more to Chicago and " + usd(vnNyc - W.nyc) + " more to New York, with the flight there, plus Vietnam&rsquo;s " + usd(V.entry.evisa) + " e-visa.";
+      "Against going home with the four, two weeks in Shanghai costs " + usd(S.chi.price - W.chi) + " more a person, Chongqing at the end " + span(ckChi - W.chi, ckNyc - W.nyc) +
+      " more with the flight there, and Vietnam at the end " + span(vnChi - W.chi, vnNyc - W.nyc) + " more with the flight there, plus Vietnam&rsquo;s " + usd(V.entry.evisa) + " e-visa." +
+      (soonDays.length ? " Ways 2 to 4 can also end a day or two sooner, home on " + soonDays.join(" or ") + ", on the same Korean Air flights; each card gives them." : "");
+
+    /* Home a day or two sooner on ways 2 to 4 (each way's sooner list): a line each, with its live searches. To keep
+       three days in Chongqing or Vietnam the flight there is sooner too, so the line says how many Shanghai nights come
+       first on this path, and whether that flight leaves before the four's. */
+    var lk = function (o, hop) {
+      return link(L[o.chi.link], "Live price to Chicago") + " &middot; " + link(L[o.nyc.link], "to New York") + (o.hop ? " &middot; " + link(L[o.hop.link], hop) : "");
+    };
+    var first = function (hop) {
+      var n = num(hop.leave) - arrive;
+      return (n > 0 ? "after " + word(n) + " night" + (n === 1 ? "" : "s") + " in Shanghai" : "the day the two reach Shanghai") +
+        (num(hop.leave) < num(h4.leave) ? ", before the four fly home that night" : "");
+    };
+    var soonSh = (S.sooner || []).map(function (o) {
+      var n = num(S.chi.leave) - num(o.chi.leave);
+      return "<b>Home on " + longDay(o.chi.land) + "</b>, " + word(more - n) + " days after the four leave: the same flights " + (n === 1 ? "a day" : word(n) + " days") +
+        " sooner, to Chicago at " + at(o.chi) + " and to New York at " + at(o.nyc) + costVs(o, S) +
+        (o.chi.price === W.chi && o.nyc.price === W.nyc ? ", as home with the four" : "") + ". " + lk(o);
+    });
+    var soonCk = (C.sooner || []).map(function (o) {
+      return "<b>Home on " + longDay(o.chi.land) + ":</b> fly to Chongqing on " + longDay(o.hop.leave) + ", " + first(o.hop) + ", on the same " + C.hop.air +
+        " flight for " + (o.hop.price === C.hop.price ? "the same " : "") + usd(o.hop.price) + ", and home at " + at(o.chi) + costVs(o, C) + ". " + lk(o, "Shanghai to Chongqing");
+    });
+    var soonVn = (V.sooner || []).map(function (o) {
+      var dh = o.hop.price - V.hop.price, dc = o.chi.price - V.chi.price + dh, dn = o.nyc.price - V.nyc.price + dh;
+      return "<b>Home on " + longDay(o.chi.land) + ":</b> fly to Vietnam on " + longDay(o.hop.leave) + ", " + first(o.hop) + ", on " + o.hop.air + " at " + time(o.hop.leave) +
+        ", landing at " + time(o.hop.land) + ", for " + usd(o.hop.price) + (o.hop.also ? " (" + prose(o.hop.also) + ")" : "") + ", and home at " + at(o.chi) + costVs(o, V) +
+        (dh ? ". With the flight there, " + (dc === dn ? diff(dc) + " each" : diff(dc) + " to Chicago and " + diff(dn) + " to New York") + " in all" : "") + ". " +
+        lk(o, "Shanghai to " + V.city);
+    });
 
     /* 1. Home with the four: the four's flight to Chicago; New York joins it as far as Seoul (from Pudong). */
     var fromSh = t4.from === "sh", n4 = W.nycSh, chiLink = O && O.links[W.chiLink[p.four]], nycLink = L[W.nycLink[p.four]] || F.links[p.four].nyc;
@@ -432,28 +521,71 @@
       more + " more days after the four leave, ending in Shanghai" + zh("上海") + "; Korean Air from Pudong via Seoul",
       leg("To Chicago", S.chi.price, S.chi.leave, AIR.sh, S.chi.land, ORD, via(S.chi)) +
       leg("To New York", S.nyc.price, S.nyc.leave, AIR.sh, S.nyc.land, JFK, via(S.nyc)),
-      S.alt.map(prose).concat(["This is the two&rsquo;s ticket under <a href=\"#ready-flights\">Proposed flights</a>."]),
+      soonSh.concat(S.alt.map(prose), ["This is the two&rsquo;s ticket under <a href=\"#ready-flights\">Proposed flights</a>."]),
       [link(L[S.chi.link], "to Chicago"), link(L[S.nyc.link], "to New York")]);
 
-    /* 3. Vietnam at the end: a nonstop from Pudong, then home from Ho Chi Minh City. */
-    var c3 = card(3, "Vietnam at the end, home from " + V.city, ["home " + longDay(V.chi.land), "+" + usd(Math.min(vnChi - W.chi, vnNyc - W.nyc)) + " to " + usd(Math.max(vnChi - W.chi, vnNyc - W.nyc)) + " each"],
+    /* 3. Chongqing at the end: a nonstop from Hongqiao, then home from Chongqing on one Korean Air ticket each, with our
+       view. The view follows the path: the two's nights in Shanghai before the flight there (paths' long shape). */
+    var vc = vs(ckChi, vnChi + V.entry.evisa), vcn = vs(ckNyc, vnNyc + V.entry.evisa);
+    var cost = "It costs " + span(ckChi - S.chi.price, ckNyc - S.nyc.price) + " more each than flying home from Shanghai, with the flight there, and " +
+      (vc !== vcn ? "against Vietnam with its e-visa, " + vc + " to Chicago and " + vcn + " to New York." :
+        vc === "about the same" ? "about the same as Vietnam with its e-visa." : vc + " than Vietnam with its e-visa.");
+    var view = go ?
+      "<b>Our view:</b> if the two want one more city, go to Chongqing for the last three days, after " + word(before) + " nights in Shanghai. " +
+        "It is nothing like Shanghai: a steep city of stairs and bridges where the Yangtze and Jialing rivers meet, at its best after dark, and three days is enough to see it. " +
+        "It fits the group&rsquo;s tastes, with hot pot, big shopping streets, an old printing works turned into caf&eacute;s and small shops, and night views over the rivers; " +
+        "of the recent travelers we read, one found its food far better than Shanghai&rsquo;s and another misses it most of any city on that trip. " + cost +
+        " The catches: steep streets, food that is hot even when ordered mild, crowds at the night views, and a flight home at " + time(C.chi.leave) + ", late on " + C.chi.night + " night. " +
+        "If the two would rather end the trip slowly, a few more days in Shanghai (way 2) is simpler and cheaper." :
+      "<b>Our view:</b> not on path " + esc(id) + ". The two reach Shanghai only on " + aprDay(num(C.chi.leave) - shN) + ", so flying to Chongqing on " + longDay(C.hop.leave) +
+        " would leave Shanghai " + word(before) + " nights; on this path we would end the trip in Shanghai (way 2). " +
+        "On paths B and D, with five or six nights in Shanghai first, Chongqing is our pick for one more city: a steep river city at its best after dark, with hot pot, " +
+        "shopping streets and night views, where three days is enough. " + cost;
+    var c3 = card(3, "Chongqing" + zh(C.zh) + " at the end, home from there",
+      [go ? { t: "our pick for one more city", c: "pick" } : { t: word(before) + " nights in Shanghai first", c: "warn" }, "home " + longDay(C.chi.land), "+" + span(ckChi - W.chi, ckNyc - W.nyc) + " each"],
+      "Shanghai" + zh("上海") + " until " + longDay(C.hop.leave) + ", then " + C.days + " days in Chongqing; Korean Air home via Seoul",
+      leg("Both, to Chongqing", C.hop.price, C.hop.leave, AIR.hq, C.hop.land, AIR.ckg,
+        C.hop.air + ", nonstop, " + C.hop.time + "; a ticket of its own; a checked bag costs extra", "ft-all") +
+      leg("To Chicago", C.chi.price, C.chi.leave, AIR.ckg, C.chi.land, ORD, via(C.chi, "one ticket")) +
+      leg("To New York", C.nyc.price, C.nyc.leave, AIR.ckg, C.nyc.land, JFK, via(C.nyc, "one ticket")),
+      [view, "<b>In all, with the flight to Chongqing:</b> " + usd(ckChi) + " to Chicago and " + usd(ckNyc) + " to New York, plus a checked bag on " + C.hop.air +
+        ". Chongqing is in China, so the tourist visa covers it."].concat(soonCk, C.alt.map(prose)),
+      [link(L[C.chi.link], "to Chicago"), link(L[C.nyc.link], "to New York"), link(L[C.hop.link], "Shanghai to Chongqing")]);
+
+    /* 4. Vietnam at the end: a nonstop from Pudong, then home from Ho Chi Minh City. */
+    var c4 = card(4, "Vietnam at the end, home from " + V.city, ["home " + longDay(V.chi.land), "+" + span(vnChi - W.chi, vnNyc - W.nyc) + " each"],
       "Shanghai" + zh("上海") + " until " + longDay(V.hop.leave) + ", then " + V.days + " days in " + V.city + "; Korean Air home via Seoul",
       leg("Both, to Vietnam", V.hop.price, V.hop.leave, AIR.sh, V.hop.land, V.city + " (Tan Son Nhat)",
         V.hop.air + ", nonstop, " + V.hop.time + "; a ticket of its own", "ft-all") +
-      leg("To Chicago", V.chi.price, V.chi.leave, V.city, V.chi.land, ORD, via(V.chi, V.chi.two ? "sold as two tickets, out and home" : "")) +
+      leg("To Chicago", V.chi.price, V.chi.leave, V.city, V.chi.land, ORD, via(V.chi, V.chi.two ? "sold as two tickets, out and home" : "one ticket")) +
       leg("To New York", V.nyc.price, V.nyc.leave, V.city, V.nyc.land, JFK, via(V.nyc, "one ticket")),
       ["<b>In all, with the flight to Vietnam:</b> " + usd(vnChi) + " to Chicago and " + usd(vnNyc) + " to New York, plus a " + usd(V.entry.evisa) +
-        " e-visa each (under Good to know)."].concat(V.alt.map(prose)),
+        " e-visa each (under Good to know)."].concat(soonVn, V.alt.map(prose)),
       [link(L[V.chi.link], "to Chicago"), link(L[V.nyc.link], "to New York"), link(L[V.hop.link], "Shanghai to " + V.city)]);
 
-    cards.innerHTML = c1 + c2 + c3;
+    cards.innerHTML = c1 + c2 + c3 + c4;
 
-    var hn = V.hanoi, E = V.entry, li = function (x) { return "<li>" + x + "</li>"; };
+    var hn = V.hanoi, E = V.entry, G = C.guide, fx = (T.cost && T.cost.fx) || 6.662, li = function (x) { return "<li>" + x + "</li>"; };
+    var cny = function (a, b) { return "&yen;" + a + (b ? " to &yen;" + b : "") + " (" + usd(a / fx) + (b ? " to " + usd(b / fx) : "") + ")"; };
+    var degF = function (c) { return Math.round(c * 9 / 5 + 32); };
     var n = [
+      "<b>Chongqing in three days:</b> stay near Jiefangbei" + zh("解放碑") + ", the guides&rsquo; first choice, a pedestrian shopping street with Pop Mart and MINISO LAND. " +
+        "Guanyinqiao" + zh("观音桥") + " adds a big food street and an anime and pop-culture mall, and Testbed 2" + zh("鹅岭二厂") + ", an old printing works, has caf&eacute;s and small shops " +
+        "(free; one to two hours). Hongyadong" + zh("洪崖洞") + ", a stilt-house complex rebuilt on the cliff, is lit from about 7 PM to 11 PM; its lowest street is packed, so watch from the middle of " +
+        "Qiansimen Bridge" + zh("千厮门大桥") + " or the far bank. The Yangtze River cableway" + zh("长江索道") + " crosses in about five minutes for " + cny(G.cable) + " one way, " +
+        "and at Liziba" + zh("李子坝") + " the monorail runs through a building, free to watch. Hot pot costs about " + cny(G.hotpot[0], G.hotpot[1]) + " a person.",
+      "<b>Getting around Chongqing:</b> all flights use the airport&rsquo;s Terminal 3, which has a station on metro Line 10; a taxi to Jiefangbei takes about " + G.taxiMin + " minutes for " +
+        cny(G.taxi[0], G.taxi[1]) + ". The city is very hilly, with stairs everywhere: guides suggest a taxi or the metro to the top, then escalators or a walk down, and metro exits with lifts. " +
+        "For hot pot, ask for mild" + zh("微辣") + ", which is medium anywhere else, or a split pot" + zh("鸳鸯锅") + " with one side not spicy. Late April averages " + G.high + "&deg;C (" +
+        degF(G.high) + "&deg;F) by day and " + G.low + "&deg;C (" + degF(G.low) + "&deg;F) at night, with rain on about " + G.rainDays + " days of the month, often late in the day, " +
+        "so pack a light rain jacket. The days priced are weekdays, which guides say are less crowded. The fastest trains from Shanghai take about " + G.train + ", so fly.",
+      "<b>Flying back to Shanghai</b> from Chongqing to take the two-weeks ticket home costs more: the flight back on Friday 23 April is " + usd(C.back.price) +
+        " on " + C.hop.air + " at " + C.back.leave + ", against " + span(C.chi.price - S.chi.price, C.nyc.price - S.nyc.price) + " more for the ticket home from Chongqing. " +
+        link(L[C.back.link], "Chongqing to Shanghai"),
       "<b>Hanoi instead of " + V.city + ":</b> " + usd(hn.chi + hn.hop) + " to Chicago and " + usd(hn.nyc + hn.hop) + " to New York in all, " +
         usd(hn.chi + hn.hop - vnChi) + " and " + usd(hn.nyc + hn.hop - vnNyc) + " more. " + prose(hn.note) + " " +
         link(L["pvg-han"], "Shanghai to Hanoi") + " &middot; " + link(L["han-chi"], "to Chicago") + " &middot; " + link(L["han-nyc"], "to New York"),
-      "<b>Visas:</b> on tourist visas, our suggestion under Visa or visa-free transit on the <a href=\"#decide\">Start page</a>, the two can leave China any day. Visa-free transit would fit only the Vietnam way home, " +
+      "<b>Visas:</b> on tourist visas, our suggestion under Visa or visa-free transit on the <a href=\"#decide\">Start page</a>, the two can leave China any day, from Shanghai or Chongqing. Visa-free transit would fit only the Vietnam way home, " +
         "since the two arrive from Seoul and leave for Vietnam: they would have to leave by 11:59 PM on " + longDay(V.hop.leave) + " (240 hours from the midnight after landing) " +
         "on a nonstop flight, as a flight to Vietnam through Seoul does not count. That saves the visa, $185 each, but airlines have refused boarding when the onward flight was a separate ticket.",
       "<b>Entering Vietnam:</b> a US passport needs a visa. Each of the two applies online for an e-visa, " + usd(E.evisa) + " for one entry, on the official site, " +
@@ -462,9 +594,9 @@
         ", which the " + link(E.embassy, "US Embassy") + " says is required there."
     ];
     var cmp = O && O.options.some(function (o) { return o.link === W.chiLink[p.four] && o.price === W.chi; });   // Compare flights lists this ticket at this price
-    if (h4.price !== W.chi) n.push("Home with the four is at its " + esc(H.checked) + " price" + (cmp ? ", as under <a href=\"#ready-compare\">Compare flights</a>" : "") + "; " +
+    if (h4.price !== W.chi) n.push("Home with the four is at its " + esc(W.checked || H.checked) + " price" + (cmp ? ", as under <a href=\"#ready-compare\">Compare flights</a>" : "") + "; " +
       "<a href=\"#ready-flights\">Proposed flights</a> still shows the four&rsquo;s ticket at " + usd(h4.price) + ", its " + esc(F.checked) + " price.");
-    n.push("Not priced: leaving for Vietnam on Wednesday or Thursday, and home from Shanghai on Sunday 25 April.");
+    n.push("Not priced: " + C.hop.air + "&rsquo; checked bag, hotels in Chongqing, leaving for Chongqing or Vietnam on Wednesday or Thursday, and home from Shanghai on Sunday 25 April.");
     notes.querySelector("ul").innerHTML = n.map(li).join("");
   }
 

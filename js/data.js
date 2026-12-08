@@ -710,7 +710,7 @@ window.TRIP = {
 
   /* The two's flights home on the Flights page (#flights-two, js/flights.js). Of the two who stay longer, one flies
      home to Chicago and one to New York; both fly out with the group on Friday 9 April (Korean Air 38 from O'Hare, or
-     Korean Air 82 from JFK to meet it in Seoul). Three ways home, cheapest first, with the flights we would book
+     Korean Air 82 from JFK to meet it in Seoul). Four ways home, cheapest first, with the flights we would book
      first and the others in alt, as Google Flights showed them on 7 December 2026 with that flight out already
      chosen [flights: "7 December 2026, last check"]. price is the whole ticket, out and home, one adult, economy,
      taxes in; two: Google sells it as two tickets, the flight out and the flight home. Priced for the two ending
@@ -719,14 +719,25 @@ window.TRIP = {
        path; New York joins the four's flight from Pudong to Seoul (read for paths B and D), and from Beijing
        (path A) only the 6 December note in flightPlan.nycHome is known.
      sh: two weeks, home from Shanghai: the two's ticket under Proposed flights.
+     sooner (in sh, ckg and vn): home a day or two sooner, on Friday 23 or Thursday 22 April, on the same Korean Air
+       flights through Seoul, read on 8 December 2026 [flights: "8 December 2026"]; for ckg and vn, hop is the flight
+       there a day or two sooner (Monday 19 or Sunday 18 April), so the two keep three days there.
+     ckg: a few days in Chongqing at the end, home from there on one Korean Air ticket each (read later on 7 December
+       2026 [flights: "7 December 2026, Chongqing at the end"]). hop is the flight there, a ticket of its own, on
+       Tuesday 20 April like Vietnam's (on tourist visas any day would do); Spring Airlines is a low-cost airline and
+       its cheapest fare has no checked bag (addons_side_trips_stopovers.md, section 10). back: the flight back to
+       Shanghai on Friday 23 April, if the two flew home from Pudong instead.
      vn: a few days in Vietnam at the end, home from Ho Chi Minh City. hop is the flight there, a ticket of its own,
        on Tuesday 20 April, the last day the two could leave China on visa-free transit (entry_rules_and_timing.md).
+       chi and nyc: Korean Air's 11:45 PM flight on Friday 23 April, read on 8 December 2026; it lands at the same
+       times as the 12:10 AM flight on Saturday that the hub showed before, and to Chicago it is one ticket and $85 less.
        entry: Vietnam's e-visa for a US passport, $25 for one entry, and the pre-arrival form at Tan Son Nhat
        (addons_side_trips_stopovers.md, section 9; the fee is also in data/prices/addons_side_trips_stopovers.csv).
      The prices are also in data/prices/live_prices.csv; link names the page in links. */
   twoHome: {
-    checked: "7 December 2026",
+    checked: "7 and 8 December 2026",
     four: {
+      checked: "7 December 2026",
       chi: 1016, nyc: 1017,
       chiLink: { bjrt: "ke-bj-18", oj18: "ke-oj-09-18", oj19: "ke-oj-09-19" },     // pages in flightOptions.links
       nycLink: { oj18: "nyc-18", oj19: "nyc-19" },                                    // pages in links below
@@ -737,16 +748,49 @@ window.TRIP = {
       chi: { price: 1066, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h 35 min", link: "sh-chi" },
       nyc: { price: 1067, leave: "Sat 24 Apr, 4:20 PM", land: "Sat 24 Apr, 11:00 PM", seoul: "1 h 45 min", link: "sh-nyc" },
       alt: ["To New York the 1:05 AM flight costs the same, so the two can leave together and part in Seoul: 4 h 20 min there, JFK at 10:00 AM. We would take the 4:20 PM flight, for the shorter wait and a last morning in Shanghai.",
-            "To Chicago, Korean Air's 4:20 PM flight waits 15 h 20 min in Seoul, for $21 more."]
+            "To Chicago, Korean Air's 4:20 PM flight waits 15 h 20 min in Seoul, for $21 more."],
+      sooner: [
+        { chi: { price: 1066, leave: "Fri 23 Apr, 1:05 AM", night: "Thursday", land: "Fri 23 Apr, 9:40 AM", link: "sh-chi-23" },
+          nyc: { price: 1067, leave: "Fri 23 Apr, 4:20 PM", land: "Fri 23 Apr, 11:00 PM", link: "sh-nyc-23" } },
+        { chi: { price: 1016, leave: "Thu 22 Apr, 1:05 AM", night: "Wednesday", land: "Thu 22 Apr, 9:40 AM", link: "sh-chi-22" },
+          nyc: { price: 1017, leave: "Thu 22 Apr, 4:20 PM", land: "Thu 22 Apr, 11:00 PM", link: "sh-nyc-22" } }]
+    },
+    ckg: {
+      city: "Chongqing", zh: "重庆", days: "three",
+      hop: { air: "Spring Airlines", price: 145, leave: "Tue 20 Apr, 4:05 PM", land: "Tue 20 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg" },
+      chi: { price: 1137, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi" },
+      nyc: { price: 1138, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 50 min", link: "ckg-nyc" },
+      full: { low: 311, high: 355 },          // the full-service airlines' nonstops from Shanghai that Tuesday
+      back: { price: 182, leave: "8:05 PM", link: "ckg-sha" },
+      /* Chongqing itself, for our view and Good to know (addons_side_trips_stopovers.md, section 10): yuan for a taxi
+         from the airport to Jiefangbei and its minutes, the Yangtze River cableway one way, hot pot a person; late-April
+         average high and low in degrees C and rainy days in April; the fastest train from Shanghai. */
+      guide: { taxi: [45, 55], taxiMin: 35, cable: 30, hotpot: [50, 100], high: 23, low: 15, rainDays: 12, train: "nine hours" },
+      alt: ["Both leave on the same flight and part in Seoul. To New York, Korean Air's later flight from Seoul lands at JFK at 11:10 AM for the same price (3 h 25 min in Seoul).",
+            "Spring Airlines is a low-cost airline: its cheapest fare includes one cabin bag of up to 7 kg (about 15 lb) and no checked bag, so add a suitcase online when booking, which costs less than at the airport. Spring also flies at 7:40 AM from Hongqiao Airport, landing at 10:20 AM, for the same $145.",
+            "Full-service airlines fly nonstop from Shanghai all day for $311 to $355: Air China at 11:45 AM from Hongqiao Airport ($319), or China Eastern, with eight flights, at $347."],
+      sooner: [
+        { hop: { price: 145, leave: "Mon 19 Apr, 4:05 PM", link: "sha-ckg-19" },
+          chi: { price: 1137, leave: "Fri 23 Apr, 2:15 AM", night: "Thursday", land: "Fri 23 Apr, 9:40 AM", link: "ckg-chi-23" },
+          nyc: { price: 1138, leave: "Fri 23 Apr, 2:15 AM", night: "Thursday", land: "Fri 23 Apr, 10:00 AM", link: "ckg-nyc-23" } },
+        { hop: { price: 145, leave: "Sun 18 Apr, 4:05 PM", link: "sha-ckg-18" },
+          chi: { price: 1087, leave: "Thu 22 Apr, 2:15 AM", night: "Wednesday", land: "Thu 22 Apr, 9:40 AM", link: "ckg-chi-22" },
+          nyc: { price: 1088, leave: "Thu 22 Apr, 2:15 AM", night: "Wednesday", land: "Thu 22 Apr, 10:00 AM", link: "ckg-nyc-22" } }]
     },
     vn: {
       city: "Ho Chi Minh City", days: "three",
       hop: { air: "Vietnam Airlines", price: 159, leave: "Tue 20 Apr, 3:10 PM", land: "Tue 20 Apr, 6:30 PM", time: "4 h 20 min", link: "pvg-sgn" },
-      chi: { price: 1182, two: true, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "3 h 20 min", link: "sgn-chi" },
-      nyc: { price: 1098, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 5 min", link: "sgn-nyc" },
-      alt: ["Both leave on the same flight and part in Seoul. The same flights a day later, at 11:45 PM on Saturday, land on Sunday morning for the same prices (3 h 40 min and 1 h 25 min in Seoul).",
-            "To Chicago one ticket costs $1,401, with a 15-hour wait in Seoul, so the two-ticket fare is the one to book; the change in Seoul is on the ticket home.",
+      chi: { price: 1097, leave: "Fri 23 Apr, 11:45 PM", land: "Sat 24 Apr, 9:40 AM", seoul: "3 h 40 min", link: "sgn-chi-23" },
+      nyc: { price: 1098, leave: "Fri 23 Apr, 11:45 PM", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 25 min", link: "sgn-nyc-23" },
+      alt: ["Both leave on the same flight and part in Seoul. Korean Air's 12:10 AM flight, 25 minutes later, lands at the same times for the same $1,098 to New York, but costs $1,182 to Chicago, sold as two tickets.",
             "Other nonstops to Ho Chi Minh City that Tuesday: Vietjet at 2:15 AM ($140), China Eastern at 10:15 PM ($166), Juneyao Airlines at 9:05 PM ($191) and China Southern at 8:45 AM ($200)."],
+      sooner: [
+        { hop: { air: "China Southern", price: 200, leave: "Mon 19 Apr, 8:45 AM", land: "Mon 19 Apr, 12:00 PM", link: "pvg-sgn-19", also: "Vietnam Airlines at 3:10 PM is $216 that day" },
+          chi: { price: 1097, leave: "Thu 22 Apr, 11:45 PM", land: "Fri 23 Apr, 9:40 AM", link: "sgn-chi-22" },
+          nyc: { price: 1098, leave: "Thu 22 Apr, 11:45 PM", land: "Fri 23 Apr, 10:00 AM", link: "sgn-nyc-22" } },
+        { hop: { air: "China Southern", price: 200, leave: "Sun 18 Apr, 8:45 AM", land: "Sun 18 Apr, 12:00 PM", link: "pvg-sgn-18" },
+          chi: { price: 1229, leave: "Wed 21 Apr, 11:45 PM", land: "Thu 22 Apr, 9:40 AM", link: "sgn-chi-21" },
+          nyc: { price: 1048, leave: "Wed 21 Apr, 11:45 PM", land: "Thu 22 Apr, 10:00 AM", link: "sgn-nyc-21" } }],
       hanoi: { chi: 1284, nyc: 1174, hop: 148,
                note: "Air China flies nonstop from Pudong at 8:20 AM or 2:20 PM ($148), and Korean Air leaves Noi Bai at 11:30 PM on Friday, with 4 h 50 min in Seoul to Chicago (one ticket) and 2 h 35 min to New York (two tickets)." },
       entry: { evisa: 25, wait: "3 to 5 working days", portal: "https://evisa.gov.vn/", form: "https://prearrival.immigration.gov.vn/",
@@ -758,11 +802,31 @@ window.TRIP = {
       "sh-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yNGoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
       "sh-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaMBIKMjAyNy0wNC0yNGoHCAESA1BWR2oHCAESA1NIQXIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
       "pvg-sgn": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTIwagcIARIDUFZHagcIARIDU0hBcgcIARIDU0dOQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
-      "sgn-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yNGoHCAESA1NHTnIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
-      "sgn-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yNGoHCAESA1NHTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
       "pvg-han": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTIwagcIARIDUFZHagcIARIDU0hBcgcIARIDSEFOQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
       "han-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yM2oHCAESA0hBTnIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
-      "han-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA0hBTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD"
+      "han-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA0hBTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sha-ckg": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTIwagcIARIDUFZHagcIARIDU0hBcgcIARIDQ0tHQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
+      "ckg-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yNGoHCAESA0NLR3IHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ckg-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yNGoHCAESA0NLR3IHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ckg-sha": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTIzagcIARIDQ0tHcgcIARIDUFZHcgcIARIDU0hBQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
+      "sh-chi-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yMmoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sh-chi-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sh-nyc-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaMBIKMjAyNy0wNC0yMmoHCAESA1BWR2oHCAESA1NIQXIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sh-nyc-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaMBIKMjAyNy0wNC0yM2oHCAESA1BWR2oHCAESA1NIQXIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ckg-chi-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yMmoHCAESA0NLR3IHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ckg-chi-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yM2oHCAESA0NLR3IHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ckg-nyc-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yMmoHCAESA0NLR3IHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "ckg-nyc-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA0NLR3IHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sgn-chi-21": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yMWoHCAESA1NHTnIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sgn-chi-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yMmoHCAESA1NHTnIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sgn-chi-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yM2oHCAESA1NHTnIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sgn-nyc-21": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yMWoHCAESA1NHTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sgn-nyc-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yMmoHCAESA1NHTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sgn-nyc-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA1NHTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sha-ckg-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTE4agcIARIDUFZHagcIARIDU0hBcgcIARIDQ0tHQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
+      "sha-ckg-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTE5agcIARIDUFZHagcIARIDU0hBcgcIARIDQ0tHQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
+      "pvg-sgn-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTE4agcIARIDUFZHagcIARIDU0hBcgcIARIDU0dOQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
+      "pvg-sgn-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTE5agcIARIDUFZHagcIARIDU0hBcgcIARIDU0dOQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD"
     }
   },
 
