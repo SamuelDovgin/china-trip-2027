@@ -708,6 +708,64 @@ window.TRIP = {
     }
   },
 
+  /* The two's flights home on the Flights page (#flights-two, js/flights.js). Of the two who stay longer, one flies
+     home to Chicago and one to New York; both fly out with the group on Friday 9 April (Korean Air 38 from O'Hare, or
+     Korean Air 82 from JFK to meet it in Seoul). Three ways home, cheapest first, with the flights we would book
+     first and the others in alt, as Google Flights showed them on 7 December 2026 with that flight out already
+     chosen [flights: "7 December 2026, last check"]. price is the whole ticket, out and home, one adult, economy,
+     taxes in; two: Google sells it as two tickets, the flight out and the flight home. Priced for the two ending
+     the trip in Shanghai (paths A, B and D); on path C they end in Beijing, which was not priced.
+     four: home with the four, on the four's ticket for the path (flightPlan.paths), $1,016 and $1,017 on every
+       path; New York joins the four's flight from Pudong to Seoul (read for paths B and D), and from Beijing
+       (path A) only the 6 December note in flightPlan.nycHome is known.
+     sh: two weeks, home from Shanghai: the two's ticket under Proposed flights.
+     vn: a few days in Vietnam at the end, home from Ho Chi Minh City. hop is the flight there, a ticket of its own,
+       on Tuesday 20 April, the last day the two could leave China on visa-free transit (entry_rules_and_timing.md).
+       entry: Vietnam's e-visa for a US passport, $25 for one entry, and the pre-arrival form at Tan Son Nhat
+       (addons_side_trips_stopovers.md, section 9; the fee is also in data/prices/addons_side_trips_stopovers.csv).
+     The prices are also in data/prices/live_prices.csv; link names the page in links. */
+  twoHome: {
+    checked: "7 December 2026",
+    four: {
+      chi: 1016, nyc: 1017,
+      chiLink: { bjrt: "ke-bj-18", oj18: "ke-oj-09-18", oj19: "ke-oj-09-19" },     // pages in flightOptions.links
+      nycLink: { oj18: "nyc-18", oj19: "nyc-19" },                                    // pages in links below
+      nycSh: { land: "10:00 AM", seoul: "4 h 20 min", alt: { leave: "4:20 PM", land: "11:00 PM", seoul: "1 h 45 min" } },
+      nycBj: "Korean Air's 4:50 PM flight from Beijing lands at JFK at 11 PM the same day."   // flightPlan.nycHome, 6 December
+    },
+    sh: {
+      chi: { price: 1066, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h 35 min", link: "sh-chi" },
+      nyc: { price: 1067, leave: "Sat 24 Apr, 4:20 PM", land: "Sat 24 Apr, 11:00 PM", seoul: "1 h 45 min", link: "sh-nyc" },
+      alt: ["To New York the 1:05 AM flight costs the same, so the two can leave together and part in Seoul: 4 h 20 min there, JFK at 10:00 AM. We would take the 4:20 PM flight, for the shorter wait and a last morning in Shanghai.",
+            "To Chicago, Korean Air's 4:20 PM flight waits 15 h 20 min in Seoul, for $21 more."]
+    },
+    vn: {
+      city: "Ho Chi Minh City", days: "three",
+      hop: { air: "Vietnam Airlines", price: 159, leave: "Tue 20 Apr, 3:10 PM", land: "Tue 20 Apr, 6:30 PM", time: "4 h 20 min", link: "pvg-sgn" },
+      chi: { price: 1182, two: true, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "3 h 20 min", link: "sgn-chi" },
+      nyc: { price: 1098, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 5 min", link: "sgn-nyc" },
+      alt: ["Both leave on the same flight and part in Seoul. The same flights a day later, at 11:45 PM on Saturday, land on Sunday morning for the same prices (3 h 40 min and 1 h 25 min in Seoul).",
+            "To Chicago one ticket costs $1,401, with a 15-hour wait in Seoul, so the two-ticket fare is the one to book; the change in Seoul is on the ticket home.",
+            "Other nonstops to Ho Chi Minh City that Tuesday: Vietjet at 2:15 AM ($140), China Eastern at 10:15 PM ($166), Juneyao Airlines at 9:05 PM ($191) and China Southern at 8:45 AM ($200)."],
+      hanoi: { chi: 1284, nyc: 1174, hop: 148,
+               note: "Air China flies nonstop from Pudong at 8:20 AM or 2:20 PM ($148), and Korean Air leaves Noi Bai at 11:30 PM on Friday, with 4 h 50 min in Seoul to Chicago (one ticket) and 2 h 35 min to New York (two tickets)." },
+      entry: { evisa: 25, wait: "3 to 5 working days", portal: "https://evisa.gov.vn/", form: "https://prearrival.immigration.gov.vn/",
+               embassy: "https://vn.usembassy.gov/change-to-entry-requirements-for-passengers-arriving-at-tan-son-nhat-international-airport-sgn/" }
+    },
+    links: {
+      "nyc-18": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaMBIKMjAyNy0wNC0xOGoHCAESA1BWR2oHCAESA1NIQXIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "nyc-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaMBIKMjAyNy0wNC0xOWoHCAESA1BWR2oHCAESA1NIQXIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sh-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yNGoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sh-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaMBIKMjAyNy0wNC0yNGoHCAESA1BWR2oHCAESA1NIQXIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "pvg-sgn": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTIwagcIARIDUFZHagcIARIDU0hBcgcIARIDU0dOQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
+      "sgn-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yNGoHCAESA1NHTnIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "sgn-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yNGoHCAESA1NHTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "pvg-han": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTIwagcIARIDUFZHagcIARIDU0hBcgcIARIDSEFOQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
+      "han-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yM2oHCAESA0hBTnIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+      "han-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA0hBTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD"
+    }
+  },
+
   scenarios: [
     { name: "Lean", note: "Value hotels and day budget and no guide; the other picks as suggested.", picks: { hotel: "value", guide: "none" } },
     { name: "Suggested", note: "Our pick at every step.", picks: {} },

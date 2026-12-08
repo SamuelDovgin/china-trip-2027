@@ -1012,10 +1012,11 @@
 <header class="view-head">
   <div class="eyebrow">Proposed schedule &middot; April 2027</div>
   <h1>Flights</h1>
-  <p>The flights we propose for the path picked on the <a href="#decide">Start page</a>, flight by flight in local time, then the tickets with their prices and every other option we priced. Checked on Google Flights on 6 and 7 December 2026. Prices change daily, so check again before booking.</p>
+  <p>The flights we propose for the path picked on the <a href="#decide">Start page</a>, flight by flight in local time, then the tickets with their prices, the ways home for the two who stay longer, and every other option we priced. Checked on Google Flights on 6 and 7 December 2026. Prices change daily, so check again before booking.</p>
   <nav class="chips r-toc" aria-label="Sections on this page">
     <a class="chip" href="#flights-schedule">Flight schedule</a>
     <a class="chip" href="#ready-flights">Proposed flights</a>
+    <a class="chip" href="#flights-two">The two&rsquo;s flights home</a>
     <a class="chip" href="#ready-compare">Compare flights</a>
   </nav>
 </header>
@@ -1047,7 +1048,17 @@
   </div>
 </section>
 
-<!-- ============ 3. COMPARE FLIGHTS (filled by js/flights.js from TRIP.flightOptions) ============ -->
+<!-- ============ 3. THE TWO'S FLIGHTS HOME (filled by js/flights.js from TRIP.twoHome and TRIP.flightPlan) ============ -->
+<section id="flights-two">
+  <div class="section-head">
+    <h2>The two&rsquo;s flights home</h2>
+    <p class="ft-lede"></p>
+  </div>
+  <div class="ft-cards"></div>
+  <div class="note ft-notes"><strong>Good to know</strong><ul class="r-list"></ul></div>
+</section>
+
+<!-- ============ 4. COMPARE FLIGHTS (filled by js/flights.js from TRIP.flightOptions) ============ -->
 <section id="ready-compare">
   <div class="section-head">
     <h2>Compare flights</h2>
