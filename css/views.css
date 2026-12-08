@@ -33,7 +33,7 @@
 /* the three levels of help share their rows, so price, notes and "What it buys" start level in all three */
 #gd-levels .grid.three > .panel { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0.7rem; }
 
-/* Hotel ranking on the city pages (#bj-hotels, #sh-hotels): a tier table and a where-to-book panel
+/* Hotel ranking on the Hotels page (#bj-hotels, #sh-hotels): a tier table and a where-to-book panel
    above the hotel cards. On phones js/tables.js turns the table into cards and the tier rows into headings. */
 .hotel-rank { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
 .hotel-rank > h3 { margin: 0; }

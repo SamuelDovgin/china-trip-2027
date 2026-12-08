@@ -154,7 +154,7 @@ window.TRIP = {
     {
       id: "hotel", title: "Comfort level", ask: "How much to spend on hotels and day-to-day?", by: "January 2027",
       why: "Hotels are the second-largest cost, and this level also sets the day budget for food, tickets and getting around, and the class of the train between cities.",
-      more: "#beijing", moreLabel: "Where to stay",
+      more: "#hotels", moreLabel: "Hotels",
       options: [
         { id: "value", title: "Good value", short: "Good value",
           mainlandNote: "About $100 a twin room a night in Beijing and $105 in Shanghai, with $50 a day each for food, tickets and transport. The estimate uses second-class train seats.",

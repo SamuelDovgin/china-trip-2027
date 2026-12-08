@@ -7,7 +7,7 @@
   if (!icon) return;
   var VIEW = {
     start: ["compass", "Start here"], beijing: ["gate", "Beijing"], guide: ["steering", "Guide and driver"],
-    flights: ["plane", "Flights"], ready: ["passport", "Getting ready"], shanghai: ["tower", "Shanghai"], hongkong: ["sail", "Hong Kong"],
+    flights: ["plane", "Flights"], ready: ["passport", "Getting ready"], shanghai: ["tower", "Shanghai"], hotels: ["bed", "Hotels"], hongkong: ["sail", "Hong Kong"],
     plan: ["calendar", "Plan the days"], budget: ["wallet", "Budget"], sources: ["book", "Sources"], brief: ["doc", "One-page brief"],
     settings: ["settings", "Settings"]
   };

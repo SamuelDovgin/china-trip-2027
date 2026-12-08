@@ -1,0 +1,42 @@
+/* Hotels view (#hotels): the plan cards, the cost table, the points and booking panels, and the hotel lists moved
+   here from the city pages. The ranking tables use css/views.css; the hotel cards use css/magazine.css. */
+#hotels .panel, #hotels .note { overflow-wrap: anywhere; }
+#hotels .panel ul, #hotels ul.ht-gaps { display: grid; gap: 0.4rem; margin: 0; padding-left: 1.15rem; }
+#hotels .panel li, #hotels ul.ht-gaps li { margin: 0; }
+#hotels ul.ht-gaps { max-width: 80ch; }
+#hotels .panel > .srcs { margin-top: 0.1rem; }
+#hotels .scroll-x + .srcs, #hotels .scroll-x + p.small { margin-top: 0.6rem; }
+#hotels .ht-sub { display: grid; gap: 0.7rem; margin-top: 1.6rem; }
+#hotels .ht-sub > p:not(.srcs):not(.small) { max-width: 76ch; }
+#hotels .ht-sub > h4 { margin: 0.5rem 0 0; font-size: var(--step-0); }
+#hotels .ht-lede { color: var(--muted); font-size: var(--step--1); }
+#hotels .section-head > .note { margin-top: 0.4rem; }
+#hotels .grid.ht-two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+
+/* the plan: one card per stay, the hotel's city colour along the top */
+#hotels .ht-plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.85rem; }
+#hotels .ht-card { gap: 0.55rem; padding: 0.9rem 1rem; align-content: start; border-top: 4px solid var(--city, var(--seal)); }
+#hotels .ht-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+#hotels .ht-who { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
+#hotels .ht-when { margin-top: 0.15rem; font-size: var(--step--1); color: var(--muted); }
+#hotels .ht-price { flex: none; text-align: right; line-height: 1.1; }
+#hotels .ht-price b { display: block; font-family: var(--font-display); font-size: var(--step-2); font-variant-numeric: tabular-nums; color: var(--city-on-white, var(--seal)); }
+#hotels .ht-price span { font-size: 0.72rem; color: var(--muted); }
+#hotels .ht-rows { display: grid; gap: 0.45rem; margin: 0; padding: 0.55rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#hotels .ht-rows > div { display: grid; grid-template-columns: 4.9rem 1fr; gap: 0.5rem; font-size: var(--step--1); line-height: 1.45; }
+#hotels .ht-rows dt { padding-top: 0.12rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+#hotels .ht-rows dd { margin: 0; }
+#hotels .ht-card > p { margin: 0; font-size: var(--step--1); color: var(--muted); }
+
+/* what it costs: the total row */
+#hotels .ht-cost td.n .small { display: block; }
+#hotels .ht-cost tr.ht-total td { font-weight: 700; border-top: 2px solid var(--ink); }
+
+/* the price levels behind the budget (moved from the Shanghai page) */
+#hotels .ht-figure { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+#hotels .ht-figure small { font-family: var(--font-body); font-size: var(--step--1); font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
+/* what a point is worth: short rows, the pill then the note */
+#hotels .ht-worth td { vertical-align: middle; }
+#hotels .ht-worth .cpp { margin-right: 0.3rem; }
+#hotels .ht-where { margin-top: 1rem; margin-bottom: 0; }

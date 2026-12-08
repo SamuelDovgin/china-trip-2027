@@ -74,7 +74,7 @@
        dl.facts[data-stay-city=key]   its dd[data-stay] rows: who, nights, move, rooms (rooms may carry data-rate)
        [data-stay-eyebrow=key]        the start of the page's eyebrow line
        [data-stay-when=key]           a sentence on when the group is in the city
-       [data-stay-dates="key win"]    the days in the city in one date window (mar, apr, may)
+       [data-stay-dates="key win"]    the days in the city in one date window (mar, apr, may, or pick: the picked one)
        [data-path-only="A B"]         shown on those paths only; [data-path-id] gets the picked path's letter
      Night 0 is the Saturday the group lands; each leg of a path says how many nights a city gets. */
   var WEEKDAY = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
@@ -179,7 +179,7 @@
       el.textContent = (CITY_NAME[key] || key) + " is not on path " + p.id + "." + (alt ? " The dates below are path " + alt.id + "'s: " + whenText(stayIn(alt, key)).replace(/^\w/, function (c) { return c.toLowerCase(); }) : "");
     });
     each("[data-stay-dates]", function (el) {
-      var arg = el.getAttribute("data-stay-dates").split(" "), land = landOf(arg[1]);
+      var arg = el.getAttribute("data-stay-dates").split(" "), land = landOf(arg[1] === "pick" ? state.dates : arg[1]);
       var st = stayIn(p, arg[0]) || T.paths.map(function (x) { return stayIn(x, arg[0]); }).filter(Boolean)[0];
       if (st && land) el.textContent = datesText(st, land);
     });
