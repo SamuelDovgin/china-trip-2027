@@ -68,6 +68,11 @@
     plane: '<path d="M21 15.5l-8-4.2V5.2a1.5 1.5 0 0 0-3 0v6.1l-8 4.2v2.1l8-2.3v4.2l-2 1.5v1.6l3.5-1 3.5 1v-1.6L13 19.5v-4.2l8 2.3z"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
     phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+    /* the Apps view: data, chat, translation and scan-to-pay */
+    wifi: '<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.6a9.2 9.2 0 0 1 12.4 0"/><path d="M9.1 16.1a4.4 4.4 0 0 1 5.8 0"/><path d="M12 19.6v.01" stroke-width="2.6"/>',
+    chat: '<path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M7.5 9h9M7.5 12.5h6"/>',
+    translate: '<path d="M3.5 5.5h9"/><path d="M8 3.5v2"/><path d="M10.5 5.5c-.6 3.6-3 6.4-6.5 8"/><path d="M5.8 8.8c1.3 1.9 3 3.4 5 4.4"/><path d="M12.5 20.5l4.2-9.5 4.3 9.5"/><path d="M14 17.2h5.4"/>',
+    qr: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1.5M20.5 14v1.5"/>',
     people: '<circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.2 14.4a4.8 4.8 0 0 1 6.3 4.6"/>',
     route: '<circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/>',
     dot: '<circle cx="12" cy="12" r="3"/>',
