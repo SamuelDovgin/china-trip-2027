@@ -51,3 +51,7 @@
 #hotels .ht-worth td { vertical-align: middle; }
 #hotels .ht-worth .cpp { margin-right: 0.3rem; }
 #hotels .ht-where { margin-top: 1rem; margin-bottom: 0; }
+
+/* location tier under a hotel's name, and options the IHG credits and Hyatt points can't pay for (9 Dec 2026) */
+#hotels .loc-tier { display: block; margin-top: 0.3rem; }
+#hotels .unlikely { opacity: 0.5; }
