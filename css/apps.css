@@ -4,7 +4,8 @@
 
 /* one colour per need, taken from the site's card-type colours */
 #apps { --a-pay: var(--jade); --a-online: var(--link); --a-maps: var(--t-hotel); --a-ride: var(--t-do);
-  --a-train: var(--t-classic); --a-words: var(--t-night); --a-food: var(--t-eat); --a-find: var(--t-event); --a-chat: var(--jade); --a-other: var(--muted); }
+  --a-train: var(--t-classic); --a-words: var(--t-night); --a-food: var(--t-eat); --a-find: var(--t-event); --a-chat: var(--jade);
+  --a-stay: var(--t-wander); --a-home: var(--t-trip); --a-other: var(--muted); }
 
 /* the "on this page" pills, as on Getting ready */
 #apps .a-toc { margin-top: 0.2rem; gap: 0.4rem; }
@@ -85,6 +86,7 @@
 #apps .tbl .a-no { color: var(--seal); font-weight: 600; }
 #apps .tbl .a-mid { color: var(--amber); font-weight: 600; }
 #apps .tbl tr.is-pick td:first-child { box-shadow: inset 3px 0 0 var(--seal); }
+#apps .kv { grid-template-columns: minmax(6rem, 34%) 1fr; }
 #apps .kv dt, #apps .kv dd { overflow-wrap: anywhere; }
 
 /* ---------- what people recommend: one bar per app, out of the sources read ---------- */
@@ -102,6 +104,10 @@
 #apps .a-tally .a-n { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 #apps .a-tally .a-n b { color: var(--ink); }
 #apps .a-tally details > div { padding: 0.3rem 0.5rem 0.6rem; font-size: var(--step--1); color: var(--muted); }
+#apps .a-tally details > div { display: block; }
+#apps .a-tally details > div b { display: inline; color: var(--ink); }
+#apps .a-tally .a-by { display: block; margin-top: 0.2rem; }
+#apps .a-note { margin: 0.8rem 0 0; font-size: var(--step--1); color: var(--muted); }
 
 @media (max-width: 640px) {
   #apps .a-when { grid-template-columns: 1fr; gap: 0.6rem; }
@@ -109,7 +115,6 @@
   #apps .a-progress .a-meter { grid-column: 1 / -1; grid-row: 2; }
   #apps .a-tally summary { grid-template-columns: minmax(0, 1fr) auto; }
   #apps .a-tally .a-bar { grid-column: 1 / -1; grid-row: 2; }
-  #apps .kv { grid-template-columns: minmax(6rem, 34%) 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { #apps .a-meter i, #apps .app { transition: none; } }
 @media print { #apps .a-progress, #apps .app-done { display: none !important; } }

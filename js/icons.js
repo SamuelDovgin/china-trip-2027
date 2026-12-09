@@ -96,10 +96,11 @@
       ' focusable="false"><use href="#ic-' + n + '"/></svg>';
   };
   window.TripIcon.names = Object.keys(I);
-  /* Fill every empty element that carries data-icon="name" (used in the page's own HTML). */
+  /* Fill every empty element that carries data-icon="name" (used in the page's own HTML). A heading or link
+     with text keeps its text: there data-icon only names the icon that wayfinding.js puts in front of it. */
   function paint(scope) {
     Array.prototype.forEach.call((scope || document).querySelectorAll("[data-icon]"), function (el) {
-      if (!el.firstElementChild) el.innerHTML = window.TripIcon(el.getAttribute("data-icon"));
+      if (!el.firstElementChild && !el.textContent.trim()) el.innerHTML = window.TripIcon(el.getAttribute("data-icon"));
     });
   }
   window.TripIcon.paint = paint;
