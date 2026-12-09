@@ -62,8 +62,9 @@
   }
 
   /* One group's ticket: the flight out, the flight home we propose, and any other flight home on the same ticket;
-     extra is more paragraphs (the two's other days home and Chongqing). */
-  function card(who, key, extra) {
+     extra is more paragraphs (the two's other days home and Chongqing); out: they check out at noon on the day of a
+     late flight home and keep no room for its evening (dayOut in T.cost.nights). */
+  function card(who, key, extra, out) {
     var t = F.tickets[key], o = F.out[t.into], h = t.home[0];
     var other = t.home.slice(1).map(function (x) {
       return (x.price === h.price ? "At the same price: " : "For " + usd(x.price) + ": ") + "the " + time(x.leave) + " flight on " +
@@ -78,8 +79,10 @@
       leg("Out", o.leave, "O&rsquo;Hare", o.land, AIR[t.into].en + zh(AIR[t.into].zh), "Korean Air, " + o.seoul + " change in Seoul") +
       leg("Home", h.leave, AIR[t.from].en + zh(AIR[t.from].zh), h.land, "O&rsquo;Hare", "Korean Air, " + h.seoul + " change in Seoul") +
       "</div>" +
-      "<p class=\"fp-tip\"><b>" + time(h.leave) + " is late on " + h.night + " night.</b> Leave the hotel by about 10 PM, and keep " +
-      h.night + " night&rsquo;s room so there is somewhere to rest until then.</p>" +
+      "<p class=\"fp-tip\"><b>" + time(h.leave) + " is late on " + h.night + " night.</b> " + (out ?
+        "Check out at 12:00 on " + h.night + " and leave the bags at the hotel desk for the day; collect them and leave for the airport by about 10 PM. No room is booked for " +
+        h.night + " night." :
+        "Leave the hotel by about 10 PM, and keep " + h.night + " night&rsquo;s room so there is somewhere to rest until then.") + "</p>" +
       (other ? "<p class=\"fp-alt\">" + other + "</p>" : "") + (extra || "") +
       "<p class=\"fp-links\">" + link(F.links[key].url, "Live search on Google Flights") + " <span aria-hidden=\"true\">&middot;</span> " +
       link("https://www.koreanair.com/", "Korean Air") + "</p>" +
@@ -138,7 +141,8 @@
       "<a href=\"#flights-two\">The two&rsquo;s flights home</a>." +
       (T.flightOptions ? " Other airlines and days, priced on " + esc(T.flightOptions.checked) + ", are under <a href=\"#ready-compare\">Compare flights</a> below." : "") +
       (s.dates && s.dates !== "apr" ? " <span class=\"chip warn\">Mid-April fares</span> The dates picked on the Start page were not checked." : "");
-    cards.innerHTML = card("four", p.four) + card("two", p.two, twoMore(two, id));
+    var nt = T.cost && T.cost.nights[id];
+    cards.innerHTML = card("four", p.four, "", nt && nt.short.dayOut) + card("two", p.two, twoMore(two, id), nt && nt.long.dayOut);
     nyc.innerHTML = "<b>From New York:</b> the same Korean Air tickets from JFK started at " + usd(four.nyc) + " for the four and " +
       usd(two.nyc) + " for the two. Take the 1:20 PM Friday flight: it joins the group&rsquo;s flight in Seoul and lands with them. " +
       "Times home were not checked from New York, so the price with the 1 AM flight may be a little higher. " +

@@ -62,16 +62,17 @@ window.TRIP = {
     },
     {
       id: "D", line: "l5", name: "Both cities in eight nights", pick: true, tag: "Tight",
-      blurb: "Four nights in Beijing, then the train to Shanghai for four more, all inside the same Friday-to-Sunday dates; the two stay on in Shanghai for ten nights.",
+      blurb: "Four nights in Beijing, then the train to Shanghai for four more. The four check out on Sunday, have the day in the city and fly home late that night, landing in Chicago on Monday morning; the two stay on in Shanghai for ten nights.",
       short: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 4 }],
       long: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 10 }],
       pros: [
-        "Both cities without an extra day off.",
+        "Both cities, with four full days in Shanghai: the last is the Sunday, after checking out at noon, so it needs no hotel night.",
         "Beijing's three big days still fit: the Temple of Heaven, the Great Wall on Monday and the Forbidden City on Tuesday."
       ],
       cons: [
         "Only three full days in Beijing after a late Saturday arrival, with no slack if wind or rain spoils one.",
         "A packing day and a 4.5-hour train in the middle of a short trip.",
+        "The four take Monday off as well as Friday: their flight leaves Pudong at 1:05 AM on Monday and lands at O'Hare at 9:40 AM.",
         "Ten nights in Shanghai is a long second week for the two."
       ]
     },
@@ -101,11 +102,11 @@ window.TRIP = {
       why: "The window sets the fares, the weather and the crowds, and when visas can be filed, since applications open 90 days before arrival.",
       more: "#ready", moreLabel: "Season and holidays",
       options: [
-        { id: "mar", land: "2027-03-20", title: "Late March: 19 to 28 March", short: "Late March",
+        { id: "mar", land: "2027-03-20", title: "Late March: 19 to 29 March", short: "Late March",
           note: "Low crowds and Shanghai's cherry blossom, but highs of 13°C (55°F) in Beijing, a high dust risk and Two Sessions dates still unknown. Chicago fares are $168 more each for a similar connection, and hotels about 10% less. Visa applications open about 20 December, before the $140 fee's stated end. On path E the Hong Kong week meets Art Basel (23 to 27 March) and Easter (26 to 29 March)." },
-        { id: "apr", land: "2027-04-10", title: "Mid-April: 9 to 18 April", short: "Mid-April, 9 to 18 April", rec: true,
+        { id: "apr", land: "2027-04-10", title: "Mid-April: 9 to 19 April", short: "Mid-April, 9 to 19 April", rec: true,
           note: "Highs of 21°C (70°F) in both cities, but catkin fluff and dust in Beijing, and the Shanghai Formula 1 weekend ends on 18 April, so book early if your stay overlaps. Our pick: Chicago seats cost $121 less than in mid-May for the same connection, and mild days suit a midday sight and an afternoon on foot. On path E, Hong Kong is warmer (highs of 26°C, 78°F) and the Hong Kong Sevens rugby fills the city on 9 to 11 April." },
-        { id: "may", land: "2027-05-08", title: "Mid-May: 7 to 16 May", short: "Mid-May",
+        { id: "may", land: "2027-05-08", title: "Mid-May: 7 to 17 May", short: "Mid-May",
           note: "The warmest, with highs of 27°C (81°F), past the Labour Day 劳动节 crowds and the catkin peak, with no events in Shanghai. Chicago fares are $121 more each for the same connection (the same price only with a 15-hour layover), and Saturday 8 May is a working day in China. On path E, Hong Kong is hot and wet by May (highs of 29°C, 84°F, and nearly twice April's rain), though its hotels are 13% cheaper and the fare from Chicago only $39 more." }
       ]
     },
@@ -121,7 +122,7 @@ window.TRIP = {
         { id: "C", title: "C: Shanghai for the four", short: "C: Shanghai for the four",
           note: "Eight nights in Shanghai, the easier city with the most shopping; the two go on to Beijing for six. The four miss the Great Wall and the Forbidden City, and the two end in the harder city." },
         { id: "D", title: "D: Both cities in eight nights", short: "D: both cities in eight nights", rec: true,
-          note: "Beijing four nights and Shanghai four inside the same eight nights; the two stay on in Shanghai. Both cities with no extra day off, but only three full Beijing days and a train day in the middle." },
+          note: "Beijing four nights and Shanghai four; the four check out on Sunday, have the day in Shanghai and fly home at 1:05 AM on Monday, landing that morning, so they take Monday off as well as Friday. The two stay on in Shanghai. Four full Shanghai days, but only three in Beijing and a train day in the middle." },
         { id: "E", title: "E: Hong Kong together, Beijing for two", short: "E: Hong Kong first",
           note: "Seven nights in Hong Kong 香港 for all six; the four fly home from there and the two take the fast train to Beijing 北京 for seven more. The four need no visa and stay in the easiest city for English and cards, but never see the mainland. With the other picks as suggested the group pays about $750 more than A: the four about the same (their dearer flight is offset by no visa and a night fewer), the two about $550 more." }
       ]
@@ -196,11 +197,16 @@ window.TRIP = {
 
   cost: {
     fx: 6.662,                                          // yuan per US dollar, X-Rates 2 Dec 2026 [stay]
+    /* Hotel nights per path. dayOut: a day in the last city after the last night, checking out at 12:00 and flying
+       home late that night with no room booked for it. Path D's four have one since 8 December 2026: out of the hotel
+       on Sunday 18 April, home at 1:05 AM on Monday 19 [flights: "8 December 2026: the four fly home on Monday"]. It
+       counts for day money and for the four's ticket home (openjawNine below), not for hotels; the other paths keep
+       the room until a late flight, so their last night is a hotel night. */
     nights: {
       A: { short: { bj: 8, sh: 0 }, long: { bj: 8, sh: 6 } },
       B: { short: { bj: 5, sh: 4 }, long: { bj: 5, sh: 9 } },
       C: { short: { bj: 0, sh: 8 }, long: { bj: 6, sh: 8 } },
-      D: { short: { bj: 4, sh: 4 }, long: { bj: 4, sh: 10 } },
+      D: { short: { bj: 4, sh: 4, dayOut: 1 }, long: { bj: 4, sh: 10 } },
       E: { short: { hk: 7 }, long: { hk: 7, bj: 7 } }
     },
     flights: {
@@ -209,8 +215,9 @@ window.TRIP = {
          6 December 2026 with the flight home that lands the same day (it leaves around 1 AM): change both together.
          Business is from 2 December: the cheapest fare with a connection under about 5 hours.
          beijing and shanghai: 9-18 April. openjaw: into Beijing 9 April, home from Shanghai 24 April (the two).
-         openjawShort: the four's open jaw home on 18 April, after eight nights (path D). openjawNine: home on
-         19 April, after nine nights (path B). Where a cabin has neither, the open jaw stands in.
+         openjawShort: the four's open jaw home on Sunday 18 April, late on the Saturday night (path D until
+         8 December 2026). openjawNine: home on Monday 19 April, late on the Sunday night (paths B and D). Where a
+         cabin has neither, the open jaw stands in.
          Path C's two fly into Shanghai and home from Beijing. From Chicago that ticket cost the same as the open
          jaw in economy and premium economy on 6 December, so the open jaw stands in.
          hongkong: round trip 9-16 April (path E, the four). hkbj: into Hong Kong 9 April, home from Beijing 24 April
@@ -487,7 +494,7 @@ window.TRIP = {
                 { price: 1066, leave: "Sat 24 Apr, 1:30 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h" }],
               nyc: 1017, premium: 2409, premiumNyc: { price: 2590, how: "China Airlines via Taipei 台北, 2 h 50 min change" } }
     },
-    paths: { A: { four: "bjrt", two: "oj24" }, B: { four: "oj19", two: "oj24" }, C: { four: "shrt", two: "roj24" }, D: { four: "oj18", two: "oj24" } },
+    paths: { A: { four: "bjrt", two: "oj24" }, B: { four: "oj19", two: "oj24" }, C: { four: "shrt", two: "roj24" }, D: { four: "oj19", two: "oj24" } },
     /* Korean Air's extra-legroom seat, per flight in economy; flights from Seoul are charged in won.
        KRW per USD from X-Rates, 6 December 2026. */
     legroom: { long: 150, longKrw: 150000, short: 30, shortKrw: 30000, krwPerUsd: 1317.23,
@@ -722,11 +729,12 @@ window.TRIP = {
        (path A) only the 6 December note in flightPlan.nycHome is known.
      homes (in sh, ckg and vn): the flights home by the day they land, Thursday 22 to Saturday 24 April; chi and nyc
        leave on the same flight. other: other times that day, each for one of the two (who), with what sets it apart
-       and how it goes. The card takes the day four nights after the four's flight home (Thursday on paths A and D, Friday
-       on path B) and lists the other days below it; tag marks Saturday in sh, the two weeks the budget still counts
+       and how it goes. The card takes the day four nights after the four's flight home (Thursday on path A, Friday
+       on paths B and D) and lists the other days below it; tag marks Saturday in sh, the two weeks the budget still counts
        (cost.nights, cost.flights.openjaw) and the two's ticket under Proposed flights.
      hops (in ckg and vn): the flight there by day, a ticket of its own, taken the day of the four's flight home
-       (Sunday 18 April on path D, Monday 19 on path B), after a last night in Shanghai; other: other flights that day;
+       (Monday 19 April on paths B and D; Sunday 18 was path D's until its four's flight moved on 8 December 2026),
+       after a last night in Shanghai; other: other flights that day;
        also: the other nonstops that day. Tuesday 20 April was the flight there in the two-weeks plan of 7 December.
      ckg: Chongqing. Spring Airlines is a low-cost airline and its cheapest fare has no checked bag
        (addons_side_trips_stopovers.md, section 10). full: the full-service nonstops from Shanghai. back: the flight
@@ -882,7 +890,7 @@ window.TRIP = {
 
   brief: {
     title: "China, spring 2027: what we need to decide",
-    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and two stay on. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, and a guide for the Great Wall and Forbidden City days.",
+    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning, and two stay on. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, and a guide for the Great Wall and Forbidden City days.",
     timeline: [
       { when: "Mid-December", what: "Settle dates, trip shape, cabin and visas, then book flights; six economy seats held one price on 2 December." },
       { when: "Late December", what: "Check the visa fee notices: $140 is confirmed only to 31 December 2026, and we budget $185." },
@@ -890,7 +898,7 @@ window.TRIP = {
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
       { when: "January", what: "Book hotels (most cancel free), including Shanghai; ask guide companies to quote for six." },
       { when: "Late March", what: "Book the Great Wall van or guide (deposit about two weeks ahead); Mutianyu tickets open 15 to 30 days ahead." },
-      { when: "From 3 April", what: "Train tickets to Shanghai go on sale; Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
+      { when: "From 30 March", what: "Train tickets to Shanghai go on sale; Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
       { when: "Before flying", what: "Set up Alipay and WeChat Pay with a US card, an eSIM and DiDi on three phones; fill in the arrival card online (free)." }
     ],
     open: [

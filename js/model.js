@@ -53,12 +53,13 @@
 
   /* One traveler's fare from one origin: the cabin's fare for the route, the change for the chosen dates
      from that origin, and the extra that a routing qualifying for visa-free transit costs.
-     The four's open jaw comes home on the 18th after eight nights (openjawShort) or on the 19th after nine
-     (openjawNine); a cabin without those fares uses the two's open jaw. */
+     The four's open jaw comes home on Sunday the 18th after eight days (openjawShort) or on Monday the 19th
+     after nine (openjawNine), counting their hotel nights and any day out after the last one (dayOut in
+     T.cost.nights); a cabin without those fares uses the two's open jaw. */
   function fare(origin, s, route, type, premium) {
     var F = T.cost.flights, f = F[origin][s.cabin], base = f[route];
     if (route === "openjaw" && type === "short") {
-      var n = nights(T.cost.nights[s.path].short), k = n.bj + n.sh > 8 ? "openjawNine" : "openjawShort";
+      var P = T.cost.nights[s.path].short, n = nights(P), k = n.bj + n.sh + (P.dayOut || 0) > 8 ? "openjawNine" : "openjawShort";
       if (f[k] != null) base = f[k];
     }
     return base + dateAdj(origin, s, route) + (premium ? F.transitPremium[origin] : 0);
@@ -93,6 +94,7 @@
     var P = C.nights[s.path];
     var n = nights(P[type]);
     var bj = n.bj, sh = n.sh, hk = n.hk, total_nights = bj + sh + hk;
+    var out = P[type].dayOut || 0;          // a last day after checking out, flying home that night: day money, no hotel night
     var both = bj > 0 && sh > 0;
     var E = entryFor(s, type);
     var lines = {};
@@ -132,10 +134,11 @@
 
     /* Day money: Hong Kong has its own rate (dailyHk) when given; Beijing and Shanghai share one. */
     var dayHk = C.dailyHk ? C.dailyHk[s.hotel] : C.daily[s.hotel];
-    lines.daily = (bj + sh) * C.daily[s.hotel] + hk * dayHk;
-    how.daily = hk ? [hk + " days in Hong Kong at " + usd(dayHk), bj + sh ? (bj + sh) + " on the mainland at " + usd(C.daily[s.hotel]) : ""]
+    lines.daily = (bj + sh + out) * C.daily[s.hotel] + hk * dayHk;
+    how.daily = hk ? [hk + " days in Hong Kong at " + usd(dayHk), bj + sh + out ? (bj + sh + out) + " on the mainland at " + usd(C.daily[s.hotel]) : ""]
       .filter(Boolean).join(" and ") + " (" + TIER[s.hotel] + ") for food, sights and getting around."
-      : total_nights + " days at " + usd(C.daily[s.hotel]) + " (" + TIER[s.hotel] + ") for food, sights, the subway and taxis.";
+      : (total_nights + out) + " days at " + usd(C.daily[s.hotel]) + " (" + TIER[s.hotel] + ") for food, sights, the subway and taxis" +
+        (out ? ", the last after checking out on the day of the flight home" : "") + ".";
 
     var g = C.guide[s.guide];
     var Ps = nights(P.short), Pl = nights(P.long);              // a city a path skips counts as 0 nights

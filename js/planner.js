@@ -59,9 +59,11 @@
   var CITY_OF = { "Beijing": "beijing", "Shanghai": "shanghai", "Hong Kong": "hong_kong" };
   function pathLegs(p) {
     var four = p.short.filter(function (l) { return !l.move; });
+    /* dayOut (T.cost.nights): the four's last day, after their last night, before a flight home that night. */
+    var out = (((T.cost && T.cost.nights[p.id]) || {}).short || {}).dayOut || 0;
     return p.long.filter(function (l) { return !l.move; }).map(function (l, i) {
-      var f = four[i] && four[i].city === l.city ? four[i] : null;
-      return [CITY_OF[l.city], l.nights, !f ? "The two who stay" : f.nights === l.nights ? "All six" : "All six for " + f.nights + " days, then the two"];
+      var f = four[i] && four[i].city === l.city ? four[i] : null, days = f ? f.nights + (i === four.length - 1 ? out : 0) : 0;
+      return [CITY_OF[l.city], l.nights, !f ? "The two who stay" : days >= l.nights ? "All six" : "All six for " + days + " days, then the two"];
     });
   }
   var ROUTES = (T.paths || []).map(function (p) { return { id: p.id, label: p.id + ": " + p.name, legs: pathLegs(p) }; }).concat([

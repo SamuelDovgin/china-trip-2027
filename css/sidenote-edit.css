@@ -1,0 +1,59 @@
+/* Side note on the Hotels tab, not part of the China trip: Edit weekends in Chicago and New York.
+   Drawn by js/sidenote-edit.js from js/edit-weekends.js (tools/edit_weekends/build.py). */
+.ew-trigger { margin: 2.4rem 0 0.4rem; padding-top: 0.8rem; border-top: 1px dashed var(--line); text-align: right; }
+.ew-open { font: 500 0.75rem/1.3 var(--font-body); color: var(--muted); background: none; border: 0; padding: 0.2rem 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.ew-open:hover, .ew-open:focus-visible { color: var(--ink); }
+
+.ew-dlg { border: 0; padding: 0; border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-3); width: min(1060px, calc(100vw - 24px)); max-width: calc(100vw - 12px); max-height: min(92vh, 1000px); overflow: auto; overscroll-behavior: contain; }
+.ew-dlg::backdrop { background: rgba(14, 12, 10, 0.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.ew-head { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 0.95rem 1.2rem 0.75rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ew-kicker { margin: 0 0 0.15rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ew-head h2 { margin: 0; font-size: clamp(1.25rem, 1.05rem + 1vw, 1.7rem); }
+.ew-x { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 400 1.35rem/1 var(--font-body); cursor: pointer; }
+.ew-x:hover { background: var(--wash); }
+.ew-body { display: grid; gap: 1.25rem; padding: 0.9rem 1.2rem 1.3rem; }
+.ew-lead { margin: 0; max-width: 78ch; font-size: var(--step--1); color: var(--muted); }
+.ew-lead strong { color: var(--ink); font-weight: 600; }
+
+.ew-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; }
+.ew-seg { display: inline-flex; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--wash); }
+.ew-seg button { padding: 0.42rem 0.8rem; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 var(--step--1)/1 var(--font-body); cursor: pointer; white-space: nowrap; }
+.ew-seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
+.ew-bar .ew-note { font-size: 0.74rem; color: var(--muted); }
+
+.ew-picks { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.ew-pick { display: grid; gap: 0.25rem; padding: 0.75rem 0.85rem; border-radius: 14px; background: var(--wash); }
+.ew-pick .ew-tag { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--jade); }
+.ew-pick b { font-size: var(--step-0); }
+.ew-pick .ew-num { font-size: var(--step-1); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ew-pick p { margin: 0; font-size: var(--step--1); line-height: 1.45; color: var(--muted); }
+
+.ew-sec { display: grid; gap: 0.45rem; }
+.ew-sec h3 { margin: 0; font-size: var(--step-1); }
+.ew-sec > p { margin: 0; max-width: 78ch; font-size: var(--step--1); color: var(--muted); }
+.ew-sec .scroll-x { max-width: 100%; }
+.ew-tbl td, .ew-tbl th { padding: 0.45rem 0.6rem; font-size: var(--step--1); }
+.ew-tbl td .small { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.72rem; }
+.ew-tbl td.ew-pay { font-weight: 700; }
+.ew-tbl tr.ew-best td { background: color-mix(in srgb, var(--jade) 9%, var(--surface)); }
+.ew-more { justify-self: start; }
+
+.ew-grid { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.ew-grid th, .ew-grid td { padding: 0.28rem 0.38rem; border-bottom: 1px solid var(--line); font-size: 0.72rem; white-space: nowrap; text-align: right; }
+.ew-grid thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); color: var(--muted); font-weight: 600; text-transform: none; letter-spacing: 0; vertical-align: bottom; }
+.ew-grid thead th span { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ew-grid .ew-h { position: sticky; left: 0; z-index: 1; min-width: 11.5rem; max-width: 15rem; white-space: normal; text-align: left; background: var(--surface); font-size: 0.74rem; font-weight: 600; box-shadow: 1px 0 0 var(--line); }
+.ew-grid thead .ew-h { z-index: 3; }
+.ew-grid td.ew-na { color: var(--muted); opacity: 0.6; }
+.ew-grid td.ew-low { outline: 2px solid var(--jade); outline-offset: -2px; font-weight: 700; }
+.ew-key { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.72rem; color: var(--muted); }
+.ew-key i { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.3rem; vertical-align: -0.15rem; border-radius: 3px; }
+
+.ew-facts { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.1rem; max-width: 80ch; font-size: var(--step--1); }
+.ew-foot { margin: 0; font-size: 0.72rem; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .ew-head, .ew-body { padding-left: 0.85rem; padding-right: 0.85rem; }
+  .ew-dlg { width: calc(100vw - 12px); max-height: 94vh; border-radius: 16px; }
+  .ew-grid .ew-h { min-width: 8.5rem; }
+}
