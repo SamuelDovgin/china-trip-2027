@@ -21,6 +21,13 @@ section[data-going-sec][hidden] + section { margin-top: 0; }
 .going-facts dt .ic { width: 0.95rem; height: 0.95rem; color: var(--type); }
 .going-facts dd { margin: 0.1rem 0 0; font-size: var(--step--1); font-weight: 600; line-height: 1.4; }
 .going-facts dd small { display: block; font-weight: 400; color: var(--muted); }
+.going-sched { display: grid; gap: 0.3rem; padding: 0.65rem 0.75rem; border: 1px solid color-mix(in srgb, var(--type) 28%, var(--line)); border-radius: 12px; }
+.going-sched h4 { display: flex; gap: 0.4rem; align-items: center; font-size: var(--step--1); font-weight: 800; }
+.going-sched ol { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.going-sched li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.5rem; margin: 0; font-size: var(--step--1); line-height: 1.4; }
+.going-time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.going-sched li.is-key .going-time { color: var(--seal); }
+.going-sched li.is-key span:last-child { font-weight: 700; }
 .going-say { display: grid; gap: 0.35rem; }
 .going-say h4 { display: flex; gap: 0.4rem; align-items: center; font-size: var(--step--1); font-weight: 800; }
 .going-say p { font-size: var(--step--1); line-height: 1.5; }
@@ -48,21 +55,28 @@ section[data-going-sec][hidden] + section { margin-top: 0; }
 
 /* ---------- flags ---------- */
 .mag-flag.is-going { background: var(--seal); color: var(--seal-ink); }
-.pl-kicker > .pl-top.is-going { background: color-mix(in srgb, var(--seal) 14%, var(--surface)); color: var(--seal); }
+.pl-kicker > span.pl-top.is-going { background: color-mix(in srgb, var(--seal) 14%, var(--surface)); color: var(--seal); }
 
 /* ---------- the detail view ---------- */
 .pl-going-band { display: grid; gap: 0.35rem; padding: 0.7rem 0.85rem; border-left: 4px solid var(--seal); border-radius: 12px; background: color-mix(in srgb, var(--seal) 9%, var(--surface)); }
 .pl-going-band p { font-size: var(--step--1); line-height: 1.5; }
 .pl-going-band p:first-child { display: flex; gap: 0.4rem; align-items: flex-start; }
 .pl-going-band .ic { flex: none; margin-top: 0.15rem; color: var(--seal); }
-.pl-sec ol { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.25rem; }
-.pl-say { gap: 0.6rem; }
+.pl-sec.pl-itin ol { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.pl-itin li { position: relative; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.75rem; padding: 0.45rem 0 0.45rem 0.9rem; border-left: 2px solid var(--line); }
+.pl-itin li::before { content: ""; position: absolute; left: -6px; top: 0.85rem; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--muted); }
+.pl-itin li.is-key::before { background: var(--seal); border-color: var(--seal); }
+.pl-time { font-size: var(--step--1); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pl-itin li.is-key .pl-time { color: var(--seal); }
+.pl-itin b { display: block; font-size: var(--step--1); }
+.pl-sec.pl-itin li p { color: var(--muted); }
+.pl-sec.pl-say { gap: 0.6rem; }
 .pl-sec .pl-verdict { font-weight: 600; }
 .pl-theme { display: grid; gap: 0.4rem; padding: 0.6rem 0.75rem; border-left: 3px solid var(--line); border-radius: 12px; background: var(--wash); }
 .pl-theme.is-good { border-left-color: var(--jade); }
 .pl-theme.is-mixed { border-left-color: var(--amber); }
 .pl-theme.is-bad { border-left-color: var(--t-eat); }
-.pl-theme h5 { display: flex; gap: 0.4rem; align-items: center; margin: 0; }
+.pl-sec .pl-theme h5 { display: flex; gap: 0.4rem; align-items: center; margin: 0; }
 .pl-theme h5 .pl-kind { margin-left: auto; }
 .pl-quote { margin: 0; padding-left: 0.65rem; border-left: 2px solid var(--line); }
 .pl-sec .pl-quote p { font-style: italic; }

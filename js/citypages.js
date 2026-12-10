@@ -184,6 +184,14 @@
   }
   function goingFact(ic, label, html) { return html ? "<div><dt>" + icon(ic) + label + "</dt><dd>" + html + "</dd></div>" : ""; }
   function small(s) { return s ? "<small>" + esc(s) + "</small>" : ""; }
+  /* the timed plan on the card itself; the detail view adds each step's note (planner.js) */
+  function goingSchedule(g) {
+    var steps = list(g.schedule);
+    if (!steps.length) return "";
+    return "<div class=\"going-sched\"><h4>" + icon("clock") + "Our timing</h4><ol>" + steps.map(function (s) {
+      return "<li" + (s.key ? " class=\"is-key\"" : "") + "><span class=\"going-time\">" + esc(s.time) + "</span><span>" + esc(s.what) + "</span></li>";
+    }).join("") + "</ol></div>";
+  }
   function goingCard(c) {
     var g = c.going, t = TYPES[c.type] || TYPES["do"], pick = c.getting_there && PICK[c.getting_there.pick];
     var a = api(), say = g.people_say || {}, book = list(g.book)[0], cost = c.cost || {};
@@ -199,6 +207,7 @@
       "<h3><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h3>" +
       "<p class=\"going-asked\">" + icon("people") + "<span><b>Asked for:</b> " + esc(g.asked) + "</span></p>" +
       "<p class=\"going-sum\">" + esc(g.summary) + "</p>" +
+      goingSchedule(g) +
       "<dl class=\"going-facts\">" +
       goingFact("calendar", "When", g.when ? esc(g.when) : "") +
       goingFact("clock", "Time", c.time_needed ? esc(c.time_needed) : "") +
@@ -214,7 +223,7 @@
     if (!city) return;
     var cards = committed(key);
     el.innerHTML = cards.length ? "<div class=\"going-list\">" + cards.map(goingCard).join("") + "</div>" :
-      "<p class=\"going-none\">" + icon("check") + "<span>Nothing locked in for " + esc(city.name) + " yet. When the group decides on something, it shows here with photos, the plan, booking and what people say.</span></p>";
+      "<p class=\"going-none\">" + icon("check") + "<span>Nothing locked in for " + esc(city.name) + " yet.</span></p>";
     var planner = api();
     if (planner && planner.bindPhotoCarousels) planner.bindPhotoCarousels(el);
   }

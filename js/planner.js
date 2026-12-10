@@ -690,10 +690,9 @@
   /* ---------- the extra sections of a card the group has decided to do (its "going" block) ---------- */
   var MOOD = { good: ["check", "Mostly good"], mixed: ["info", "Mixed"], bad: ["warn", "Complaints"] };
   function savedLink(archive) { return LOCAL && archive ? " <a class=\"pl-saved\" href=\"" + esc((window.PLANNER_ARCHIVE || "../") + archive + "/page.txt") + "\">saved copy</a>" : ""; }
-  function bulletSec(c, ic, title, items, ordered) {
-    var tag = ordered ? "ol" : "ul";
-    return list(items).length ? "<section class=\"pl-sec\"><h4>" + icon(ic) + title + "</h4><" + tag + ">" +
-      list(items).map(function (x) { return "<li>" + t(c, x) + "</li>"; }).join("") + "</" + tag + "></section>" : "";
+  function bulletSec(c, ic, title, items) {
+    return list(items).length ? "<section class=\"pl-sec\"><h4>" + icon(ic) + title + "</h4><ul>" +
+      list(items).map(function (x) { return "<li>" + t(c, x) + "</li>"; }).join("") + "</ul></section>" : "";
   }
   function peopleSay(c, ps) {
     if (!ps) return "";
@@ -708,18 +707,24 @@
     }).join("");
     return "<section class=\"pl-sec pl-say\"><h4>" + icon("people") + "What people say</h4>" +
       (ps.verdict ? "<p class=\"pl-verdict\">" + t(c, ps.verdict) + "</p>" : "") + themes +
-      (ps.read ? "<p class=\"pl-kind\">" + t(c, ps.read) + "</p>" : "") + "</section>";
+      (ps.read ? "<p class=\"pl-kind xl-no\">" + t(c, ps.read) + "</p>" : "") + "</section>";
+  }
+  function itinerary(c, steps) {
+    return list(steps).length ? "<section class=\"pl-sec pl-itin\"><h4>" + icon("clock") + "Itinerary</h4><ol>" + list(steps).map(function (s) {
+      return "<li" + (s.key ? " class=\"is-key\"" : "") + "><span class=\"pl-time\">" + esc(s.time) + "</span><div><b>" + t(c, s.what) + "</b>" +
+        (s.note ? "<p>" + t(c, s.note) + "</p>" : "") + "</div></li>";
+    }).join("") + "</ol></section>" : "";
   }
   function goingSections(c) {
     var g = c.going;
     var book = list(g.book).length ? "<section class=\"pl-sec\"><h4>" + icon("ticket") + "Book ahead</h4><ul>" + list(g.book).map(function (b) {
-      return "<li><b>" + t(c, b.what) + ":</b> " + t(c, b.when) + (b.how ? " " + t(c, b.how) : "") + "</li>";
+      return "<li><b>" + t(c, b.what) + ":</b> " + t(c, b.when) + (/[.!?]$/.test(b.when) ? "" : ".") + (b.how ? " " + t(c, b.how) : "") + "</li>";
     }).join("") + "</ul></section>" : "";
     var videos = list(g.videos).length ? "<section class=\"pl-sec\"><h4>" + icon("eye") + "Watch before you go</h4><ul class=\"pl-links\">" + list(g.videos).map(function (v) {
       return "<li><a href=\"" + esc(v.url) + "\" target=\"_blank\" rel=\"noopener\">" + icon("link") + t(c, v.title) + "</a>" +
         (v.by ? " <span class=\"pl-kind\">" + esc(v.by) + "</span>" : "") + (v.why ? " <span>" + t(c, v.why) + "</span>" : "") + savedLink(v.archive) + "</li>";
     }).join("") + "</ul></section>" : "";
-    return bulletSec(c, "flag", "Our plan", g.plan, true) + book + peopleSay(c, g.people_say) +
+    return itinerary(c, g.schedule) + book + peopleSay(c, g.people_say) +
       bulletSec(c, "warn", "Watch out", g.watch_out) + bulletSec(c, "info", "Good to know", g.know) + bulletSec(c, "bag", "Bring", g.bring) + videos;
   }
 
