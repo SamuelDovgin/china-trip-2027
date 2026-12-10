@@ -1,0 +1,70 @@
+/* What the group has decided to do (cards with a "going" block, data/cards/README.md): the top section of each
+   city page, the short strip on the Start page, the "We're doing this" flags and the extra sections of those
+   cards' detail view. Uses the tokens in theme.css and the planner's pl- classes. */
+section[data-going-sec][hidden] + section { margin-top: 0; }
+
+/* ---------- city pages ---------- */
+.going-list { display: grid; gap: 1rem; }
+.going-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--surface); border: 1px solid color-mix(in srgb, var(--type) 40%, var(--line)); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-2); }
+.going-media { position: relative; min-height: 22rem; }
+.going-media > .going-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: var(--wash); }
+.going-media > .going-photo .card-photo-track { height: 100%; }
+.going-body { display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; padding: 1rem 1.15rem 1.15rem; }
+.going-body h3 { display: flex; flex-wrap: wrap; gap: 0 0.5rem; align-items: baseline; font: 800 var(--step-2)/1.15 var(--font-display); letter-spacing: -0.01em; }
+.going-body h3 .zh { font: 500 0.68em/1.2 var(--font-body); color: var(--muted); }
+.going-asked { display: flex; gap: 0.45rem; align-items: flex-start; padding: 0.45rem 0.65rem; border-radius: 10px; background: color-mix(in srgb, var(--type) 10%, var(--surface)); font-size: var(--step--1); }
+.going-asked .ic { flex: none; margin-top: 0.15rem; color: var(--type); }
+.going-sum { line-height: 1.5; }
+.going-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.5rem 1rem; margin: 0; padding: 0.65rem 0.75rem; border-radius: 12px; background: var(--wash); }
+.going-facts > div { min-width: 0; }
+.going-facts dt { display: flex; gap: 0.3rem; align-items: center; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.going-facts dt .ic { width: 0.95rem; height: 0.95rem; color: var(--type); }
+.going-facts dd { margin: 0.1rem 0 0; font-size: var(--step--1); font-weight: 600; line-height: 1.4; }
+.going-facts dd small { display: block; font-weight: 400; color: var(--muted); }
+.going-say { display: grid; gap: 0.35rem; }
+.going-say h4 { display: flex; gap: 0.4rem; align-items: center; font-size: var(--step--1); font-weight: 800; }
+.going-say p { font-size: var(--step--1); line-height: 1.5; }
+.going-say ul { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.going-say li { display: flex; gap: 0.45rem; align-items: flex-start; margin: 0; font-size: var(--step--1); line-height: 1.45; }
+.going-say li .ic { flex: none; margin-top: 0.2rem; color: var(--muted); }
+.going-say li.is-good .ic { color: var(--jade); }
+.going-say li.is-mixed .ic { color: var(--amber); }
+.going-say li.is-bad .ic { color: var(--t-eat); }
+.going-card .mag-act { margin-top: auto; }
+.going-none { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.8rem 0.95rem; border: 1px dashed var(--line); border-radius: var(--radius); font-size: var(--step--1); color: var(--muted); }
+.going-none .ic { flex: none; margin-top: 0.15rem; color: var(--city, var(--seal)); }
+@media (max-width: 760px) {
+  .going-card { grid-template-columns: minmax(0, 1fr); }
+  .going-media { min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+/* ---------- Start page strip ---------- */
+.going-strip { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.going-mini { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; padding: 0.5rem; border: 1px solid color-mix(in srgb, var(--type) 40%, var(--line)); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow-1); }
+.going-mini:hover { box-shadow: var(--shadow-2); }
+.going-mini .going-thumb { width: 5.5rem; height: 5.5rem; border-radius: 10px; }
+.going-mini b { display: block; line-height: 1.25; }
+.going-mini small { display: block; margin-top: 0.2rem; font-size: 0.75rem; line-height: 1.35; color: var(--muted); }
+
+/* ---------- flags ---------- */
+.mag-flag.is-going { background: var(--seal); color: var(--seal-ink); }
+.pl-kicker > .pl-top.is-going { background: color-mix(in srgb, var(--seal) 14%, var(--surface)); color: var(--seal); }
+
+/* ---------- the detail view ---------- */
+.pl-going-band { display: grid; gap: 0.35rem; padding: 0.7rem 0.85rem; border-left: 4px solid var(--seal); border-radius: 12px; background: color-mix(in srgb, var(--seal) 9%, var(--surface)); }
+.pl-going-band p { font-size: var(--step--1); line-height: 1.5; }
+.pl-going-band p:first-child { display: flex; gap: 0.4rem; align-items: flex-start; }
+.pl-going-band .ic { flex: none; margin-top: 0.15rem; color: var(--seal); }
+.pl-sec ol { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.25rem; }
+.pl-say { gap: 0.6rem; }
+.pl-sec .pl-verdict { font-weight: 600; }
+.pl-theme { display: grid; gap: 0.4rem; padding: 0.6rem 0.75rem; border-left: 3px solid var(--line); border-radius: 12px; background: var(--wash); }
+.pl-theme.is-good { border-left-color: var(--jade); }
+.pl-theme.is-mixed { border-left-color: var(--amber); }
+.pl-theme.is-bad { border-left-color: var(--t-eat); }
+.pl-theme h5 { display: flex; gap: 0.4rem; align-items: center; margin: 0; }
+.pl-theme h5 .pl-kind { margin-left: auto; }
+.pl-quote { margin: 0; padding-left: 0.65rem; border-left: 2px solid var(--line); }
+.pl-sec .pl-quote p { font-style: italic; }
+.pl-quote footer { font-size: 0.72rem; color: var(--muted); }
+.pl-quote footer a { color: inherit; }

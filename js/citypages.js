@@ -3,6 +3,8 @@
      <div data-city-compare></div>                                             the three cities side by side
      <div data-city-picks="beijing" data-types="do,wander" data-limit="6"></div>  top picks with why people go
      <div data-city-hotels="beijing"></div>                                    hotels by tier
+     <div data-city-going="beijing"></div>                                     what the group has decided to do (cards with a "going" block)
+     <div data-going-strip></div>                                              the same, both cities, short (its [data-going-sec] hides when empty)
    Needs js/icons.js, js/planner-data.js and js/planner.js (for the card dialog and "add to a day") first. */
 (function () {
   "use strict";
@@ -140,12 +142,13 @@
   }
 
   /* ---------- top picks: photo, why people go, and the practical line ---------- */
+  function goingFlag() { return "<span class=\"mag-flag is-going\">" + icon("check") + "We're doing this</span>"; }
   function cardPhoto(c, flag) {
     var a = api();
     return "<div class=\"mag-media\">" +
       (a && a.photoCarousel ? a.photoCarousel(c, "mag-photo", "data-card-open") : "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" + thumb(c, "mag-img") + "</button>") +
       flag +
-      (a && a.favoriteButton ? a.favoriteButton(c, "pl-iconbtn mag-heart") : "") + "</div>";
+      (a && a.favoriteButton && !c.going ? a.favoriteButton(c, "pl-iconbtn mag-heart") : "") + "</div>";
   }
   function magCard(c) {
     var t = TYPES[c.type] || TYPES["do"], pick = c.getting_there && PICK[c.getting_there.pick];
@@ -153,7 +156,7 @@
     var shut = a && a.closedNote ? a.closedNote(c) : "";
     var popular = cardText(c, "why_popular"), reason = cardText(c, "why_go");
     return "<article class=\"mag-card t-" + c.type + " c-" + c.city + "\">" +
-      cardPhoto(c, inPlan ? "<span class=\"mag-flag\">" + icon("check") + "In your plan</span>" : "") +
+      cardPhoto(c, c.going ? goingFlag() : inPlan ? "<span class=\"mag-flag\">" + icon("check") + "In your plan</span>" : "") +
       "<div class=\"mag-body\">" +
       "<p class=\"pl-kicker\">" + icon(t[0]) + "<span>" + t[1] + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
       "<h4><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h4>" +
@@ -166,9 +169,62 @@
       (c.boat && c.boat.private ? "<span>" + icon("people") + "Whole boat</span>" : "") +
       (pick ? "<span>" + icon(pick[0]) + pick[1] + "</span>" : "") +
       (shut ? "<span class=\"pl-warn\">" + icon("warn") + esc(shut) + "</span>" : "") + "</div>" +
-      "<div class=\"mag-act\"><button type=\"button\" class=\"btn\" data-card-add=\"" + esc(c.id) + "\">" + icon("plus") + "Add to a day</button>" +
+      "<div class=\"mag-act\">" + (c.going ? "" : "<button type=\"button\" class=\"btn\" data-card-add=\"" + esc(c.id) + "\">" + icon("plus") + "Add to a day</button>") +
       "<button type=\"button\" class=\"btn quiet\" data-card-open=\"" + esc(c.id) + "\">" + icon("info") + "Details and photos</button></div>" +
       "</div></article>";
+  }
+
+  /* ---------- what the group has decided to do ---------- */
+  var MOOD = { good: ["check", "is-good"], mixed: ["info", "is-mixed"], bad: ["warn", "is-bad"] };
+  function committed(city) {
+    return P.cards.filter(function (c) { return c.going && (!city || c.city === city) && (!Settings || Settings.showCity(c.city)); })
+      .sort(function (a, b) {
+        return (a.going.order || 99) - (b.going.order || 99) || String(a.going.added).localeCompare(String(b.going.added)) || a.title.localeCompare(b.title);
+      });
+  }
+  function goingFact(ic, label, html) { return html ? "<div><dt>" + icon(ic) + label + "</dt><dd>" + html + "</dd></div>" : ""; }
+  function small(s) { return s ? "<small>" + esc(s) + "</small>" : ""; }
+  function goingCard(c) {
+    var g = c.going, t = TYPES[c.type] || TYPES["do"], pick = c.getting_there && PICK[c.getting_there.pick];
+    var a = api(), say = g.people_say || {}, book = list(g.book)[0], cost = c.cost || {};
+    var themes = list(say.themes).slice(0, 3).map(function (th) {
+      var m = MOOD[th.mood] || ["info", ""];
+      return "<li class=\"" + m[1] + "\">" + icon(m[0]) + "<span><b>" + esc(th.title) + "</b> " + esc(firstSentence(th.finding, 150)) + "</span></li>";
+    }).join("");
+    return "<article class=\"going-card t-" + c.type + " c-" + c.city + "\">" +
+      "<div class=\"mag-media going-media\">" +
+      (a && a.photoCarousel ? a.photoCarousel(c, "going-photo", "data-card-open") : thumb(c, "going-photo")) + goingFlag() + "</div>" +
+      "<div class=\"going-body\">" +
+      "<p class=\"pl-kicker\">" + icon(t[0]) + "<span>" + t[1] + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
+      "<h3><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h3>" +
+      "<p class=\"going-asked\">" + icon("people") + "<span><b>Asked for:</b> " + esc(g.asked) + "</span></p>" +
+      "<p class=\"going-sum\">" + esc(g.summary) + "</p>" +
+      "<dl class=\"going-facts\">" +
+      goingFact("calendar", "When", g.when ? esc(g.when) : "") +
+      goingFact("clock", "Time", c.time_needed ? esc(c.time_needed) : "") +
+      goingFact("coin", "Cost each", cost.usd ? "US$" + esc(cost.usd) + small(cost.local) : "") +
+      goingFact("route", "Getting there", pick ? esc(pick[1]) + small(c.getting_there.why) : "") +
+      goingFact("ticket", "Book", book ? esc(book.what) + small(book.when) : "") + "</dl>" +
+      (say.verdict ? "<div class=\"going-say\"><h4>" + icon("people") + "What people say</h4><p>" + esc(say.verdict) + "</p>" + (themes ? "<ul>" + themes + "</ul>" : "") + "</div>" : "") +
+      "<div class=\"mag-act\"><button type=\"button\" class=\"btn\" data-card-open=\"" + esc(c.id) + "\">" + icon("info") + "The plan, all the photos and what people say</button></div>" +
+      "</div></article>";
+  }
+  function goingList(el) {
+    var key = el.getAttribute("data-city-going"), city = P.cities[key];
+    if (!city) return;
+    var cards = committed(key);
+    el.innerHTML = cards.length ? "<div class=\"going-list\">" + cards.map(goingCard).join("") + "</div>" :
+      "<p class=\"going-none\">" + icon("check") + "<span>Nothing locked in for " + esc(city.name) + " yet. When the group decides on something, it shows here with photos, the plan, booking and what people say.</span></p>";
+    var planner = api();
+    if (planner && planner.bindPhotoCarousels) planner.bindPhotoCarousels(el);
+  }
+  function goingStrip(el) {
+    var cards = committed(null), section = el.closest("[data-going-sec]");
+    if (section) section.hidden = !cards.length;
+    el.innerHTML = cards.length ? "<div class=\"going-strip\">" + cards.map(function (c) {
+      return "<button type=\"button\" class=\"going-mini c-" + c.city + " t-" + c.type + "\" data-card-open=\"" + esc(c.id) + "\">" + thumb(c, "going-thumb") +
+        "<span class=\"going-mini-body\"><b>" + esc(c.title) + "</b><small>" + esc(P.cities[c.city].name) + (c.going.when ? " &middot; " + esc(c.going.when) : "") + "</small></span></button>";
+    }).join("") + "</div>" : "";
   }
   function pickGroup(label, cards) {
     return cards.length ? "<section class=\"mag-pick-group\"><h3>" + esc(label) + "</h3><div class=\"mag-grid\">" + cards.map(magCard).join("") + "</div></section>" : "";
@@ -207,7 +263,7 @@
         (chosen === tp) + "\">" + (ic ? icon(ic) : "") + label + " <small>" + count + "</small></button>" : "";
     }
     var chips = hasChips ? "<div class=\"pl-chips mag-chips\" role=\"group\" aria-label=\"City card filters\">" + [""].concat(types).map(function (tp) {
-      var count = cards.filter(function (c) { return (!tag || list(c.tags).indexOf(tag) >= 0) && (!tp ? types.indexOf(c.type) >= 0 : c.type === tp); }).length;
+      var count = cards.filter(function (c) { return (!tag || list(c.tags).indexOf(tag) >= 0) && (!tp ? types.indexOf(c.type) >= 0 && !c.going : c.type === tp); }).length;
       var filter = tp ? chip(tp, PLURAL[tp], TYPES[tp][0], count, tp) : chip("", "All", "", count, "all");
       return tp === "night" ? filter + chip("nightlife", "Nightlife", "cocktail", nightlifeCount, "night") : filter;
     }).join("") + chip("boats", "Boat rides", "boat", boats.length) + chip("favorites", "Group favorites", "heart", favorites.length) + "</div>" : "";
@@ -236,6 +292,8 @@
     var pool = cards.filter(function (c) {
       return (ids.length ? ids.indexOf(c.id) >= 0 : types.indexOf(c.type) >= 0) && (!tag || list(c.tags).indexOf(tag) >= 0) && (!chosen || c.type === chosen);
     });
+    /* what the group has decided to do has its own section at the top of the page, so "All" leaves it out */
+    if (!chosen && !ids.length) pool = pool.filter(function (c) { return !c.going; });
     pool.sort(ids.length ? function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); } : comparePicks);
     var total = pool.length, expanded = el.hasAttribute("data-mag-expanded");
     var shown = expanded ? total : limit;
@@ -311,6 +369,8 @@
     each("[data-city-compare]", compare);
     each("[data-city-picks]", picks);
     each("[data-city-hotels]", hotels);
+    each("[data-city-going]", goingList);
+    each("[data-going-strip]", goingStrip);
   }
   document.addEventListener("click", function (e) {
     var el, a = api();

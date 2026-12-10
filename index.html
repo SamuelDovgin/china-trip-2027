@@ -26,11 +26,13 @@
 <link rel="stylesheet" href="css/apps.css">
 <link rel="stylesheet" href="css/budget.css">
 <link rel="stylesheet" href="css/flights.css">
+<link rel="stylesheet" href="css/going.css">
 <link rel="stylesheet" href="css/hongkong.css">
 <link rel="stylesheet" href="css/hotels.css">
 <link rel="stylesheet" href="css/links.css">
 <link rel="stylesheet" href="css/magazine.css">
 <link rel="stylesheet" href="css/planner.css">
+<link rel="stylesheet" href="css/pricecheck.css">
 <link rel="stylesheet" href="css/ready.css">
 <link rel="stylesheet" href="css/shanghai.css">
 <link rel="stylesheet" href="css/theme.css">
@@ -79,6 +81,14 @@
     <div><dt>Style</dt><dd>One planned sight a day, then shopping and wandering; no long hikes</dd></div>
   </dl>
 </header>
+
+<section id="going-sec" data-going-sec hidden>
+  <div class="section-head">
+    <h2 data-icon="check">We're doing these</h2>
+    <p>What people in the group asked to do. Tap one for the plan, booking and what people say.</p>
+  </div>
+  <div data-going-strip></div>
+</section>
 
 <section id="cities">
   <div class="section-head">
@@ -190,6 +200,7 @@
     <div data-path-only="C E" hidden><dt>Book first</dt><dd>Forbidden City, 7 days ahead at 20:00 Beijing time</dd></div>
   </dl>
   <ul class="jump" aria-label="On this page">
+    <li><a href="#bj-going" data-icon="check">We're doing these</a></li>
     <li><a href="#bj-picks">Top picks</a></li>
     <li><a href="#bj-events">What's on</a></li>
     <li><a href="#stay">Where to stay</a></li>
@@ -204,6 +215,15 @@
     <li><a href="#bj-traps">Tourist traps</a></li>
   </ul>
 </header>
+
+<!-- ============ WHAT THE GROUP ASKED TO DO (cards with a "going" block; skill group-request) ============ -->
+<section id="bj-going">
+  <div class="section-head">
+    <h2 data-icon="check">We're doing these</h2>
+    <p>What people in the group asked to do. These are decided, so there is nothing to add or drop: each card has the plan, the booking steps and what people who have done it say. Give each one a day in the planner.</p>
+  </div>
+  <div data-city-going="beijing"></div>
+</section>
 
 <!-- ============ TOP PICKS (cards from data/cards/, drawn by js/citypages.js) ============ -->
 <section id="bj-picks">
@@ -2249,6 +2269,7 @@
     <div><dt>Exchange rate</dt><dd>1 USD = 6.662 CNY</dd></div>
   </dl>
   <nav class="sh-toc" aria-label="On this page">
+    <a href="#sh-going" data-icon="check">We're doing these</a>
     <a href="#sh-picks">Top picks</a>
     <a href="#sh-events">What's on</a>
     <a href="#sh-why">Why and when</a>
@@ -2262,6 +2283,15 @@
     <a href="#sh-other">Other options</a>
   </nav>
 </header>
+
+<!-- ============ WHAT THE GROUP ASKED TO DO (cards with a "going" block; skill group-request) ============ -->
+<section id="sh-going">
+  <div class="section-head">
+    <h2 data-icon="check">We're doing these</h2>
+    <p>What people in the group asked to do. These are decided, so there is nothing to add or drop: each card has the plan, the booking steps and what people who have done it say. Give each one a day in the planner.</p>
+  </div>
+  <div data-city-going="shanghai"></div>
+</section>
 
 <!-- ============ TOP PICKS (cards from data/cards/, drawn by js/citypages.js) ============ -->
 <section id="sh-picks">
@@ -2990,6 +3020,12 @@
       <tr><td>All six would rather stay in one hotel, or Chase Travel has no twin rooms at the Express hotels for 14 to 16 April</td><td><strong>The points plan:</strong> the six at the <span data-link="h_hyattplacets">Hyatt Place Tianshan Plaza</span> from Wednesday on 21,000 points a room (6,000 a night on Wednesday and Thursday), and the two credits on the two's week at the Xikang Road hotel, as three bookings of two nights, two of them about $31 each after the credit at Trip.com's price and the third $281, with breakfast. The two move on Sunday, breakfast is extra for the six, and Chase must give the credit on rooms booked in the two's names and show a rate for the Xikang Road hotel in the two's week, which we have not read; it did for 14 to 16 and 16 to 18 April.</td><td class="n">+9,000</td><td class="n">&minus;$270</td></tr>
       <tr class="rank-group"><td colspan="4">The two, 18 to 24 April</td></tr>
       <tr><td>The two would rather be central</td><td>Move on Sunday back to the <span data-link="h_andaz">Andaz Xintiandi</span> in Xintiandi <span class="zh" lang="zh-Hans">新天地</span>, 78,000 points for the six nights</td><td class="n">+51,000</td><td class="n">&minus;$20</td></tr>
+      <!-- Added 9 December 2026, when the organizer asked for the two's shorter Chongqing stay as an option (way 3 on the
+           Flights page, TRIP.twoHome.ckg.short): hyatt.com's Chongqing search with points for 19 to 21 April, read in
+           the organizer's Chrome (addons_side_trips_stopovers.md, section 10, "9 December 2026"). Against our plan's
+           27,000 points for the Hyatt Place on 18 to 23 April: 4,500 for Sunday 18 there, then 9,000 in Chongqing;
+           and the night of 23 April on Chase Travel (about $20) is no longer needed. -->
+      <tr><td>The two would rather end the trip in Chongqing <span class="zh" lang="zh-Hans">重庆</span> and fly home on Thursday 22 April (way 3 under <a href="#flights-two">the two's flights home</a>)</td><td>The <span data-link="h_hyattplacets">Hyatt Place</span> for Sunday 18 April only, then Monday and Tuesday nights on points at the <strong class="xl-no">Hyatt Regency Metropolitan Chongqing</strong>, joined to a big mall by the Jiefangbei <span class="zh" lang="zh-Hans">解放碑</span> monument, the guides' first choice of area: Category 1, 4,500 points a night against about $110 in cash, about 2.4&cent; a point. For the view, <span class="xl-no">The Lixury Hotel</span>, on floors 58 to 69 of the World Financial Center a short walk from Hongyadong <span class="zh" lang="zh-Hans">洪崖洞</span>, is 7,500 a night, 6,000 more for the two nights. These are hyatt.com's "from" prices for 19 to 21 April; check each night, and a room with two beds, before booking.</td><td class="n">&minus;13,500</td><td class="n">&minus;$20</td></tr>
       <tr class="unlikely"><td>The Hyatt Place has no award room left for the two's week</td><td>Pay for the same room: CNY 3,747 ($562) for 18 to 23 April on Trip.com, prepaid. Or move on Sunday to the <span data-link="h_hiexxikang">Holiday Inn Express Xikang Road</span> with breakfast, about $133 a night.</td><td class="n">&minus;27,000</td><td class="n">+$560</td></tr>
       <tr><td>The two don't need a room on their last day</td><td>Skip Friday night: check out at noon and leave the bags at the desk until leaving for the airport about 9 PM. The Preferred's credit stays free for another hotel before 2 May 2027.</td><td class="n">None</td><td class="n">&minus;$20</td></tr>
     </tbody>
@@ -4205,5 +4241,7 @@
 <script src="js/links.js"></script>
 <script src="js/edit-weekends.js"></script>
 <script src="js/sidenote-edit.js"></script>
+<script src="js/pricecheck-data.js"></script>
+<script src="js/pricecheck.js"></script>
 </body>
 </html>

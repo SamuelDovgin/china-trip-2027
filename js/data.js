@@ -738,14 +738,24 @@ window.TRIP = {
        also: the other nonstops that day. Tuesday 20 April was the flight there in the two-weeks plan of 7 December.
      ckg: Chongqing. Spring Airlines is a low-cost airline and its cheapest fare has no checked bag
        (addons_side_trips_stopovers.md, section 10). full: the full-service nonstops from Shanghai. back: the flight
-       back to Shanghai on Friday 23 April, for flying home from Pudong instead.
+       back to Shanghai on Friday 23 April, for flying home from Pudong instead. Monday 19 April's flights there were
+       read again on 9 December 2026 [flights: "9 December 2026, evening: Chongqing, home on Thursday"].
+       short: the shorter stay, asked for by the organizer on 9 December 2026 ("if the two people stay and leave
+       thursday and go to chongqing"), a card of its own: the hops flight named by hop (in other) on the day of the
+       four's flight home, then home on the flight that lands on day land, so three days there (Monday to Wednesday on
+       paths B and D) with two hotel nights. hotels: a first look for those two nights, two adults in one room
+       (addons_side_trips_stopovers.md, section 10, "9 December 2026"): points, the Hyatt on points, and view, the
+       step up (name, World of Hyatt category, pts a night, cny: hyatt.com's Avg/Night in yuan, times tax for the
+       all-in price; where: prose with Chinese in braces); search: hyatt.com's search with points; list and cash:
+       Trip.com's list for the same dates and a sentence on its prices with taxes (also in
+       data/prices/addons_side_trips_stopovers.csv).
      vn: Vietnam, home from Ho Chi Minh City on Korean Air's 11:45 PM flight; note: the 12:10 AM flight that day.
        transit: the last day the two could leave China on visa-free transit (entry_rules_and_timing.md). entry:
        Vietnam's e-visa for a US passport, $25 for one entry, and the pre-arrival form at Tan Son Nhat
        (addons_side_trips_stopovers.md, section 9; the fee is also in data/prices/addons_side_trips_stopovers.csv).
      The prices are also in data/prices/live_prices.csv; link names the page in links. */
   twoHome: {
-    checked: "7 and 8 December 2026",
+    checked: "7 to 9 December 2026",
     nights: 4,
     four: {
       checked: "7 December 2026",
@@ -786,10 +796,10 @@ window.TRIP = {
           other: [
             { what: "morning", air: "Spring Airlines", price: 145, leave: "Sun 18 Apr, 7:40 AM", land: "Sun 18 Apr, 10:20 AM", time: "2 h 40 min", note: "the same low fare" },
             { what: "full service", air: "Air China", price: 319, leave: "Sun 18 Apr, 11:45 AM", land: "Sun 18 Apr, 2:40 PM", time: "2 h 55 min", note: "China Eastern flies all day from $347" }] },
-        { air: "Spring Airlines", price: 145, leave: "Mon 19 Apr, 4:05 PM", land: "Mon 19 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg-19",
+        { air: "Spring Airlines", price: 144, leave: "Mon 19 Apr, 4:05 PM", land: "Mon 19 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg-19",
           other: [
-            { what: "morning", air: "Spring Airlines", price: 145, leave: "Mon 19 Apr, 7:40 AM", land: "Mon 19 Apr, 10:20 AM", time: "2 h 40 min", note: "the same low fare" },
-            { what: "full service", air: "Air China", price: 319, leave: "Mon 19 Apr, 11:45 AM", land: "Mon 19 Apr, 2:40 PM", time: "2 h 55 min", note: "China Eastern flies all day from $347" }] },
+            { what: "morning", air: "Spring Airlines", price: 144, leave: "Mon 19 Apr, 7:40 AM", land: "Mon 19 Apr, 10:20 AM", time: "2 h 40 min", note: "the same low fare" },
+            { what: "full service", air: "Air China", price: 337, leave: "Mon 19 Apr, 11:45 AM", land: "Mon 19 Apr, 2:40 PM", time: "2 h 55 min", note: "China Eastern flies all day for $347" }] },
         { air: "Spring Airlines", price: 145, leave: "Tue 20 Apr, 4:05 PM", land: "Tue 20 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg" }],
       homes: [
         { chi: { price: 1087, leave: "Thu 22 Apr, 2:15 AM", night: "Wednesday", land: "Thu 22 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi-22" },
@@ -798,6 +808,14 @@ window.TRIP = {
           nyc: { price: 1138, leave: "Fri 23 Apr, 2:15 AM", night: "Thursday", land: "Fri 23 Apr, 10:00 AM", seoul: "1 h 50 min", link: "ckg-nyc-23" } },
         { chi: { price: 1137, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi" },
           nyc: { price: 1138, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 50 min", link: "ckg-nyc" } }],
+      short: { land: 22, hop: "morning",
+        hotels: { dates: "19 to 21 April", checked: "9 December 2026", tax: 1.166,     // hyatt.com's Avg/Night leaves out a 10% service charge and 6% VAT
+          search: "https://www.hyatt.com/search/hotels/en-US/Chongqing,%20China?checkinDate=2027-04-19&checkoutDate=2027-04-21&rooms=1&adults=2&kids=0&rate=Standard&rateFilter=woh",
+          points: { name: "Hyatt Regency Metropolitan Chongqing", cat: 1, pts: 4500, cny: 628, where: "joined to a big mall by the Jiefangbei{解放碑} monument, the guides' first choice of area" },
+          view: { name: "The Lixury Hotel", cat: 2, pts: 7500, cny: 1021, where: "on floors 58 to 69 of the World Financial Center, a short walk from Hongyadong{洪崖洞}" },
+          /* Trip.com's Chongqing list for the same dates, two-night totals with taxes halved; addons notes, section 10 */
+          list: "https://us.trip.com/hotels/list?city=4&checkin=2027/04/19&checkout=2027/04/21&adult=2&children=0&crn=1&curr=USD&locale=en-US",
+          cash: "Paying cash instead, Trip.com's prices with taxes start at about $30 a night for small high-rise hotels with river views near Hongyadong{洪崖洞}; two that opened in 2025 by the Jiefangbei{解放碑} pedestrian street are $72 (the Pagoda Hotel, a river-view room with two double beds) and $76 (the IntercityHotel, rated 9.7 out of 10); the Westin and the InterContinental are about $184 and $208." } },
       full: { low: 311, high: 355 },          // the full-service airlines' nonstops from Shanghai, 18 to 20 April
       back: { price: 182, leave: "8:05 PM", link: "ckg-sha" },
       /* Chongqing itself, for our view and Good to know (addons_side_trips_stopovers.md, section 10): yuan for a taxi

@@ -48,7 +48,7 @@
         " from Hongqiao Airport" + zh("虹桥机场") + " at " + time(Ch.leave) + " on " + longDay(Ch.leave) + " (" + usd(Ch.price) + ", a ticket of its own), " +
         "and this ticket with the flight home from Chongqing instead, at " + time(C0.chi.leave) + " on " + longDay(C0.chi.leave) + " (late on " + C0.chi.night + " night): " +
         usd(C0.chi.price) + (C0.nyc.price !== C0.chi.price ? " (" + usd(C0.nyc.price) + " from New York)" : "") + ", " + usd(C0.chi.price + Ch.price) + " in all. " +
-        link(L[C0.chi.link], "Live search") + " &middot; " + link(L[Ch.link], "Shanghai to Chongqing") + " &middot; <a href=\"#flights-two\">all four ways home</a></p>";
+        link(L[C0.chi.link], "Live search") + " &middot; " + link(L[Ch.link], "Shanghai to Chongqing") + " &middot; <a href=\"#flights-two\">all the ways home</a></p>";
     return out;
   }
 
@@ -385,8 +385,9 @@
 /* The two's flights home on the Flights page (#flights-two): of the two who stay longer, one flies home to Chicago
    and one to New York. The plan (8 December 2026): after the four leave, the two stay four more nights
    (twoHome.nights), then go to the airport together and take the same Korean Air flight to Seoul, where they part.
-   Four ways home, cheapest first for the two together: with the four (on the four's ticket for the path picked on the
-   Start page), four more nights in Shanghai, four nights in Chongqing, or four nights in Vietnam. Each card gives the
+   Five ways home, cheapest first for the two together: with the four (on the four's ticket for the path picked on the
+   Start page), four more nights in Shanghai, three days in Chongqing and home a day sooner (twoHome.ckg.short, asked
+   for on 9 December 2026), four nights in Chongqing, or four nights in Vietnam. Each card gives the
    flights for the day four nights after the four's flight home (Thursday on paths A and D, Friday on path B), then
    other times that day and other days, in the same rows, with our view on Chongqing. Drawn from TRIP.twoHome, with
    the four's flights from TRIP.flightPlan. Priced for the two ending the trip in Shanghai: paths B and D, and path A
@@ -500,6 +501,12 @@
     var nights = function (a, b) { return wday(a) + " to " + wday(b); };
     var cost = function (a, b) { return !a && !b ? "the same price as with the four" : "+" + span(a, b) + " each"; };
     var ckChi = C0.chi.price + (Ch ? Ch.price : 0), ckNyc = C0.nyc.price + (Ch ? Ch.price : 0);
+    /* The shorter stay in Chongqing (C.short): kd days there, on the morning flight there (Kh, from Ch.other by
+       C.short.hop) and home on the flight that lands on C.short.land, a day or more before the four-night card's. */
+    var K = ways && C.short, K0 = K && C.homes.filter(function (o) { return num(o.chi.land) === K.land; })[0];
+    var kd = K0 ? K.land - d4 : 0, short = !!K0 && kd > 1 && K.land < num(C0.chi.land);
+    var Kh = short ? (Ch.other || []).filter(function (x) { return x.what === K.hop; })[0] || Ch : null;
+    var kChi = short ? K0.chi.price + Kh.price : 0, kNyc = short ? K0.nyc.price + Kh.price : 0;
     var vnChi = V0.chi.price + (Vh ? Vh.price : 0), vnNyc = V0.nyc.price + (Vh ? Vh.price : 0);
     var tie = Math.abs((ckChi + ckNyc) - (vnChi + vnNyc + 2 * V.entry.evisa)) <= 30;   // Chongqing and Vietnam about the same for the two
     var shMore = S0.chi.price - W.chi, shMoreNyc = S0.nyc.price - W.nyc;
@@ -508,11 +515,14 @@
       word(N) + " more nights, " + (ways ? "in Shanghai" + zh("上海") + " or, for one more city, in Chongqing" + zh(C.zh) + " (our pick) or Vietnam" :
         "in Shanghai" + zh("上海") + ", by train from Beijing" + zh("北京")) +
       ", then go to the airport together and take the same Korean Air flight to Seoul, where they part, so both land in the morning. " +
-      (ways ? "Four" : "Two") + " ways home, cheapest first for the two together" + (ways && tie ? " (Chongqing and Vietnam about the same)" : "") +
+      (short ? "Or they spend " + word(kd) + " days in Chongqing and fly home a day sooner. " : "") +
+      cap(word(2 + (ways ? 2 : 0) + (short ? 1 : 0))) + " ways home, cheapest first for the two together" + (ways && tie ? " (four nights in Chongqing and Vietnam about the same)" : "") +
       "; each card gives that shared flight first, then other times and days. Each price is the whole ticket for one adult in economy, taxes in: out with the group on " +
       longDay(F.out.bj.leave) + " and home on that flight, as Google Flights showed it on " + esc(H.checked) + ". Each link opens that live search with the flight out already chosen. " +
       "Against going home with the four, " + word(N) + " more nights in Shanghai " + (!shMore && !shMoreNyc ? "cost the same" : "cost " + span(shMore, shMoreNyc) + " more a person") +
-      (ways ? ", Chongqing " + span(ckChi - W.chi, ckNyc - W.nyc) + " more with the flight there, and Vietnam " + span(vnChi - W.chi, vnNyc - W.nyc) +
+      (ways ? (short ? ", " + word(kd) + " days in Chongqing " + span(kChi - W.chi, kNyc - W.nyc) + " more with the flight there, " + word(N) + " nights there " +
+          span(ckChi - W.chi, ckNyc - W.nyc) + " more" : ", Chongqing " + span(ckChi - W.chi, ckNyc - W.nyc) + " more with the flight there") +
+        ", and Vietnam " + span(vnChi - W.chi, vnNyc - W.nyc) +
         " more with the flight there, plus Vietnam&rsquo;s " + usd(V.entry.evisa) + " e-visa." :
         ". On path " + esc(id) + " the two are in Beijing when the four leave, so Chongqing or Vietnam would start with a flight from Beijing, which we have not priced; " +
         "they are priced for paths B and D on the <a href=\"#decide\">Start page</a>.");
@@ -542,10 +552,51 @@
         longDay(S.homes[S.homes.length - 1].chi.land) + ", the two weeks the budget still counts."]),
       [link(L[S0.chi.link], "to Chicago"), link(L[S0.nyc.link], "to New York")]);
 
-    var c3 = "", c4 = "";
+    var c3 = "", c4 = "", cs = "", w = short ? 1 : 0;                // w: how far the shorter Chongqing card moves the next two down
+    if (short) {
+      /* 3. The shorter stay in Chongqing (C.short, asked for on 9 December 2026): the morning flight there on the day of
+         the four's flight home, kd days there with kd - 1 hotel nights, then home on one Korean Air ticket each, a day
+         or more sooner than the four-night card; with a first look at hotels (C.short.hotels). */
+      var KH = K.hotels, kLess = num(C0.chi.land) - K.land, kGap = function (n) { return n === 1 ? "a day" : word(n) + " days"; };
+      var kOthers = (Kh === Ch ? [] : [{ what: "afternoon", air: Ch.air, price: Ch.price, leave: Ch.leave, land: Ch.land, time: Ch.time,
+          note: (Ch.price === Kh.price ? "the same low fare, " : "") + "after a last morning in Shanghai" }])
+        .concat((Ch.other || []).filter(function (x) { return x !== Kh; }));
+      var kDays = "<b>The " + word(kd) + " days:</b> the " + time(Kh.leave) + " flight lands at " + time(Kh.land) + ", and a taxi to Jiefangbei" + zh("解放碑") +
+        " takes about " + C.guide.taxiMin + " minutes, so " + wday(d4) + " afternoon is free. On " + wday(K.land - 1) + " they check out at noon and leave the bags at the desk, " +
+        "as the four do on their last day in Shanghai, see Hongyadong" + zh("洪崖洞") + " lit up in the evening and leave for the airport by about 10:30 PM for the " +
+        time(K0.chi.leave) + " flight; or they keep the room for " + wday(K.land - 1) + " night too. Guides say three days is enough for the city on its own.";
+      /* Where to stay: the Hyatt on points, the step up for a view, and cash prices on Trip.com (C.short.hotels).
+         where: prose with Chinese in braces; cny: hyatt.com's Avg/Night, times tax for the all-in price. */
+      var kStay = "", kHotel = " and the hotel";
+      if (KH) {
+        var kfx = (T.cost && T.cost.fx) || 6.662, kn = kd - 1, num$ = function (n) { return n.toLocaleString("en-US"); };
+        var kWhere = function (s) { return prose(s).replace(/\{([^}]+)\}/g, function (m, z) { return zh(z); }); };
+        var kAll = function (h) { return h.cny * KH.tax / kfx; };                       // all-in US dollars a night
+        var P = KH.points, Vw = KH.view;
+        kHotel = ", and " + num$(P.pts * kn) + " Hyatt points for the hotel";
+        kStay = "<b>Where to stay, a first look:</b> on Hyatt points, the <b>" + prose(P.name) + "</b>, " + kWhere(P.where) + ", is Category " + P.cat + ": " +
+          num$(P.pts) + " points a night, " + num$(P.pts * kn) + " for the " + word(kn) + " nights, against about " + usd(kAll(P)) + " a night in cash, about " +
+          (Math.round(kAll(P) / P.pts * 1000) / 10) + "&cent; a point. " +
+          (Vw ? "For the view, <b>" + prose(Vw.name) + "</b>, " + kWhere(Vw.where) + ", is " + num$(Vw.pts) + " a night (about " + usd(kAll(Vw)) + " in cash). " : "") +
+          (Vw ? "Both are" : "That is") + " hyatt.com&rsquo;s &ldquo;from&rdquo; price" + (Vw ? "s" : "") + " for " + esc(KH.dates) +
+          ": check each night, and a room with two beds, before booking. " + (KH.cash ? kWhere(KH.cash) + " " : "") +
+          "Read on " + esc(KH.checked) + "; whichever they choose, ask for a room with an outside window" + zh("外窗") + ". " +
+          link(KH.search, "Hyatt&rsquo;s search, with points") + (KH.list ? " &middot; " + link(KH.list, "Trip.com&rsquo;s list") : "");
+      }
+      cs = card(3, cap(word(kd)) + " days in Chongqing" + zh(C.zh) + ", home " + kGap(kLess) + " sooner",
+        ["home " + longDay(K0.chi.land), cost(kChi - W.chi, kNyc - W.nyc)],
+        "Flying there early on " + aprDay(d4) + ", after the four leave, then " + word(kd) + " days in Chongqing, " + nights(d4, K.land - 1) + ", with " +
+          word(kd - 1) + " nights in a hotel; home late on " + K0.chi.night + " night, both on the same Korean Air flight via Seoul",
+        hopLeg("Both, to Chongqing", Kh, AIR.hq, AIR.ckg, "a ticket of its own; a checked bag costs extra") + pair(K0, AIR.ckg, "one ticket") +
+          (kOthers.length ? sub("Other flights to Chongqing on " + longDay(Kh.leave)) + hopOthers("To Chongqing", { other: kOthers }, AIR.hq, AIR.ckg) : ""),
+        [kDays, kStay, "<b>In all, with the flight to Chongqing:</b> " + usd(kChi) + " to Chicago and " + usd(kNyc) + " to New York, plus a checked bag on " + Kh.air +
+          kHotel + ". Against " + word(N) + " nights there (way " + (3 + w) + "): " + kGap(kLess) + " less in Chongqing and home " + kGap(kLess) + " sooner, for " +
+          span(ckChi - kChi, ckNyc - kNyc) + " less each on the flights and " + (kLess === 1 ? "a hotel night" : word(kLess) + " hotel nights") + " less."],
+        [link(L[K0.chi.link], "to Chicago"), link(L[K0.nyc.link], "to New York"), link(L[Ch.link], "Shanghai to Chongqing")]);
+    }
     if (ways) {
-      /* 3. Four nights in Chongqing: a nonstop from Hongqiao on the day of the four's flight home, then home from
-         Chongqing on one Korean Air ticket each, with our view. */
+      /* 3 (4 with the shorter stay). Four nights in Chongqing: a nonstop from Hongqiao on the day of the four's flight
+         home, then home from Chongqing on one Korean Air ticket each, with our view. */
       var vc = vs(ckChi, vnChi + V.entry.evisa), vcn = vs(ckNyc, vnNyc + V.entry.evisa);
       var against = "It costs " + span(ckChi - S0.chi.price, ckNyc - S0.nyc.price) + " more each than " + word(N) + " more nights in Shanghai, with the flight there, and " +
         (vc !== vcn ? "against Vietnam with its e-visa, " + vc + " to Chicago and " + vcn + " to New York." :
@@ -556,19 +607,20 @@
         "of the recent travelers we read, one found its food far better than Shanghai&rsquo;s and another misses it most of any city on that trip. " + against +
         " The catches: steep streets, food that is hot even when ordered mild, crowds at the night views, and a flight home at " + time(C0.chi.leave) + ", late on " + C0.chi.night + " night. " +
         "If the two would rather end the trip slowly, " + word(N) + " more nights in Shanghai (way 2) is simpler and cheaper.";
-      c3 = card(3, cap(word(N)) + " nights in Chongqing" + zh(C.zh) + ", home from there",
+      c3 = card(3 + w, cap(word(N)) + " nights in Chongqing" + zh(C.zh) + ", home from there",
         [{ t: "our pick for one more city", c: "pick" }, "home " + longDay(C0.chi.land), cost(ckChi - W.chi, ckNyc - W.nyc)],
         "Flying there on " + aprDay(d4) + ", after the four leave, then " + word(N) + " nights in Chongqing, " + nights(d4, land - 1) +
           "; home late on " + C0.chi.night + " night, both on the same Korean Air flight via Seoul",
         hopLeg("Both, to Chongqing", Ch, AIR.hq, AIR.ckg, "a ticket of its own; a checked bag costs extra") + pair(C0, AIR.ckg, "one ticket") +
           (Ch.other ? sub("Other flights to Chongqing on " + longDay(Ch.leave)) + hopOthers("To Chongqing", Ch, AIR.hq, AIR.ckg) : "") +
-          otherDays(C.homes, C0, AIR.ckg, 1, "one ticket", function (o) { return ", " + word(num(o.chi.land) - d4) + " nights in Chongqing"; }),
+          otherDays(short ? C.homes.filter(function (o) { return o !== K0; }) : C.homes, C0, AIR.ckg, 1, "one ticket",       // the shorter stay has its own card
+            function (o) { return ", " + word(num(o.chi.land) - d4) + " nights in Chongqing"; }),
         [view, "<b>In all, with the flight to Chongqing:</b> " + usd(ckChi) + " to Chicago and " + usd(ckNyc) + " to New York, plus a checked bag on " + Ch.air +
           ". Chongqing is in China, so the tourist visa covers it."].concat(C.alt.map(prose)),
         [link(L[C0.chi.link], "to Chicago"), link(L[C0.nyc.link], "to New York"), link(L[Ch.link], "Shanghai to Chongqing")]);
 
-      /* 4. Four nights in Vietnam: a nonstop from Pudong on the day of the four's flight home, then home from Ho Chi Minh City. */
-      c4 = card(4, cap(word(N)) + " nights in Vietnam, home from " + V.city,
+      /* 4 (5 with the shorter stay). Four nights in Vietnam: a nonstop from Pudong on the day of the four's flight home, then home from Ho Chi Minh City. */
+      c4 = card(4 + w, cap(word(N)) + " nights in Vietnam, home from " + V.city,
         ["home " + longDay(V0.chi.land), cost(vnChi - W.chi, vnNyc - W.nyc)],
         "Flying there on " + aprDay(d4) + ", after the four leave, then " + word(N) + " nights in " + V.city + ", " + nights(d4, land - 1) +
           "; home late on " + DAYS[V0.chi.leave.slice(0, 3)] + " night, both on the same Korean Air flight via Seoul",
@@ -581,7 +633,7 @@
         [link(L[V0.chi.link], "to Chicago"), link(L[V0.nyc.link], "to New York"), link(L[Vh.link], "Shanghai to " + V.city)]);
     }
 
-    cards.innerHTML = c1 + c2 + c3 + c4;
+    cards.innerHTML = c1 + c2 + cs + c3 + c4;
 
     var hn = V.hanoi, E = V.entry, G = C.guide, fx = (T.cost && T.cost.fx) || 6.662, li = function (x) { return "<li>" + x + "</li>"; };
     var cny = function (a, b) { return "&yen;" + a + (b ? " to &yen;" + b : "") + " (" + usd(a / fx) + (b ? " to " + usd(b / fx) : "") + ")"; };
@@ -617,7 +669,8 @@
     var cmp = O && O.options.some(function (o) { return o.link === W.chiLink[p.four] && o.price === W.chi; });   // Compare flights lists this ticket at this price
     if (h4.price !== W.chi) n.push("Home with the four is at its " + esc(W.checked || H.checked) + " price" + (cmp ? ", as under <a href=\"#ready-compare\">Compare flights</a>" : "") + "; " +
       "<a href=\"#ready-flights\">Proposed flights</a> still shows the four&rsquo;s ticket at " + usd(h4.price) + ", its " + esc(F.checked) + " price.");
-    n.push("Not priced: " + (ways ? C.hops[0].air + "&rsquo; checked bag, hotels in Chongqing, a flight to Chongqing on " + wday(d4 - 1) + " evening as the four leave, " :
+    n.push("Not priced: " + (ways ? C.hops[0].air + "&rsquo; checked bag, " + (short && K.hotels ? "hotels in Chongqing other than the first look for " +
+        esc(K.hotels.dates) + " (way 3)" : "hotels in Chongqing") + ", a flight to Chongqing on " + wday(d4 - 1) + " evening as the four leave, " :
       "flights from Beijing to Chongqing or Vietnam, ") + "and home from Shanghai on Sunday 25 April.");
     notes.querySelector("ul").innerHTML = n.map(li).join("");
   }
