@@ -273,7 +273,7 @@ window.TRIP = {
       full: { bj: { fixed: 285, perDay: 385, pairShare: 0.85 }, sh: { fixed: 165, perDay: 385, pairShare: 0.85 }, transfersIncluded: true }
     },
     train: { value: 100, mid: 160, splurge: 300 },      // Beijing South to Shanghai Hongqiao, one way, second, first or business class, with booking fee [stay]
-    flightCq: 165,                        // path D's two, Shanghai Hongqiao to Chongqing on Spring Airlines, $144, plus a 20 kg bag bought online, CNY 139 ($21), 10 December [chongqing_flights_hotels.md]
+    flightCq: 337,                        // path D's two, Shanghai Pudong to Chongqing on Air China, $337 on Chase Travel with a 20 kg checked bag included, 10 December [chongqing_flights_hotels.md]
     flightCqLabel: "Flight from Shanghai to Chongqing, with a checked bag",
     airportRun: 15,                                     // per person each way: pre-booked 15-seat van from Capital, $90 for six [stay]
     airportRunHk: 15,                                   // per person each way: Airport Express group ticket or a share of two taxis [hk]
@@ -433,10 +433,10 @@ window.TRIP = {
         how: "A pre-booked 15-seat van from Capital Airport for six and their bags is $90; two metered taxis would be about $8 each. Left out when a guide option already includes the runs.", seen: "2 Dec 2026",
         url: "https://www.tour-beijing.com/airport/",
         dir: "archive/snapshots/tour-beijing.com/airport-76d05db1/20261202T192134Z" },
-      { line: "ground", what: "Path D: the two's flight, Shanghai Hongqiao to Chongqing, 19 April", value: "$165 each ($144 fare and $21 for a bag)",
-        how: "Spring Airlines 9C 8897 at 7:40 AM on Google Flights, with a 20 kg checked bag at Spring's online price of CNY 139 for flights of 1,000 to 1,999 km.", seen: "10 Dec 2026",
+      { line: "ground", what: "Path D: the two's flight, Shanghai Pudong to Chongqing, 19 April", value: "$337 each, checked bag included",
+        how: "Air China CA 4576 at 12:05 PM, priced on Chase Travel at $674 for the two with taxes; the 8:00 PM flight is the same price. Air China's economy fare on its domestic flights includes a 20 kg checked bag. The link is a live Google Flights search for the day.", seen: "10 Dec 2026",
         url: "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTE5agcIARIDUFZHagcIARIDU0hBcgcIARIDQ0tHQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
-        dir: "archive/snapshots/google.com/travel-flights-search-tfs-cbwqahonegoymdi3lta0lte5agciaridufzhagciarid-21b4f9f5/20261210T161251Z" },
+        dir: "archive/snapshots/travelsecure.chase.com/home-cart-chongqing-2027-04-organizer-screenshots-2-61062b37/20261210T175510Z" },
       { line: "ground", what: "Path E: fast train, Hong Kong West Kowloon to Beijing West, one way", value: "Second $187; first $275; business $531",
         how: "Published fares of CNY 1,248, 1,832 and 3,539 (HK$1,458, 2,140 and 4,133 when bought in Hong Kong dollars), on the one daytime train, G382 (11:19 to 19:30 in the operator's timetable).", seen: "3 Dec 2026",
         url: "https://www.highspeed.mtr.com.hk/res/pdf/rmb-implemented-fare-chart.pdf",
@@ -538,7 +538,7 @@ window.TRIP = {
       KE37: { no: "KE 37", from: "ICN", to: "ORD", leave: "10:40 AM", land: "9:40 AM", time: "13 h", plane: "Boeing 777", legroom: 33 },
       KE170: { no: "KE 170", from: "CKG", to: "ICN", leave: "2:15 AM", land: "6:35 AM", time: "3 h 20 min", plane: "Airbus A321neo", legroom: 31 },
       KE83: { no: "KE 83", from: "ICN", to: "JFK", leave: "8:25 AM", land: "10:00 AM", time: "14 h 35 min", plane: "Boeing 777" },
-      HOP: { no: "9C 8897", air: "Spring Airlines", from: "SHA", to: "CKG", leave: "7:40 AM", land: "10:20 AM", time: "2 h 40 min", plane: "Airbus A321" },
+      HOP: { no: "CA 4576", air: "Air China", from: "PVG", to: "CKG", leave: "12:05 PM", land: "2:55 PM", time: "2 h 50 min" },
       KE82: { no: "KE 82", from: "JFK", to: "ICN", leave: "1:20 PM", land: "5:50 PM", next: true, time: "15 h 30 min", plane: "Airbus A380", legroom: 33, late: true }
     },
     /* The flights on each ticket, by city; nyc meets the flight out in Seoul. Into Shanghai its change is only 1 h 5 min. */
@@ -791,9 +791,9 @@ window.TRIP = {
        Chongqing on the morning of Monday 19 April (hop: the flight named in that day's ckg.hops), have three nights
        there and go to the airport on Thursday night (the organizer: "Thursday the 22nd for the airport"), for the
        flight that lands on day land; early: the same flight a night sooner. checked: the prices' day. */
-    plan: { hop: "morning", land: 23, early: 22, checked: "10 December 2026",
-      why: "The morning flight lands before noon, which leaves Monday afternoon free in Chongqing; to sleep in, the 4:05 PM flight is the same fare and lands at 7:00 PM. Both leave from Hongqiao Terminal 1, so take a taxi from the two's Sunday hotel: the metro line there goes to Terminal 2.",
-      goExtra: "flight 9C 8897, from Terminal 1; a 20 kg checked bag bought online is about CNY 139 ($21), or CNY 17 a kg at the airport" },
+    plan: { hop: "noon", later: "evening", land: 23, early: 22, checked: "10 December 2026",
+      why: "The 12:05 flight is the one picked on Chase Travel: it lands before 3 PM and the fare includes a checked bag. To keep Monday in Shanghai instead, take the 8:00 PM flight. Decide before booking, or within 24 hours, while Chase cancels free; after that Air China's change rules apply, which we have not checked. Both leave from Pudong Airport, across the city from the two's Sunday hotel, so allow an hour or more by taxi.",
+      goExtra: "flight CA 4576; a 20 kg checked bag is included" },
     four: {
       checked: "7 December 2026",
       chi: 1016, nyc: 1017,
@@ -836,7 +836,10 @@ window.TRIP = {
         { air: "Spring Airlines", price: 144, leave: "Mon 19 Apr, 4:05 PM", land: "Mon 19 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg-19",
           other: [
             { what: "morning", air: "Spring Airlines", price: 144, leave: "Mon 19 Apr, 7:40 AM", land: "Mon 19 Apr, 10:20 AM", time: "2 h 40 min", note: "the same low fare" },
-            { what: "full service", air: "Air China", price: 337, leave: "Mon 19 Apr, 11:45 AM", land: "Mon 19 Apr, 2:40 PM", time: "2 h 55 min", note: "China Eastern flies all day for $347" }] },
+            { what: "full service", air: "Air China", price: 337, leave: "Mon 19 Apr, 11:45 AM", land: "Mon 19 Apr, 2:40 PM", time: "2 h 55 min", note: "China Eastern flies all day for $347" },
+            /* Air China from Pudong, as Chase Travel listed them on 10 December 2026; the first is the one picked. */
+            { what: "noon", air: "Air China", port: "sh", bag: true, price: 337, leave: "Mon 19 Apr, 12:05 PM", land: "Mon 19 Apr, 2:55 PM", time: "2 h 50 min" },
+            { what: "evening", air: "Air China", port: "sh", bag: true, price: 337, leave: "Mon 19 Apr, 8:00 PM", land: "Mon 19 Apr, 10:55 PM", time: "2 h 55 min", note: "the same price" }] },
         { air: "Spring Airlines", price: 145, leave: "Tue 20 Apr, 4:05 PM", land: "Tue 20 Apr, 7:00 PM", time: "2 h 55 min", link: "sha-ckg" }],
       homes: [
         { chi: { price: 1087, leave: "Thu 22 Apr, 2:15 AM", night: "Wednesday", land: "Thu 22 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi-22" },
