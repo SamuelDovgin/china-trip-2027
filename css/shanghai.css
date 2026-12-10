@@ -50,3 +50,9 @@
 #shanghai .srcs { margin-top: 0.15rem; }
 #shanghai .scroll-x + .srcs { margin-top: 0.6rem; }
 #shanghai .srcs > span { font-weight: 600; }
+
+/* The train tables keep each pair of times on one line and still fit a phone. */
+#sh-train .sh-times td:nth-child(2) { white-space: nowrap; }
+@media screen and (max-width: 480px) {
+  #sh-train .sh-times th, #sh-train .sh-times td { padding-inline: 0.4rem; }
+}
