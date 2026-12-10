@@ -104,7 +104,7 @@ window.TRIP = {
       more: "#ready", moreLabel: "Season and holidays",
       options: [
         { id: "mar", land: "2027-03-20", title: "Late March: 19 to 29 March", short: "Late March",
-          note: "Low crowds and Shanghai's cherry blossom, but highs of 13°C (55°F) in Beijing, a high dust risk and Two Sessions dates still unknown. Chicago fares are $168 more each for a similar connection, and hotels about 10% less. Visa applications open about 20 December, before the $140 fee's stated end. On path E the Hong Kong week meets Art Basel (23 to 27 March) and Easter (26 to 29 March)." },
+          note: "Low crowds and Shanghai's cherry blossom, but highs of 13°C (55°F) in Beijing, a high dust risk and Two Sessions dates still unknown. Chicago fares are $168 more each for a similar connection, and hotels about 10% less. Visa applications open about 20 December. On path E the Hong Kong week meets Art Basel (23 to 27 March) and Easter (26 to 29 March)." },
         { id: "apr", land: "2027-04-10", title: "Mid-April: 9 to 19 April", short: "Mid-April, 9 to 19 April", rec: true,
           note: "Highs of 21°C (70°F) in both cities, but catkin fluff and dust in Beijing, and the Shanghai Formula 1 weekend ends on 18 April, so book early if your stay overlaps. Our pick: Chicago seats cost $121 less than in mid-May for the same connection, and mild days suit a midday sight and an afternoon on foot. On path E, Hong Kong is warmer (highs of 26°C, 78°F) and the Hong Kong Sevens rugby fills the city on 9 to 11 April." },
         { id: "may", land: "2027-05-08", title: "Mid-May: 7 to 17 May", short: "Mid-May",
@@ -147,7 +147,7 @@ window.TRIP = {
       more: "#ready", moreLabel: "Visa steps",
       options: [
         { id: "visa", title: "Tourist visa for all six", short: "Visas for all six", rec: true,
-          note: "$185 each (the reduced $140 is confirmed only to 31 December 2026), filed online and handed in at the Chicago consulate from about 10 January for mid-April; ready in about four business days. Our pick: it costs about the same as a transit routing, keeps everyone on the cheapest tickets and removes the check-in risk. On path E only the two need one, and visas let them take Cathay Pacific's $1,222 ticket with the Chicago nonstop." },
+          note: "$140 each (the reduced fee was extended through 2027), filed online and handed in at the Chicago consulate from about 10 January for mid-April; ready in about four business days. Our pick: it costs less than a transit routing, keeps everyone on the cheapest tickets and removes the check-in risk. On path E only the two need one, and visas let them take Cathay Pacific's $1,222 ticket with the Chicago nonstop." },
         { id: "mixed", title: "Visa-free transit for the four", short: "Transit for the four",
           mainlandNote: "The four could apply for up to 10 days of visa-free transit on a qualifying onward itinerary. The Chicago routing via Seoul and Amman cost $179 more than the round trip when checked. Separate onward tickets can cause check-in problems. The two still need tourist visas for the longer stay.",
           note: "The four enter without a visa for up to 10 days, flying in via Seoul and home via Amman or Hong Kong 香港 on separate tickets: $179 more from Chicago and $194 from New York, with 26 to 37 hours home. Airlines have refused boarding over separate onward tickets; the two still need visas. On path E it is the two who use transit, entering Beijing from Hong Kong on their normal tickets, as long as the flight home does not connect in Hong Kong; the four need nothing." }
@@ -280,7 +280,7 @@ window.TRIP = {
     /* Hong Kong West Kowloon to Beijing West by fast train, one way: second, first or business class [hk]. */
     hkMove: { value: 187, mid: 275, splurge: 531 },
     hkMoveLabel: "Fast train from Hong Kong West Kowloon to Beijing West",
-    visa: 185,                                          // standard fee; the reduced $140 is confirmed only to 31 Dec 2026 [dates]
+    visa: 140,                                          // reduced fee, extended to 31 Dec 2027 (missions' notices of 10 Dec 2026) [dates]
     /* Comprehensive plan ($100,000-150,000 medical) on a USD 5,000 trip, MoneyGeek averages: $156 at ages 20-50,
        $298 at 65. The two: the average of one traveler under 50 and one at 65 [health; MoneyGeek page, checked 2 Dec 2026]. */
     insurance: { short: 156, long: 227 },
@@ -445,10 +445,10 @@ window.TRIP = {
         how: "Airport Express group tickets for six come to HK$400 to Kowloon station or HK$450 to Hong Kong station (about $9 to 10 each); two taxis with bags are about HK$290 a cab to Tsim Sha Tsui and HK$375 to Central, plus HK$6 a bag (about $13 to 17 each).", seen: "3 Dec 2026",
         url: "https://www.hongkongairport.com/en/transport/to-from-airport/taxis.page",
         dir: "archive/snapshots/hongkongairport.com/en-transport-to-from-airport-taxis-page-c18fc892/20261203T041802Z" },
-      { line: "entry", what: "Tourist (L) visa", value: "$185 a person ($140 through 2026)",
-        how: "The Chicago consulate's standard fee for US citizens; the reduced $140 is confirmed only until 31 December 2026, and no 2027 fee has been announced.", seen: "3 Dec 2026",
-        url: "https://chicago.china-consulate.gov.cn/eng/lsfw/qzsq/202510/t20251022_11738230.htm",
-        dir: "archive/snapshots/chicago.china-consulate.gov.cn/eng-lsfw-qzsq-202510-t20251022-11738230-htm-75a04120/20261203T013007Z" },
+      { line: "entry", what: "Tourist (L) visa", value: "$140 a person",
+        how: "Chinese missions announced on 10 December 2026 that the reduced fee runs through 2027; the US notice was not posted yet.", seen: "10 Dec 2026",
+        url: "https://iq.china-embassy.gov.cn/eng/lsyw/qz/202612/t20261210_12076423.htm",
+        dir: "archive/snapshots/iq.china-embassy.gov.cn/eng-lsyw-qz-202612-t20261210-12076423-htm-8335d53c/20261210T223159Z" },
       { line: "entry", what: "Path E: entering Hong Kong", value: "No visa for US passports, up to 90 days",
         how: "Hong Kong's immigration department lists the United States among the nationalities that may visit for up to 90 days without a visa. The two who go on to Beijing use visa-free transit or a tourist visa as on the other paths.", seen: "2 Dec 2026",
         url: "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
@@ -849,10 +849,10 @@ window.TRIP = {
         { chi: { price: 1137, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "4 h 5 min", link: "ckg-chi" },
           nyc: { price: 1138, leave: "Sat 24 Apr, 2:15 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "1 h 50 min", link: "ckg-nyc" } }],
       short: { land: 22, hop: "morning",
-        hotels: { dates: "19 to 21 April", checked: "9 December 2026", tax: 1.166,     // hyatt.com's Avg/Night leaves out a 10% service charge and 6% VAT
+        hotels: { dates: "19 to 21 April", checked: "10 December 2026", tax: 1.166,     // hyatt.com's Avg/Night leaves out a 10% service charge and 6% VAT
           search: "https://www.hyatt.com/search/hotels/en-US/Chongqing,%20China?checkinDate=2027-04-19&checkoutDate=2027-04-21&rooms=1&adults=2&kids=0&rate=Standard&rateFilter=woh",
-          points: { name: "Hyatt Regency Metropolitan Chongqing", cat: 1, pts: 4500, cny: 628, where: "joined to a big mall by the Jiefangbei{解放碑} monument, the guides' first choice of area" },
-          view: { name: "The Lixury Hotel", cat: 2, pts: 7500, cny: 1021, where: "on floors 58 to 69 of the World Financial Center, a short walk from Hongyadong{洪崖洞}" },
+          points: { name: "The Lixury Hotel", cat: 2, pts: 11500, cny: 1435, where: "on floors 58 to 69 of the World Financial Center, a short walk from Hongyadong{洪崖洞}, in a two-bed room with the club lounge" },
+          plain: { name: "Hyatt Regency Metropolitan Chongqing", pts: 4500, cny: 628, where: "joined to a big mall by the Jiefangbei{解放碑} monument" },
           /* Trip.com's Chongqing list for the same dates, two-night totals with taxes halved; addons notes, section 10 */
           list: "https://us.trip.com/hotels/list?city=4&checkin=2027/04/19&checkout=2027/04/21&adult=2&children=0&crn=1&curr=USD&locale=en-US",
           cash: "Paying cash instead, Trip.com's prices with taxes start at about $30 a night for small high-rise hotels with river views near Hongyadong{洪崖洞}; two that opened in 2025 by the Jiefangbei{解放碑} pedestrian street are $72 (the Pagoda Hotel, a river-view room with two double beds) and $76 (the IntercityHotel, rated 9.7 out of 10); the Westin and the InterContinental are about $184 and $208." } },
@@ -951,7 +951,7 @@ window.TRIP = {
     summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two stay Sunday night, fly to Chongqing 重庆 on Monday for three nights and fly home late on Thursday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, and a guide for the Great Wall and Forbidden City days.",
     timeline: [
       { when: "Mid-December", what: "Settle dates, trip shape, cabin and visas, then book flights; six economy seats held one price on 2 December. The two buy theirs as one multi-city ticket, home from Chongqing." },
-      { when: "Late December", what: "Check the visa fee notices: $140 is confirmed only to 31 December 2026, and we budget $185." },
+      { when: "Late December", what: "Check that the US visa office has posted the 2027 visa fee notice ($140 was extended on 10 December)." },
       { when: "By early January", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
       { when: "January", what: "Book hotels (most cancel free), including Shanghai and Chongqing, and the two's flight to Chongqing; ask guide companies to quote for six." },
@@ -960,7 +960,6 @@ window.TRIP = {
       { when: "Before flying", what: "Set up Alipay and WeChat Pay with a US card, an eSIM and DiDi on three phones; fill in the arrival card online (free)." }
     ],
     open: [
-      "The 2027 visa fee, and whether fingerprints stay waived after 2026.",
       "No guide company has quoted for six for spring 2027; guide costs are list prices.",
       "Which fare type, and so how many free bags, the cheapest Korean Air tickets carry.",
       "Whether the four could take a ninth night (path B).",

@@ -618,21 +618,20 @@
         " takes about " + C.guide.taxiMin + " minutes, so " + wday(d4) + " afternoon is free. On " + wday(K.land - 1) + " they check out at noon and leave the bags at the desk, " +
         "as the four do on their last day in Shanghai, see Hongyadong" + zh("洪崖洞") + " lit up in the evening and leave for the airport by about 10:30 PM for the " +
         time(K0.chi.leave) + " flight; or they keep the room for " + wday(K.land - 1) + " night too. Guides say three days is enough for the city on its own.";
-      /* Where to stay: the Hyatt on points, the step up for a view, and cash prices on Trip.com (C.short.hotels).
+      /* Where to stay: our pick on points, the Hyatt without a lounge, and cash prices on Trip.com (C.short.hotels).
          where: prose with Chinese in braces; cny: hyatt.com's Avg/Night, times tax for the all-in price. */
       var kStay = "", kHotel = " and the hotel";
       if (KH) {
         var kfx = (T.cost && T.cost.fx) || 6.662, kn = kd - 1, num$ = function (n) { return n.toLocaleString("en-US"); };
         var kWhere = function (s) { return prose(s).replace(/\{([^}]+)\}/g, function (m, z) { return zh(z); }); };
         var kAll = function (h) { return h.cny * KH.tax / kfx; };                       // all-in US dollars a night
-        var P = KH.points, Vw = KH.view;
+        var P = KH.points, Pl = KH.plain;
         kHotel = ", and " + num$(P.pts * kn) + " Hyatt points for the hotel";
-        kStay = "<b>Where to stay, a first look:</b> on Hyatt points, the <b>" + prose(P.name) + "</b>, " + kWhere(P.where) + ", is Category " + P.cat + ": " +
-          num$(P.pts) + " points a night, " + num$(P.pts * kn) + " for the " + word(kn) + " nights, against about " + usd(kAll(P)) + " a night in cash, about " +
+        kStay = "<b>Where to stay:</b> our pick, <b>" + prose(P.name) + "</b>, " + kWhere(P.where) + ": " +
+          num$(P.pts) + " Hyatt points a night, " + num$(P.pts * kn) + " for the " + word(kn) + " nights, against about " + usd(kAll(P)) + " a night in cash, about " +
           (Math.round(kAll(P) / P.pts * 1000) / 10) + "&cent; a point. " +
-          (Vw ? "For the view, <b>" + prose(Vw.name) + "</b>, " + kWhere(Vw.where) + ", is " + num$(Vw.pts) + " a night (about " + usd(kAll(Vw)) + " in cash). " : "") +
-          (Vw ? "Both are" : "That is") + " hyatt.com&rsquo;s &ldquo;from&rdquo; price" + (Vw ? "s" : "") + " for " + esc(KH.dates) +
-          ": check each night, and a room with two beds, before booking. " + (KH.cash ? kWhere(KH.cash) + " " : "") +
+          (Pl ? "Without a lounge, <b>" + prose(Pl.name) + "</b>, " + kWhere(Pl.where) + ", is " + num$(Pl.pts) + " a night (about " + usd(kAll(Pl)) + " in cash). " : "") +
+          "These are hyatt.com&rsquo;s prices for " + esc(KH.dates) + ": check each night, and a room with two beds, before booking. " + (KH.cash ? kWhere(KH.cash) + " " : "") +
           "Read on " + esc(KH.checked) + "; whichever they choose, ask for a room with an outside window" + zh("外窗") + ". " +
           link(KH.search, "Hyatt&rsquo;s search, with points") + (KH.list ? " &middot; " + link(KH.list, "Trip.com&rsquo;s list") : "");
       }
@@ -714,7 +713,7 @@
         link(L["pvg-han"], "Shanghai to Hanoi") + " &middot; " + link(L["han-chi"], "to Chicago") + " &middot; " + link(L["han-nyc"], "to New York"),
       "<b>Visas:</b> on tourist visas, our suggestion under Visa or visa-free transit on the <a href=\"#decide\">Start page</a>, the two can leave China any day, from Shanghai or Chongqing. Visa-free transit would fit only the Vietnam way home, " +
         "since the two arrive from Seoul and leave for Vietnam: they would have to leave by 11:59 PM on " + longDay(V.transit) + " (240 hours from the midnight after landing) " +
-        "on a nonstop flight, as a flight to Vietnam through Seoul does not count. That saves the visa, $185 each, but airlines have refused boarding when the onward flight was a separate ticket.",
+        "on a nonstop flight, as a flight to Vietnam through Seoul does not count. That saves the visa fee, about $140 each, but airlines have refused boarding when the onward flight was a separate ticket.",
       "<b>Entering Vietnam:</b> a US passport needs a visa. Each of the two applies online for an e-visa, " + usd(E.evisa) + " for one entry, on the official site, " +
         link(E.portal, "evisa.gov.vn") + " (other sites charge more). It takes " + E.wait + " and can be applied for up to a year ahead; the passport needs six months left after arrival. " +
         "Within the three days before landing at Tan Son Nhat, each also fills in a free pre-arrival form at " + link(E.form, "prearrival.immigration.gov.vn") +

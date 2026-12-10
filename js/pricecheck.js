@@ -53,7 +53,7 @@
       ", Friday 16 to Sunday 18 April, one room for two adults. Read on " + esc(D.read) + " in US dollars; prices change daily.</p>" +
       '<ul class="pc-answer">' +
       "<li><strong>Xikang Road " + zh("西康路") + ":</strong> nothing to claim. Chase's $126 a night ($288 a room for the two nights) is the lowest price that can be cancelled. The cheaper ones, about $115, are non-refundable.</li>" +
-      "<li><strong>Jing'an Temple " + zh("静安寺") + ":</strong> if it is booked on Chase, claim against Priceline: $166 (king) and $182 (two beds) a night against Chase's $185 and $202, about $38 and $40 back per room. It is the best bet, not a sure one.</li>" +
+      "<li><strong>Jing'an Temple " + zh("静安寺") + ":</strong> this is the one we booked. Claim against Priceline: $166 (king) and $182 (two beds) a night against Chase's $185 and $202, about $38 and $40 back per room. It is the best bet, not a sure one.</li>" +
       "<li><strong>To claim:</strong> within 24 hours of booking, open the booking under Trips on Chase Travel and use the price-match button, with the other site's link, the nightly price before tax and a fresh screenshot showing the hotel, dates, guests, room, beds, price and cancellation terms.</li></ul>" +
       '<div class="ew-bar">' + seg("Hotel", "hotel", [["xikang", HOTELS.xikang.name], ["temple", HOTELS.temple.name]]) +
       seg("Room", "room", [["king", ROOMNAMES.king], ["two", ROOMNAMES.two]]) +

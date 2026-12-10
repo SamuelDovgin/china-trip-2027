@@ -537,8 +537,16 @@
     if (r.left < s.left + pad) strip.scrollLeft -= s.left + pad - r.left;
     else if (r.right > s.right - end) strip.scrollLeft += r.right - (s.right - end);
   }
+  /* The tab or section the address names: "#sh-shop", or on the published site …/sh-shop (js/share.js). */
+  function addressId() {
+    var hash = (location.hash || "").replace(/^#/, "");
+    if (hash) return hash;
+    var last = location.pathname.split("/").pop().replace(/\.html$/, "");
+    return window.TRIP_SHARE && Object.prototype.hasOwnProperty.call(window.TRIP_SHARE, last) ? last : "";
+  }
+  window.TripAddressId = addressId;
   function route(scroll) {
-    var id = (location.hash || "").replace(/^#/, "");
+    var id = addressId();
     var target = id ? $(id) : null;
     var view = target ? (target.classList.contains("view") ? target : target.closest(".view")) : null;
     if (Settings.hidden() && (id === "path-E" || (target && target.closest("#hongkong, [data-hong-kong]")))) {
@@ -597,6 +605,9 @@
     }
   });
   window.addEventListener("hashchange", function () { route(true); });
+  /* Back and forward between two addresses that have no "#" fire no hashchange: send one, so that
+     everything that follows a tab change (this router, the "you are here" bar) still hears of it. */
+  window.addEventListener("popstate", function () { if (!location.hash) window.dispatchEvent(new Event("hashchange")); });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-meta]"), function (el) { el.textContent = T.meta[el.getAttribute("data-meta")] || ""; });
   /* Links into the project folder only work when the hub is opened from disk. */
@@ -629,7 +640,7 @@
     $("price-cat").addEventListener("change", function () { priceLimit = STEP; renderPrices(); });
   }
   showSettings();
-  route(!!location.hash);
+  route(!!addressId());
   /* The tabs widen once the web fonts arrive, which can push the current tab out of view again. */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealTab);
   window.addEventListener("load", revealTab);
