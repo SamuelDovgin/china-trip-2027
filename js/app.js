@@ -79,13 +79,13 @@
      Night 0 is the Saturday the group lands; each leg of a path says how many nights a city gets. */
   var WEEKDAY = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
   var NUMBER = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"];
-  var CITY_NAME = { beijing: "Beijing", shanghai: "Shanghai", hong_kong: "Hong Kong" };
+  var CITY_NAME = { beijing: "Beijing", shanghai: "Shanghai", hong_kong: "Hong Kong", chongqing: "Chongqing" };
   var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function num(n) { return NUMBER[n] || String(n); }
   function wd(night) { return WEEKDAY[night % 7]; }
-  function byWay(via) { return via === "train" ? "train" : "train or flight"; }
+  function byWay(via) { return via === "train" || via === "flight" ? via : "train or flight"; }
   function pathOf(id) { return T.paths.filter(function (p) { return p.id === id; })[0] || T.paths[0]; }
   function stops(legs) {
     var out = [], night = 0, via = "";
@@ -114,7 +114,10 @@
     var day = (the ? "the " : "") + wd(st.four.to);
     return st.four.out ? "the four check out on " + day + " and fly home that night" : "the four fly home on " + day;
   }
-  function onward(t) { return t.next.via === "train" ? "take the train to " + t.next.city : "go on to " + t.next.city + " by train or plane"; }
+  function onward(t) {
+    var to = t.next.city;
+    return t.next.via === "train" ? "take the train to " + to : t.next.via === "flight" ? "fly to " + to : "go on to " + to + " by train or plane";
+  }
   var STAY = {
     who: function (st) { return st.kind === "all" ? "All six" : st.kind === "split" ? "All six, then the two" : T.group.longLabel; },
     nights: function (st) {
@@ -125,7 +128,7 @@
     },
     move: function (st) {
       var t = st.two, arrive = t.prev ? cap(byWay(t.via)) + " from " + t.prev.city : "Fly in";
-      if (st.kind === "split") return arrive + " on " + wd(t.from) + "; " + fourHome(st) + ", the two " + (st.four.out ? "fly home " : "") + "on the " + wd(t.to) + " after";
+      if (st.kind === "split") return arrive + " on " + wd(t.from) + "; " + fourHome(st) + ", the two " + (t.next ? onward(t) + " " : st.four.out ? "fly home " : "") + "on the " + wd(t.to) + " after";
       if (st.kind === "all" && t.next) return arrive + "; " + (st.four.next ? "all six take the " + byWay(t.next.via) + " to " + t.next.city + " on " + wd(t.to) : "the four fly home, the two " + onward(t));
       return arrive + (t.next ? ", then the " + byWay(t.next.via) + " to " + t.next.city : ", fly home from " + t.city);
     },
@@ -137,13 +140,14 @@
   function eyebrowText(st, p) {
     var t = st.two, head = "Path " + p.id + " · ";
     if (st.kind === "all") return head + num(t.nights) + " nights for all six" + (st.four.next ? ", then " + t.next.city : "");
-    if (st.kind === "split") return head + num(st.four.nights) + " nights for all six, " + num(t.nights) + " for the two";
+    if (st.kind === "split") return head + num(st.four.nights) + " nights for all six, " + num(t.nights) + " for the two" + (t.next ? ", then " + t.next.city : "");
     return head + num(t.nights) + " nights for the two staying on";
   }
   function whenText(st) {
     var t = st.two, came = t.prev ? " on the " + wd(t.from) + " " + byWay(t.via) + " after " + num(t.prev.nights) + " nights in " + t.prev.city : " on a Saturday";
     if (st.kind === "two") return "The two arrive" + came + " and fly home the next " + wd(t.to);
-    if (st.kind === "split") return "All six arrive" + came + "; " + fourHome(st, true) + (st.four.out ? ", and the two fly home" : " and the two") + " on the " + wd(t.to) + " after";
+    if (st.kind === "split") return "All six arrive" + came + "; " + fourHome(st, true) +
+      (t.next ? (st.four.out ? ", and the two " : " and the two ") + onward(t) : st.four.out ? ", and the two fly home" : " and the two") + " on the " + wd(t.to) + " after";
     var stay = "All six " + (t.prev ? "arrive" : "land") + came + " and stay " + num(t.nights) + " nights";
     if (!t.next) return stay;
     return stay + (st.four.next ? ", then all six " + onward(t) : "; the four fly home on the " + wd(t.to) + ", when the two " + onward(t));

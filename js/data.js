@@ -8,7 +8,7 @@
    Fares and hotel rates were read on 2 December 2026 for 9-18 April 2027 (9-24 April for the two); economy and
    premium economy fares were checked again on 6 December 2026. */
 window.TRIP = {
-  meta: { draft: "Decision draft from checked research", updated: "3 December 2026" },
+  meta: { draft: "Decision draft from checked research", updated: "10 December 2026" },
 
   group: { short: 4, long: 2, shortLabel: "The four", longLabel: "The two staying on" },
 
@@ -62,18 +62,19 @@ window.TRIP = {
     },
     {
       id: "D", line: "l5", name: "Both cities in eight nights", pick: true, tag: "Tight",
-      blurb: "Four nights in Beijing, then the train to Shanghai for four more. The four check out on Sunday, have the day in the city and fly home late that night, landing in Chicago on Monday morning; the two stay on in Shanghai for ten nights.",
+      blurb: "Four nights in Beijing 北京, then the train to Shanghai 上海 for four more. The four check out on Sunday, have the day in the city and fly home late that night, landing in Chicago on Monday morning. The two stay Sunday night, fly to Chongqing 重庆 on Monday for three nights, and fly home late on Thursday night.",
       short: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 4 }],
-      long: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 10 }],
+      long: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 5 }, { move: "flight" }, { city: "Chongqing", zh: "重庆", nights: 3 }],
       pros: [
         "Both cities, with four full days in Shanghai: the last is the Sunday, after checking out at noon, so it needs no hotel night.",
+        "The two get a third city, Chongqing 重庆: hot pot, big shopping streets and night views over its two rivers.",
         "Beijing's three big days still fit: the Temple of Heaven, the Great Wall on Monday and the Forbidden City on Tuesday."
       ],
       cons: [
         "Only three full days in Beijing after a late Saturday arrival, with no slack if wind or rain spoils one.",
         "A packing day and a 4.5-hour train in the middle of a short trip.",
         "The four take Monday off as well as Friday: their flight leaves Pudong at 1:05 AM on Monday and lands at O'Hare at 9:40 AM.",
-        "Ten nights in Shanghai is a long second week for the two."
+        "The two add a flight and a third hotel, and fly home at 2:15 AM."
       ]
     },
     {
@@ -122,7 +123,7 @@ window.TRIP = {
         { id: "C", title: "C: Shanghai for the four", short: "C: Shanghai for the four",
           note: "Eight nights in Shanghai, the easier city with the most shopping; the two go on to Beijing for six. The four miss the Great Wall and the Forbidden City, and the two end in the harder city." },
         { id: "D", title: "D: Both cities in eight nights", short: "D: both cities in eight nights", rec: true,
-          note: "Beijing four nights and Shanghai four; the four check out on Sunday, have the day in Shanghai and fly home at 1:05 AM on Monday, landing that morning, so they take Monday off as well as Friday. The two stay on in Shanghai. Four full Shanghai days, but only three in Beijing and a train day in the middle." },
+          note: "Beijing four nights and Shanghai four; the four check out on Sunday, have the day in Shanghai and fly home at 1:05 AM on Monday, landing that morning, so they take Monday off as well as Friday. The two go on to Chongqing 重庆 on Monday for three nights and fly home from there on Thursday night. Four full Shanghai days, but only three in Beijing and a train day in the middle." },
         { id: "E", title: "E: Hong Kong together, Beijing for two", short: "E: Hong Kong first",
           note: "Seven nights in Hong Kong 香港 for all six; the four fly home from there and the two take the fast train to Beijing 北京 for seven more. The four need no visa and stay in the easiest city for English and cards, but never see the mainland. With the other picks as suggested the group pays about $750 more than A: the four about the same (their dearer flight is offset by no visa and a night fewer), the two about $550 more." }
       ]
@@ -133,7 +134,7 @@ window.TRIP = {
       more: "#ready-flights", moreLabel: "Proposed flights",
       options: [
         { id: "economy", title: "Economy, one stop", short: "Economy via Seoul", rec: true,
-          note: "Korean Air via Seoul, with 2- to 3-hour connections: $1,087 round trip from Chicago with the 1 AM flight home that lands the same morning ($1,016 with 13 to 23 hours in Seoul), $1,017 from New York, and $1,066 for the two flying home from Shanghai on 24 April. Our pick: the cheapest from both cities, and on 2 December six seats on one booking held the same price. To Hong Kong (path E): $1,311 from Chicago via Taipei and $1,073 from New York via Seoul." },
+          note: "Korean Air via Seoul, with 2- to 3-hour connections: $1,087 round trip from Chicago with the 1 AM flight home that lands the same morning ($1,016 with 13 to 23 hours in Seoul), $1,017 from New York, and $1,137 for the two flying home from Chongqing on 23 April. Our pick: the cheapest from both cities, and on 2 December six seats on one booking held the same price. To Hong Kong (path E): $1,311 from Chicago via Taipei and $1,073 from New York via Seoul." },
         { id: "premium", title: "Premium economy", short: "Premium economy",
           note: "$2,371 to $2,409 from Chicago on 6 December (EVA via Taipei 台北), about $1,300 more than economy, on a flight that leaves O'Hare at 12:30 AM, apart from the group. Into Beijing the Taipei-Beijing flight is economy. Korean Air's extra-legroom seats cost about $264 a person instead. To Hong Kong: $2,448 via Los Angeles, also partly economy, or $3,292 on Cathay Pacific's nonstop." },
         { id: "business", title: "Business class", short: "Business",
@@ -201,12 +202,14 @@ window.TRIP = {
        home late that night with no room booked for it. Path D's four have one since 8 December 2026: out of the hotel
        on Sunday 18 April, home at 1:05 AM on Monday 19 [flights: "8 December 2026: the four fly home on Monday"]. It
        counts for day money and for the four's ticket home (openjawNine below), not for hotels; the other paths keep
-       the room until a late flight, so their last night is a hotel night. */
+       the room until a late flight, so their last night is a hotel night. Since 10 December 2026 path D's two go on
+       to Chongqing for three nights and have one too: out of the hotel on Thursday 22 April, home at 2:15 AM on
+       Friday 23. */
     nights: {
       A: { short: { bj: 8, sh: 0 }, long: { bj: 8, sh: 6 } },
       B: { short: { bj: 5, sh: 4 }, long: { bj: 5, sh: 9 } },
       C: { short: { bj: 0, sh: 8 }, long: { bj: 6, sh: 8 } },
-      D: { short: { bj: 4, sh: 4, dayOut: 1 }, long: { bj: 4, sh: 10 } },
+      D: { short: { bj: 4, sh: 4, dayOut: 1 }, long: { bj: 4, sh: 5, cq: 3, dayOut: 1 } },
       E: { short: { hk: 7 }, long: { hk: 7, bj: 7 } }
     },
     flights: {
@@ -215,6 +218,8 @@ window.TRIP = {
          6 December 2026 with the flight home that lands the same day (it leaves around 1 AM): change both together.
          Business is from 2 December: the cheapest fare with a connection under about 5 hours.
          beijing and shanghai: 9-18 April. openjaw: into Beijing 9 April, home from Shanghai 24 April (the two).
+         openjawCq: into Beijing 9 April, home from Chongqing 23 April (path D's two, since 10 December 2026; economy
+         only, read that day, and the ticket home from Shanghai stands in for the other cabins).
          openjawShort: the four's open jaw home on Sunday 18 April, late on the Saturday night (path D until
          8 December 2026). openjawNine: home on Monday 19 April, late on the Sunday night (paths B and D). Where a
          cabin has neither, the open jaw stands in.
@@ -223,7 +228,7 @@ window.TRIP = {
          hongkong: round trip 9-16 April (path E, the four). hkbj: into Hong Kong 9 April, home from Beijing 24 April
          (path E, the two), on fares whose return does not connect in Hong Kong [hk: hong_kong_entry_flights_routing.md]. */
       chicago: {
-        economy: { beijing: 1087, openjaw: 1066, openjawShort: 1087, openjawNine: 1016, shanghai: 1087,
+        economy: { beijing: 1087, openjaw: 1066, openjawShort: 1087, openjawNine: 1016, openjawCq: 1137, shanghai: 1087,
                    hongkong: 1311, hkbj: 1267 },      // Korean Air via Seoul [flights]. EVA via Taipei; Korean Air via Seoul both ways [hk]
         premium: { beijing: 2371, openjaw: 2409, openjawShort: 2409, openjawNine: 2371, shanghai: 2371,
                    hongkong: 2448, hkbj: 2538 },      // EVA via Taipei, partly economy into Beijing [flights]. United via LA; EVA [hk]
@@ -231,7 +236,7 @@ window.TRIP = {
                     hongkong: 6614, hkbj: 6403 }      // normal connections [dates]. Cathay via Seattle; EVA [hk]
       },
       nyc: {
-        economy: { beijing: 1017, openjaw: 1067, openjawShort: 1017, openjawNine: 1017, shanghai: 1017,
+        economy: { beijing: 1017, openjaw: 1067, openjawShort: 1017, openjawNine: 1017, openjawCq: 1138, shanghai: 1017,
                    hongkong: 1073, hkbj: 1129 },      // Korean Air, the 1:20 PM flight from JFK [flights]. Korean Air via Seoul [hk]
         premium: { beijing: 1505, openjaw: 2659, openjawShort: 2708, openjawNine: 2509, shanghai: 1352,
                    hongkong: 2310, hkbj: 3993 },      // Air China; American and JAL via Tokyo [flights]. United via LA; EVA, two results [hk]
@@ -252,6 +257,7 @@ window.TRIP = {
     hotel: {                                            // per twin room per night, all-in (taxes and fees) [stay]
       bj: { value: 100, mid: 150, splurge: 490 },       // medians, 10-17 April, Wangfujing and nearby [stay]
       sh: { value: 105, mid: 175, splurge: 355 },       // central medians, 18-24 April [stay]
+      cq: { value: 75, mid: 110, splurge: 200 },        // 19-22 April: small high-rise hotels, the Hyatt Regency Metropolitan's cash rate, the Westin and InterContinental [chongqing_flights_hotels.md]
       hk: { value: 104, mid: 165, splurge: 272 },       // three-, four- and five-star medians, 9-16 April [hk: hong_kong_areas_hotels.md]
       dateFactor: { mar: 0.9, apr: 1, may: 1 },         // March is an estimate: Beijing 6-13 March ran 0.86 [stay]
       dateFactorHk: { mar: 1, apr: 1, may: 0.87 }       // the same Hong Kong hotels in 7-14 May; late March overlaps Art Basel, so no discount [hk]
@@ -267,6 +273,8 @@ window.TRIP = {
       full: { bj: { fixed: 285, perDay: 385, pairShare: 0.85 }, sh: { fixed: 165, perDay: 385, pairShare: 0.85 }, transfersIncluded: true }
     },
     train: { value: 100, mid: 160, splurge: 300 },      // Beijing South to Shanghai Hongqiao, one way, second, first or business class, with booking fee [stay]
+    flightCq: 165,                        // path D's two, Shanghai Hongqiao to Chongqing on Spring Airlines, $144, plus a 20 kg bag bought online, CNY 139 ($21), 10 December [chongqing_flights_hotels.md]
+    flightCqLabel: "Flight from Shanghai to Chongqing, with a checked bag",
     airportRun: 15,                                     // per person each way: pre-booked 15-seat van from Capital, $90 for six [stay]
     airportRunHk: 15,                                   // per person each way: Airport Express group ticket or a share of two taxis [hk]
     /* Hong Kong West Kowloon to Beijing West by fast train, one way: second, first or business class [hk]. */
@@ -277,7 +285,7 @@ window.TRIP = {
        $298 at 65. The two: the average of one traveler under 50 and one at 65 [health; MoneyGeek page, checked 2 Dec 2026]. */
     insurance: { short: 156, long: 227 },
     phone: { short: 35, long: 45 },                     // unlimited-data eSIM, 10 days or 15 days [stay]
-    caveat: "Fares and hotel rates were read on 2 December 2026 and will move. Insurance is comprehensive cover priced on a $5,000 trip, less for a cheaper trip or medical-only cover; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment. Guide prices are list prices, not quotes.",
+    caveat: "Fares and hotel rates were read from 2 to 10 December 2026 and will move. Insurance is comprehensive cover priced on a $5,000 trip, less for a cheaper trip or medical-only cover; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment. Guide prices are list prices, not quotes.",
 
     /* Where each cost input comes from, for the Budget page. line = a TripModel.LINES key, or "fx".
        value matches the number above; dir is the saved copy, relative to the project folder. */
@@ -342,6 +350,10 @@ window.TRIP = {
         how: "Cheapest well-timed economy round trips for 19-26 March and 7-14 May against 9-16 April: from Chicago $1,350 both times (Korean Air via Seoul, United via Los Angeles), from New York $1,168 (Korean Air) and $1,093 (Philippine Airlines via Manila). Applied to every cabin and to the open jaw.", seen: "3 Dec 2026",
         url: "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDdqBRIDT1JEcgUSA0hLRxoaEgoyMDI3LTA1LTE0agUSA0hLR3IFEgNPUkRAAUgBmAEB&curr=USD&hl=en&gl=us",
         dir: "archive/snapshots/google.com/travel-flights-search-tfs-ghoscjiwmjctmdutmddqbridt1jecgusa0hlrxoaegoy-826163bf/20261203T041826Z" },
+      { line: "flights", what: "Path D's two: economy into Beijing, home from Chongqing", value: "$1,137 from Chicago; $1,138 from New York",
+        how: "Korean Air via Seoul on Google Flights, one adult, taxes in: out on 9 April with the group, home on the 2:15 AM flight from Chongqing on 23 April. Premium economy and business were not priced.", seen: "10 Dec 2026",
+        url: "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yM2oHCAESA0NLR3IHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+        dir: "archive/snapshots/google.com/travel-flights-search-tfs-cbwqahpoegoymdi3lta0lta5ih4ka09srbikmjayny0w-a4017b2a/20261210T160721Z" },
       { line: "hotels", what: "Beijing, good value twin room, 10-17 April", value: "$100 a room a night",
         how: "Median all-in rate of 46 value twin rooms on Trip.com (middle half $77 to $109), taxes and fees in.", seen: "2 Dec 2026",
         url: "https://us.trip.com/hotels/list?city=1&checkin=2027/04/10&checkout=2027/04/17&adult=2&children=0&crn=1&curr=CNY&locale=en-US&listFilters=8~31*8*31*2%2C16~4*16*4*2%2C4~2*4*2*2",
@@ -369,6 +381,10 @@ window.TRIP = {
       { line: "hotels", what: "Hotel rates in other windows", value: "Late March 0.9 of mid-April (estimate); mid-May the same",
         how: "The same hotels' median against mid-April: 0.86 in Beijing for 6-13 March (late March was not sampled) and 1.00 in both cities in mid-May.", seen: "2 Dec 2026",
         url: "", dir: "data/prices/beijing_neighborhoods_hotels.csv" },
+      { line: "hotels", what: "Chongqing, comfortable twin room, 19-22 April", value: "$110 a room a night",
+        how: "The Hyatt Regency Metropolitan's cash price by Jiefangbei, CNY 630 a night plus 10% service and 6% tax. Good value ($75) is the newer small hotels by the walking street and splurge ($200) the Westin and InterContinental, on Trip.com for 19-21 April.", seen: "10 Dec 2026",
+        url: "https://www.hyatt.com/hyatt-regency/en-US/ckgro-hyatt-regency-metropolitan-chongqing",
+        dir: "archive/snapshots/hyatt.com/shop-rooms-ckgro-checkindate-2027-04-19-checkoutdate-2027-04-22-rooms-85c3bdcb/20261210T155731Z" },
       { line: "hotels", what: "Hong Kong, three-star twin room, 9-16 April", value: "$104 a room a night",
         how: "Median all-in rate (HK$820) of 15 three-star rooms on Trip.com in Tsim Sha Tsui, Central, Wan Chai and Causeway Bay, Mong Kok, Sheung Wan and North Point. All-in means the displayed rate, which already includes the 10% service charge, plus the 3% hotel tax.", seen: "3 Dec 2026",
         url: "https://us.trip.com/hotels/list?city=58&checkin=2027/04/09&checkout=2027/04/16&adult=2&children=0&crn=1&curr=HKD&locale=en-US&listFilters=8~142*8*142*2%2C16~3*16*3*2",
@@ -417,6 +433,10 @@ window.TRIP = {
         how: "A pre-booked 15-seat van from Capital Airport for six and their bags is $90; two metered taxis would be about $8 each. Left out when a guide option already includes the runs.", seen: "2 Dec 2026",
         url: "https://www.tour-beijing.com/airport/",
         dir: "archive/snapshots/tour-beijing.com/airport-76d05db1/20261202T192134Z" },
+      { line: "ground", what: "Path D: the two's flight, Shanghai Hongqiao to Chongqing, 19 April", value: "$165 each ($144 fare and $21 for a bag)",
+        how: "Spring Airlines 9C 8897 at 7:40 AM on Google Flights, with a 20 kg checked bag at Spring's online price of CNY 139 for flights of 1,000 to 1,999 km.", seen: "10 Dec 2026",
+        url: "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTE5agcIARIDUFZHagcIARIDU0hBcgcIARIDQ0tHQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
+        dir: "archive/snapshots/google.com/travel-flights-search-tfs-cbwqahonegoymdi3lta0lte5agciaridufzhagciarid-21b4f9f5/20261210T161251Z" },
       { line: "ground", what: "Path E: fast train, Hong Kong West Kowloon to Beijing West, one way", value: "Second $187; first $275; business $531",
         how: "Published fares of CNY 1,248, 1,832 and 3,539 (HK$1,458, 2,140 and 4,133 when bought in Hong Kong dollars), on the one daytime train, G382 (11:19 to 19:30 in the operator's timetable).", seen: "3 Dec 2026",
         url: "https://www.highspeed.mtr.com.hk/res/pdf/rmb-implemented-fare-chart.pdf",
@@ -487,6 +507,9 @@ window.TRIP = {
       oj19: { into: "bj", from: "sh", home: [
                 { price: 1016, leave: "Mon 19 Apr, 1:05 AM", night: "Sunday", land: "Mon 19 Apr, 9:40 AM", seoul: "6 h 35 min" }],
               nyc: 1017, premium: 2371, premiumNyc: { price: 2509, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
+      ck23: { into: "bj", from: "cq", checked: "10 December 2026", home: [
+                { price: 1137, leave: "Fri 23 Apr, 2:15 AM", night: "Thursday", land: "Fri 23 Apr, 9:40 AM", seoul: "4 h 5 min" }],
+              nyc: 1138 },        // premium economy not priced home from Chongqing
       oj24: { into: "bj", from: "sh", home: [
                 { price: 1066, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h 35 min" }],
               nyc: 1067, premium: 2409, premiumNyc: { price: 2659, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
@@ -494,7 +517,7 @@ window.TRIP = {
                 { price: 1066, leave: "Sat 24 Apr, 1:30 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h" }],
               nyc: 1017, premium: 2409, premiumNyc: { price: 2590, how: "China Airlines via Taipei 台北, 2 h 50 min change" } }
     },
-    paths: { A: { four: "bjrt", two: "oj24" }, B: { four: "oj19", two: "oj24" }, C: { four: "shrt", two: "roj24" }, D: { four: "oj19", two: "oj24" } },
+    paths: { A: { four: "bjrt", two: "oj24" }, B: { four: "oj19", two: "oj24" }, C: { four: "shrt", two: "roj24" }, D: { four: "oj19", two: "ck23" } },
     /* Korean Air's extra-legroom seat, per flight in economy; flights from Seoul are charged in won.
        KRW per USD from X-Rates, 6 December 2026. */
     legroom: { long: 150, longKrw: 150000, short: 30, shortKrw: 30000, krwPerUsd: 1317.23,
@@ -504,7 +527,8 @@ window.TRIP = {
        with "Flight details" open on 7 December 2026 [flights]: local times; next means it lands the next day; legroom
        in inches. The flights home were the same on Sunday 18 and Monday 19 April. */
     airports: { ORD: ["Chicago O'Hare", ""], JFK: ["New York JFK", ""], ICN: ["Seoul Incheon", ""],
-                PEK: ["Beijing Capital", "首都机场"], PVG: ["Shanghai Pudong", "浦东机场"] },
+                PEK: ["Beijing Capital", "首都机场"], PVG: ["Shanghai Pudong", "浦东机场"],
+                SHA: ["Shanghai Hongqiao", "虹桥机场"], CKG: ["Chongqing Jiangbei", "江北机场"] },
     legs: {
       KE38: { no: "KE 38", from: "ORD", to: "ICN", leave: "12:20 PM", land: "4:50 PM", next: true, time: "14 h 30 min", plane: "Boeing 777", legroom: 33 },
       KE863: { no: "KE 863", from: "ICN", to: "PEK", leave: "8:00 PM", land: "9:30 PM", time: "2 h 30 min", plane: "Boeing 737", legroom: 30 },
@@ -512,10 +536,13 @@ window.TRIP = {
       KE864: { no: "KE 864", from: "PEK", to: "ICN", leave: "1:30 AM", land: "4:40 AM", time: "2 h 10 min", plane: "Boeing 737", legroom: 30 },
       KE894: { no: "KE 894", from: "PVG", to: "ICN", leave: "1:05 AM", land: "4:05 AM", time: "2 h", plane: "Airbus A321neo", legroom: 31 },
       KE37: { no: "KE 37", from: "ICN", to: "ORD", leave: "10:40 AM", land: "9:40 AM", time: "13 h", plane: "Boeing 777", legroom: 33 },
+      KE170: { no: "KE 170", from: "CKG", to: "ICN", leave: "2:15 AM", land: "6:35 AM", time: "3 h 20 min", plane: "Airbus A321neo", legroom: 31 },
+      KE83: { no: "KE 83", from: "ICN", to: "JFK", leave: "8:25 AM", land: "10:00 AM", time: "14 h 35 min", plane: "Boeing 777" },
+      HOP: { no: "9C 8897", air: "Spring Airlines", from: "SHA", to: "CKG", leave: "7:40 AM", land: "10:20 AM", time: "2 h 40 min", plane: "Airbus A321" },
       KE82: { no: "KE 82", from: "JFK", to: "ICN", leave: "1:20 PM", land: "5:50 PM", next: true, time: "15 h 30 min", plane: "Airbus A380", legroom: 33, late: true }
     },
     /* The flights on each ticket, by city; nyc meets the flight out in Seoul. Into Shanghai its change is only 1 h 5 min. */
-    flights: { out: { bj: ["KE38", "KE863"], sh: ["KE38", "KE891"] }, home: { bj: ["KE864", "KE37"], sh: ["KE894", "KE37"] }, nyc: "KE82",
+    flights: { out: { bj: ["KE38", "KE863"], sh: ["KE38", "KE891"] }, home: { bj: ["KE864", "KE37"], sh: ["KE894", "KE37"], cq: ["KE170", "KE37"] }, nyc: "KE82", nycHome: "KE83",
                nycAlt: { sh: "Korean Air's 2:00 AM Friday flight from JFK (late Thursday night) waits 2 h 20 min in Seoul and lands at Pudong at 9:40 AM on Saturday, for the same $1,017." } },
     links: {
       bjrt: {
@@ -538,6 +565,9 @@ window.TRIP = {
         nyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMTlqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIAZgBAw&curr=USD&hl=en&gl=us",
         premium: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0xOWoFEgNQVkdqBRIDU0hBcgUSA09SREABSAKYAQM&curr=USD&hl=en&gl=us",
         premiumNyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMTlqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIApgBAw&curr=USD&hl=en&gl=us" },
+      ck23: {
+        url: "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yM2oHCAESA0NLR3IHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
+        nyc: "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA0NLR3IHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD" },
       oj24: {
         url: "https://www.google.com/travel/flights/search?tfs=GiESCjIwMjctMDQtMDlqBRIDT1JEcgUSA1BFS3IFEgNQS1gaIRIKMjAyNy0wNC0yNGoFEgNQVkdqBRIDU0hBcgUSA09SREABSAGYAQM&curr=USD&hl=en&gl=us",
         nyc: "https://www.google.com/travel/flights/search?tfs=GigSCjIwMjctMDQtMDlqBRIDSkZLagUSA0VXUnIFEgNQRUtyBRIDUEtYGigSCjIwMjctMDQtMjRqBRIDUFZHagUSA1NIQXIFEgNKRktyBRIDRVdSQAFIAZgBAw&curr=USD&hl=en&gl=us",
@@ -757,6 +787,13 @@ window.TRIP = {
   twoHome: {
     checked: "7 to 9 December 2026",
     nights: 4,
+    /* Chongqing, decided by the organizer on 10 December 2026: path D's two stay Sunday night in Shanghai, fly to
+       Chongqing on the morning of Monday 19 April (hop: the flight named in that day's ckg.hops), have three nights
+       there and go to the airport on Thursday night (the organizer: "Thursday the 22nd for the airport"), for the
+       flight that lands on day land; early: the same flight a night sooner. checked: the prices' day. */
+    plan: { hop: "morning", land: 23, early: 22, checked: "10 December 2026",
+      why: "The morning flight lands before noon, which leaves Monday afternoon free in Chongqing; to sleep in, the 4:05 PM flight is the same fare and lands at 7:00 PM. Both leave from Hongqiao Terminal 1, so take a taxi from the two's Sunday hotel: the metro line there goes to Terminal 2.",
+      goExtra: "flight 9C 8897, from Terminal 1; a 20 kg checked bag bought online is about CNY 139 ($21), or CNY 17 a kg at the airport" },
     four: {
       checked: "7 December 2026",
       chi: 1016, nyc: 1017,
@@ -908,13 +945,13 @@ window.TRIP = {
 
   brief: {
     title: "China, spring 2027: what we need to decide",
-    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning, and two stay on. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, and a guide for the Great Wall and Forbidden City days.",
+    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two stay Sunday night, fly to Chongqing 重庆 on Monday for three nights and fly home late on Thursday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, and a guide for the Great Wall and Forbidden City days.",
     timeline: [
-      { when: "Mid-December", what: "Settle dates, trip shape, cabin and visas, then book flights; six economy seats held one price on 2 December." },
+      { when: "Mid-December", what: "Settle dates, trip shape, cabin and visas, then book flights; six economy seats held one price on 2 December. The two buy theirs as one multi-city ticket, home from Chongqing." },
       { when: "Late December", what: "Check the visa fee notices: $140 is confirmed only to 31 December 2026, and we budget $185." },
       { when: "By early January", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
-      { when: "January", what: "Book hotels (most cancel free), including Shanghai; ask guide companies to quote for six." },
+      { when: "January", what: "Book hotels (most cancel free), including Shanghai and Chongqing, and the two's flight to Chongqing; ask guide companies to quote for six." },
       { when: "Late March", what: "Book the Great Wall van or guide (deposit about two weeks ahead); Mutianyu tickets open 15 to 30 days ahead." },
       { when: "From 30 March", what: "Train tickets to Shanghai go on sale; Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
       { when: "Before flying", what: "Set up Alipay and WeChat Pay with a US card, an eSIM and DiDi on three phones; fill in the arrival card online (free)." }
@@ -923,7 +960,7 @@ window.TRIP = {
       "The 2027 visa fee, and whether fingerprints stay waived after 2026.",
       "No guide company has quoted for six for spring 2027; guide costs are list prices.",
       "Which fare type, and so how many free bags, the cheapest Korean Air tickets carry.",
-      "Whether the four could take a ninth night (path B), and whether the New York traveler is one of the four, as the estimate assumes.",
+      "Whether the four could take a ninth night (path B).",
       "Whether all six start in Hong Kong 香港 (path E), for about $750 more."
     ]
   },

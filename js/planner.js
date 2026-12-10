@@ -57,11 +57,13 @@
      the path picked there (window.TripPicks, from app.js) both ways. "hk-sh" and "custom" are the planner's own. */
   var T = window.TRIP || { paths: [] };
   var CITY_OF = { "Beijing": "beijing", "Shanghai": "shanghai", "Hong Kong": "hong_kong" };
+  /* A city the planner has no cards for (Chongqing, decided for the two on 10 December 2026; its days are to be
+     planned later) is left out of the legs, and laterNote() says so under the days. It comes last on its path. */
   function pathLegs(p) {
     var four = p.short.filter(function (l) { return !l.move; });
     /* dayOut (T.cost.nights): the four's last day, after their last night, before a flight home that night. */
     var out = (((T.cost && T.cost.nights[p.id]) || {}).short || {}).dayOut || 0;
-    return p.long.filter(function (l) { return !l.move; }).map(function (l, i) {
+    return p.long.filter(function (l) { return !l.move && CITY_OF[l.city]; }).map(function (l, i) {
       var f = four[i] && four[i].city === l.city ? four[i] : null, days = f ? f.nights + (i === four.length - 1 ? out : 0) : 0;
       return [CITY_OF[l.city], l.nights, !f ? "The two who stay" : days >= l.nights ? "All six" : "All six for " + days + " days, then the two"];
     });
@@ -203,7 +205,7 @@
   }
   function defaults() {
     var route = Picks && isPath(Picks.get().path) ? Picks.get().path : ROUTES[0].id;
-    return { v: 1, route: route, start: (Picks && Picks.land()) || "2027-04-10", legs: freshLegs(route), plans: {}, base: {}, saved: [], deckCity: null, deckType: "", deckTag: "", deckPrice: "", deckSaved: false };
+    return { v: 2, route: route, start: (Picks && Picks.land()) || "2027-04-10", legs: freshLegs(route), plans: {}, base: {}, saved: [], deckCity: null, deckType: "", deckTag: "", deckPrice: "", deckSaved: false };
   }
   function clean(s) {
     var d = defaults();
@@ -214,6 +216,10 @@
     });
     if (OLD_ROUTE[out.route]) out.route = OLD_ROUTE[out.route];
     if (!ROUTES.some(function (r) { return r.id === out.route; })) out.route = "custom";
+    /* v2 (10 December 2026): path D's two leave Shanghai for Chongqing after five nights, so a saved path-D plan
+       takes the new legs once; its day plans stay. */
+    if (s.v !== 2 && out.route === "D") out.legs = freshLegs("D");
+    out.v = 2;
     if (!out.legs.length) out.legs = freshLegs(out.route);
     if (typeof out.plans !== "object" || !out.plans) out.plans = {};
     Object.keys(out.plans).forEach(function (city) {
@@ -453,7 +459,7 @@
     var flags = [];
     if (d.first && d.leg === 0) flags.push("Arrival day: keep it light");
     else if (d.first) flags.push("Travel day: keep it light");
-    if (d.last && d.leg === state.legs.length - 1) flags.push("Last night");
+    if (d.last && d.leg === state.legs.length - 1 && !laterNote(state.route)) flags.push("Last night");
     return "<article class=\"pl-day c-" + d.city + "\" id=\"pl-day-" + d.n + "\">" +
       "<header class=\"pl-day-head\">" +
         "<div class=\"pl-day-no\"><b>" + d.n + "</b><span>Day</span></div>" +
@@ -469,6 +475,14 @@
       "<div class=\"pl-slots\">" + slots + "</div>" +
     "</article>";
   }
+  function laterNote(route) {
+    var p = (T.paths || []).filter(function (x) { return x.id === route; })[0];
+    return (p ? p.long.filter(function (l) { return !l.move && !CITY_OF[l.city]; }) : []).map(function (l) {
+      return "<div class=\"note pl-later\"><strong>Then " + esc(l.city) + (l.zh ? " <span class=\"zh\" lang=\"zh-Hans\">" + esc(l.zh) + "</span>" : "") +
+        ", " + l.nights + " nights for the two</strong><span>Its days are not planned yet; flights and hotels are under " +
+        "<a href=\"#flights-two\">Flights</a> and <a href=\"#ht-ckg\">Hotels</a>.</span></div>";
+    }).join("");
+  }
   function renderTrip() {
     var days = tripDays(), html = "";
     state.legs.forEach(function (leg, li) {
@@ -477,6 +491,7 @@
       html += "<section class=\"pl-leg c-" + leg.city + "\">" + legHeader(leg, li, ld) + "<div class=\"pl-days\">" + ld.map(dayHTML).join("") + "</div></section>";
     });
     if (!days.length) html = "<p>There are no visible days on this route.</p>";
+    else html += laterNote(state.route);
     if (state.route === "custom") {
       html += "<div class=\"pl-leg-add\">" + (state.legs.length < 4 ? "<button type=\"button\" class=\"btn quiet\" data-act=\"add-leg\">" + icon("plus") + "Add another city</button>" : "") +
         (state.legs.length > 1 && showCity(state.legs[state.legs.length - 1].city) ? "<button type=\"button\" class=\"btn quiet\" data-act=\"drop-leg\">" + icon("x") + "Remove the last city</button>" : "") + "</div>";
@@ -894,7 +909,7 @@
 
   /* ---------- plan files ---------- */
   function planFile() {
-    return { app: "china27-planner", version: 1, saved_at: new Date().toISOString(), cards_built: P.built, start: state.start, route: state.route, legs: state.legs, plans: state.plans, base: state.base, saved: state.saved };
+    return { app: "china27-planner", version: 1, v: state.v, saved_at: new Date().toISOString(), cards_built: P.built, start: state.start, route: state.route, legs: state.legs, plans: state.plans, base: state.base, saved: state.saved };
   }
   function planText() {
     var lines = ["China 2027 plan", ""];

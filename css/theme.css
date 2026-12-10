@@ -27,6 +27,7 @@
   --bj: #c9271c; --bj-2: #e0a106; --bj-soft: #fdf0ec; --bj-deep: #7a1810;
   --sh: #0b6f6b; --sh-2: #b5873c; --sh-soft: #e9f4f1; --sh-deep: #08332f;
   --hk: #db1476; --hk-2: #0a9fcb; --hk-soft: #fdebf3; --hk-deep: #14103a;
+  --cq: #7a3fb0; --cq-2: #c9681f; --cq-soft: #f3ecfa; --cq-deep: #2c124a;
   --city: var(--seal); --city-2: var(--l6); --city-soft: var(--wash); --city-deep: var(--ink);
   --type: var(--muted);
   --font-display: "Bricolage Grotesque", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -43,6 +44,7 @@
     --bj: #ff6650; --bj-2: #f5c04a; --bj-soft: #2a1a18; --bj-deep: #ffb8aa;
     --sh: #3cc4b9; --sh-2: #dcb070; --sh-soft: #14262a; --sh-deep: #b5efe6;
     --hk: #ff5aa8; --hk-2: #4fd0f5; --hk-soft: #2a1726; --hk-deep: #ffd0e6;
+    --cq: #b995ff; --cq-2: #ffab66; --cq-soft: #1f1830; --cq-deep: #e4d6ff;
     color-scheme: dark;
   }
 }
@@ -57,6 +59,7 @@
   --bj: #ff6650; --bj-2: #f5c04a; --bj-soft: #2a1a18; --bj-deep: #ffb8aa;
   --sh: #3cc4b9; --sh-2: #dcb070; --sh-soft: #14262a; --sh-deep: #b5efe6;
   --hk: #ff5aa8; --hk-2: #4fd0f5; --hk-soft: #2a1726; --hk-deep: #ffd0e6;
+  --cq: #b995ff; --cq-2: #ffab66; --cq-soft: #1f1830; --cq-deep: #e4d6ff;
   color-scheme: dark;
 }
 
@@ -64,6 +67,7 @@
 /* --city-deep turns pale in dark mode; --city-on-white stays dark, for text on a surface that is white in both */
 .c-beijing, #beijing { --city: var(--bj); --city-2: var(--bj-2); --city-soft: var(--bj-soft); --city-deep: var(--bj-deep); --city-on-white: #7a1810; }
 .c-shanghai, #shanghai { --city: var(--sh); --city-2: var(--sh-2); --city-soft: var(--sh-soft); --city-deep: var(--sh-deep); --city-on-white: #08332f; }
+.c-chongqing { --city: var(--cq); --city-2: var(--cq-2); --city-soft: var(--cq-soft); --city-deep: var(--cq-deep); --city-on-white: #3a1766; }
 .c-hong_kong, #hongkong { --city: var(--hk); --city-2: var(--hk-2); --city-soft: var(--hk-soft); --city-deep: var(--hk-deep); }
 .t-do { --type: var(--t-do); } .t-wander { --type: var(--t-wander); } .t-eat { --type: var(--t-eat); }
 .t-night { --type: var(--t-night); } .t-trip { --type: var(--t-trip); } .t-classic { --type: var(--t-classic); }
