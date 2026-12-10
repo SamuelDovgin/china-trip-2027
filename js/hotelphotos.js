@@ -1,9 +1,9 @@
-/* The photo comparison of the two Jing'an hotels for 16 to 18 April, on the Hotels tab: pictures side by side by
-   subject, in a dialog, with a large two-up viewer. The pictures and their data are in
-   img/private/shanghai/hotels/ (saved from Trip.com, never published), so the buttons stay hidden wherever that
-   folder is missing, such as the live site. Data: img/private/shanghai/hotels/photos.js, written by
-   tools/build_hotel_photos.py. Styles: css/hotelphotos.css; the dialog frame and the segmented buttons come from
-   css/sidenote-edit.css. The link #hotel-photos opens it. */
+/* The comparison of the two Jing'an hotels for 16 to 18 April, on the Hotels tab, in a dialog: pictures side by
+   side by subject, with a large two-up viewer. The pictures and their data are in img/private/shanghai/hotels/
+   (saved from Trip.com, never published). Where that folder is missing, as on the live site, the dialog shows our
+   notes and suggestion instead, with a link to each hotel's photos on Trip.com (data: js/hotelcompare.js). Both
+   data files are written by tools/build_hotel_photos.py. Styles: css/hotelphotos.css; the dialog frame and the
+   segmented buttons come from css/sidenote-edit.css. The link #hotel-photos opens it. */
 (function () {
   "use strict";
   var view = document.getElementById("hotels");
@@ -11,12 +11,18 @@
   var BASE = "img/private/shanghai/hotels/";
   var HOTELS = ["temple", "xikang"];
   var EDGE = { temple: "Jing'an Temple ahead", xikang: "Xikang Road ahead", even: "About even" };
-  var D, dlg, body, light, state = { cat: "room", src: "all" }, at = { temple: 0, xikang: 0 }, active = "temple";
+  var D, shots, dlg, body, light, state = { cat: "room", src: "all" }, at = { temple: 0, xikang: 0 }, active = "temple";
 
-  var tag = document.createElement("script");
-  tag.src = BASE + "photos.js";
-  tag.onload = ready;
-  document.head.appendChild(tag);
+  function load(src, done, failed) {
+    var tag = document.createElement("script");
+    tag.src = src;
+    tag.onload = done;
+    if (failed) tag.onerror = failed;
+    document.head.appendChild(tag);
+  }
+  load(BASE + "photos.js", function () { ready(window.HOTEL_PHOTOS); }, function () {
+    load("js/hotelcompare.js", function () { ready(window.HOTEL_COMPARE); });
+  });
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function zh(t) { return t ? '<span class="zh" lang="zh-Hans">' + esc(t) + "</span>" : ""; }
@@ -34,11 +40,15 @@
     return [p.g ? "Guest's photo" : "Hotel's photo", month(p.m), p.r, p.w].filter(Boolean).map(esc).join(" · ");
   }
 
-  function ready() {
-    D = window.HOTEL_PHOTOS;
-    if (!D || !D.photos || !D.photos.length) return;
+  function ready(data) {
+    D = data;
+    if (!D || !D.cats || !D.cats.length) return;
+    shots = !!(D.photos && D.photos.length);
     if (!D.cats.some(function (c) { return c.key === state.cat; })) state.cat = D.cats[0].key;
     Array.prototype.forEach.call(view.querySelectorAll("[data-hp-row]"), function (el) { el.hidden = false; });
+    if (!shots) Array.prototype.forEach.call(view.querySelectorAll("[data-hp-open]"), function (el) {
+      el.textContent = el.textContent.replace(/ in photos$/, "");
+    });
     view.addEventListener("click", function (e) { if (e.target.closest("[data-hp-open]")) open(); });
     window.addEventListener("hashchange", fromHash);
     fromHash();
@@ -50,7 +60,23 @@
       "<h3>" + esc(i.short) + " " + zh(i.zh) + "</h3>" +
       '<p class="hp-price">' + esc(i.price) + ' <span>after both credits</span></p>' +
       '<p class="hp-facts">' + esc(i.tier) + " location · " + esc(i.scoreLine) + "</p>" +
-      '<p class="hp-facts">' + esc(i.rooms) + "</p></div>";
+      '<p class="hp-facts">' + esc(i.rooms) + "</p>" +
+      (i.page_url ? '<a class="hp-link" href="' + esc(i.page_url) + '" target="_blank" rel="noopener">Photos on Trip.com &#8599;</a>' : "") +
+      "</div>";
+  }
+
+  function two(c) {
+    return '<div class="hp-two">' + HOTELS.map(function (h) {
+      return "<p><b>" + esc(D.hotels[h].short) + ".</b> " + esc(c[h]) + "</p>";
+    }).join("") + "</div>";
+  }
+  function edge(c) { return c.edge ? '<span class="hp-edge">' + (EDGE[c.edge] || "") + "</span>" : ""; }
+
+  /* without the pictures: every subject's notes, one under the other */
+  function subjects() {
+    return D.cats.map(function (c) {
+      return '<section class="hp-subject"><h3>' + esc(c.label) + " " + edge(c) + '</h3><div class="hp-note">' + two(c) + "</div></section>";
+    }).join("");
   }
 
   function build() {
@@ -59,16 +85,18 @@
     dlg.className = "ew-dlg hp-dlg xl-no"; /* xl-no: links.js would link "Holiday Inn Express" to the wrong hotel */
     dlg.setAttribute("aria-labelledby", "hp-title");
     var pick = D.pick || {};
-    dlg.innerHTML = '<div class="ew-head"><div><p class="ew-kicker">Pictures from Trip.com, ' + esc(D.read) + "</p>" +
+    dlg.innerHTML = '<div class="ew-head"><div><p class="ew-kicker">' + (shots ? "Pictures" : "Photos and reviews") + " from Trip.com, " + esc(D.read) + "</p>" +
       '<h2 id="hp-title">Jing\'an Temple or Xikang Road?</h2></div>' +
       '<button type="button" class="ew-x" data-hp-close aria-label="Close">&times;</button></div>' +
       '<div class="ew-body"><div class="hp-two">' + HOTELS.map(hotelCard).join("") + "</div>" +
       (pick.headline ? '<div class="hp-pick"><b>Our suggestion: ' + esc(pick.headline) + "</b>" +
         (pick.why && pick.why.length ? "<ul>" + pick.why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") +
         (pick.flip ? "<p>" + esc(pick.flip) + "</p>" : "") + "</div>" : "") +
-      '<div class="hp-browse"></div>' +
-      '<p class="ew-foot">Pictures posted by guests with their Trip.com reviews, and the hotels\' own. They are saved on this ' +
-      "computer only and are not on the live site. Sorted by subject by us, so a few may sit in the wrong group.</p></div>";
+      (shots ? '<div class="hp-browse"></div>' : subjects()) +
+      '<p class="ew-foot">' + (shots ? "Pictures posted by guests with their Trip.com reviews, and the hotels\' own. They are saved on this " +
+      "computer only and are not on the live site. Sorted by subject by us, so a few may sit in the wrong group." :
+      "The pictures are not copied here, as they belong to the guests and the hotels: each hotel\'s Trip.com page has them. " +
+      "The notes are ours, from those pictures and the reviews.") + "</p></div>";
     document.body.appendChild(dlg);
     body = dlg.querySelector(".hp-browse");
     dlg.addEventListener("click", function (e) {
@@ -101,10 +129,7 @@
     var src = '<div class="ew-seg" role="group" aria-label="Pictures from">' + [["all", "All"], ["guest", "Guests'"], ["hotel", "Hotel's"]].map(function (o) {
       return '<button type="button" data-hp-src="' + o[0] + '" aria-pressed="' + (state.src === o[0]) + '">' + o[1] + "</button>";
     }).join("") + "</div>";
-    var note = c.temple || c.xikang ? '<div class="hp-note">' + (c.edge ? '<span class="hp-edge">' + (EDGE[c.edge] || "") + "</span>" : "") +
-      '<div class="hp-two">' + HOTELS.map(function (h) {
-        return "<p><b>" + esc(D.hotels[h].short) + ".</b> " + esc(c[h]) + "</p>";
-      }).join("") + "</div></div>" : "";
+    var note = c.temple || c.xikang ? '<div class="hp-note">' + edge(c) + two(c) + "</div>" : "";
     var cols = '<div class="hp-two hp-cols">' + HOTELS.map(function (h) {
       var l = list(h);
       return '<section class="hp-col"><h3>' + esc(D.hotels[h].short) + " <span>" + l.length + (l.length === 1 ? " picture" : " pictures") + "</span></h3>" +
@@ -176,7 +201,7 @@
   function shut() { if (light && light.open) { if (light.close) light.close(); else light.removeAttribute("open"); } }
   function open() {
     build();
-    render();
+    if (shots) render();
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
     dlg.style.setProperty("--hp-head", dlg.querySelector(".ew-head").offsetHeight + "px");
     dlg.scrollTop = 0;
