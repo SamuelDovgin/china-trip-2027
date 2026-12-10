@@ -1,7 +1,8 @@
 /* The comparison of the two Jing'an hotels for 16 to 18 April, on the Hotels tab, in a dialog: pictures side by
    side by subject, with a large two-up viewer. The pictures and their data are in img/private/shanghai/hotels/
    (saved from Trip.com, never published). Where that folder is missing, as on the live site, the dialog shows our
-   notes and suggestion instead, with a link to each hotel's photos on Trip.com (data: js/hotelcompare.js). Both
+   notes and suggestion instead, with a link to each hotel's photos on Trip.com and the address of the PDF on the
+   organizer's laptop (data: js/hotelcompare.js); where the folder is there, a button opens the PDF. Both
    data files are written by tools/build_hotel_photos.py. Styles: css/hotelphotos.css; the dialog frame and the
    segmented buttons come from css/sidenote-edit.css. The link #hotel-photos opens it. */
 (function () {
@@ -72,6 +73,28 @@
   }
   function edge(c) { return c.edge ? '<span class="hp-edge">' + (EDGE[c.edge] || "") + "</span>" : ""; }
 
+  /* the PDF: a button where the files are, and where to find it where they are not. A web page may not open a file
+     on the computer by itself, so there the address is copied, to paste into a new tab. */
+  function pdfNote() {
+    if (shots) return '<p class="hp-pdf hp-pdf-row"><a class="hp-launch" href="' + BASE + 'Temple-vs-Xikang.pdf" target="_blank" rel="noopener">Open the PDF &#8599;</a>' +
+      "<span>The comparison in 10 slides, saved on this computer.</span></p>";
+    if (!D.pdf) return "";
+    return '<div class="hp-pdf"><p><b>On the organizer\'s laptop:</b> every photo and a 10-slide PDF. Copy the PDF\'s address, open a new Chrome tab, paste and press Return.</p>' +
+      '<p class="hp-pdf-row"><button type="button" class="hp-launch" data-hp-copy>Copy the PDF\'s address</button><code>' + esc(D.pdf) + "</code></p></div>";
+  }
+
+  function copy(button) {
+    function done() { button.textContent = "Copied"; }
+    function select() { /* no clipboard: select the address instead */
+      var range = document.createRange(), sel = window.getSelection();
+      range.selectNodeContents(dlg.querySelector(".hp-pdf code"));
+      sel.removeAllRanges();
+      sel.addRange(range);
+      button.textContent = "Selected: press Cmd+C";
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(D.pdf).then(done, select); else select();
+  }
+
   /* without the pictures: every subject's notes, one under the other */
   function subjects() {
     return D.cats.map(function (c) {
@@ -88,7 +111,7 @@
     dlg.innerHTML = '<div class="ew-head"><div><p class="ew-kicker">' + (shots ? "Pictures" : "Photos and reviews") + " from Trip.com, " + esc(D.read) + "</p>" +
       '<h2 id="hp-title">Jing\'an Temple or Xikang Road?</h2></div>' +
       '<button type="button" class="ew-x" data-hp-close aria-label="Close">&times;</button></div>' +
-      '<div class="ew-body"><div class="hp-two">' + HOTELS.map(hotelCard).join("") + "</div>" +
+      '<div class="ew-body"><div class="hp-two">' + HOTELS.map(hotelCard).join("") + "</div>" + pdfNote() +
       (pick.headline ? '<div class="hp-pick"><b>Our suggestion: ' + esc(pick.headline) + "</b>" +
         (pick.why && pick.why.length ? "<ul>" + pick.why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") +
         (pick.flip ? "<p>" + esc(pick.flip) + "</p>" : "") + "</div>" : "") +
@@ -102,6 +125,7 @@
     dlg.addEventListener("click", function (e) {
       var t = e.target, b;
       if (t === dlg || t.closest("[data-hp-close]")) { close(); return; }
+      if ((b = t.closest("[data-hp-copy]"))) { copy(b); return; }
       if ((b = t.closest("[data-hp-cat]"))) { state.cat = b.getAttribute("data-hp-cat"); reset(); render(); rewind(); return; }
       if ((b = t.closest("[data-hp-src]"))) { state.src = b.getAttribute("data-hp-src"); reset(); render(); rewind(); return; }
       if ((b = t.closest("[data-hp-pic]"))) {
