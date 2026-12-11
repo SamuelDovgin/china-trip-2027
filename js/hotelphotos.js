@@ -16,10 +16,13 @@
     if (failed) tag.onerror = failed;
     document.head.appendChild(tag);
   }
-  function notes() { load("js/hotelcompare.js", function () { ready(window.HOTEL_COMPARE); }); }
+  function publicComparison() {
+    BASE = "img/jingan/";
+    load("js/hotelcompare.js?v=2", function () { ready(window.HOTEL_COMPARE); });
+  }
   if (location.protocol === "file:" || /^(localhost|127[.]0[.]0[.]1)$/.test(location.hostname)) {
-    load(BASE + "photos.js", function () { ready(window.HOTEL_PHOTOS); }, notes);
-  } else notes();
+    load(BASE + "photos.js", function () { ready(window.HOTEL_PHOTOS); }, publicComparison);
+  } else publicComparison();
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function zh(t) { return t ? '<span class="zh" lang="zh-Hans">' + esc(t) + "</span>" : ""; }
@@ -89,17 +92,18 @@
       '<h2 id="hp-title">Jing\'an Temple or Xikang Road?</h2></div>' +
       '<button type="button" class="ew-x" data-hp-close aria-label="Close">&times;</button></div>' +
       '<div class="ew-body"><div class="hp-two">' + HOTELS.map(hotelCard).join("") + "</div>" + pdfNote() +
+      (shots ? '<div class="hp-browse"></div>' : "") +
       (pick.headline ? '<div class="hp-pick"><b>Our suggestion: ' + esc(pick.headline) + "</b>" +
         (pick.why && pick.why.length ? "<ul>" + pick.why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") +
         (pick.flip ? "<p>" + esc(pick.flip) + "</p>" : "") + "</div>" : "") +
-      (shots ? '<div class="hp-browse"></div>' : subjects()) +
-      '<p class="ew-foot">The PDF includes selected guest and hotel photos from Trip.com. The full gallery is available locally. The comparison notes are ours.</p></div>';
+      (shots ? "" : subjects()) +
+      '<p class="ew-foot">Selected photos by guests and the hotels on Trip.com. Tap a photo to compare both hotels at full size.</p></div>';
     document.body.appendChild(dlg);
     body = dlg.querySelector(".hp-browse");
     dlg.addEventListener("click", function (e) {
       var t = e.target, b;
       if (t === dlg || t.closest("[data-hp-close]")) { close(); return; }
-      if ((b = t.closest("[data-hp-cat]"))) { state.cat = b.getAttribute("data-hp-cat"); reset(); render(); rewind(); return; }
+      if ((b = t.closest("[data-hp-cat]"))) { state.cat = b.getAttribute("data-hp-cat"); state.src = "all"; reset(); render(); rewind(); return; }
       if ((b = t.closest("[data-hp-src]"))) { state.src = b.getAttribute("data-hp-src"); reset(); render(); rewind(); return; }
       if ((b = t.closest("[data-hp-pic]"))) {
         active = b.getAttribute("data-hp-hotel");
@@ -126,6 +130,7 @@
     var src = '<div class="ew-seg" role="group" aria-label="Pictures from">' + [["all", "All"], ["guest", "Guests'"], ["hotel", "Hotel's"]].map(function (o) {
       return '<button type="button" data-hp-src="' + o[0] + '" aria-pressed="' + (state.src === o[0]) + '">' + o[1] + "</button>";
     }).join("") + "</div>";
+    if (!D.photos.some(function (p) { return p.c === state.cat && !p.g; })) src = "";
     var note = c.temple || c.xikang ? '<div class="hp-note">' + edge(c) + two(c) + "</div>" : "";
     var cols = '<div class="hp-two hp-cols">' + HOTELS.map(function (h) {
       var l = list(h);
@@ -136,7 +141,7 @@
             (p.g ? "" : "<span>Hotel's</span>") + "</button>";
         }).join("") + "</div>" : '<p class="hp-none">None found.</p>') + "</section>";
     }).join("") + "</div>";
-    body.innerHTML = '<div class="ew-bar">' + cats + src + "</div>" + note + cols;
+    body.innerHTML = '<div class="ew-bar">' + cats + src + "</div>" + cols + note;
     var strip = body.querySelector(".hp-scroll"), on = strip.querySelector('[aria-pressed="true"]');
     if (on) strip.scrollLeft = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2; /* phones: keep it on screen */
   }
