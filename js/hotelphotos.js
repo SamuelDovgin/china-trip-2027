@@ -1,10 +1,5 @@
-/* The comparison of the two Jing'an hotels for 16 to 18 April, on the Hotels tab, in a dialog: pictures side by
-   side by subject, with a large two-up viewer. The pictures and their data are in img/private/shanghai/hotels/
-   (saved from Trip.com, never published). Where that folder is missing, as on the live site, the dialog shows our
-   notes and suggestion instead, with a link to each hotel's photos on Trip.com and the address of the PDF on the
-   organizer's laptop (data: js/hotelcompare.js); where the folder is there, a button opens the PDF. Both
-   data files are written by tools/build_hotel_photos.py. Styles: css/hotelphotos.css; the dialog frame and the
-   segmented buttons come from css/sidenote-edit.css. The link #hotel-photos opens it. */
+/* The two Jing’an hotels. The photo deck and map are public, the full gallery is local.
+   Open via #hotel-photos or any comparison button on the Hotels tab. */
 (function () {
   "use strict";
   var view = document.getElementById("hotels");
@@ -21,9 +16,10 @@
     if (failed) tag.onerror = failed;
     document.head.appendChild(tag);
   }
-  load(BASE + "photos.js", function () { ready(window.HOTEL_PHOTOS); }, function () {
-    load("js/hotelcompare.js", function () { ready(window.HOTEL_COMPARE); });
-  });
+  function notes() { load("js/hotelcompare.js", function () { ready(window.HOTEL_COMPARE); }); }
+  if (location.protocol === "file:" || /^(localhost|127[.]0[.]0[.]1)$/.test(location.hostname)) {
+    load(BASE + "photos.js", function () { ready(window.HOTEL_PHOTOS); }, notes);
+  } else notes();
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function zh(t) { return t ? '<span class="zh" lang="zh-Hans">' + esc(t) + "</span>" : ""; }
@@ -47,9 +43,6 @@
     shots = !!(D.photos && D.photos.length);
     if (!D.cats.some(function (c) { return c.key === state.cat; })) state.cat = D.cats[0].key;
     Array.prototype.forEach.call(view.querySelectorAll("[data-hp-row]"), function (el) { el.hidden = false; });
-    if (!shots) Array.prototype.forEach.call(view.querySelectorAll("[data-hp-open]"), function (el) {
-      el.textContent = el.textContent.replace(/ in photos$/, "");
-    });
     view.addEventListener("click", function (e) { if (e.target.closest("[data-hp-open]")) open(); });
     window.addEventListener("hashchange", fromHash);
     fromHash();
@@ -73,26 +66,10 @@
   }
   function edge(c) { return c.edge ? '<span class="hp-edge">' + (EDGE[c.edge] || "") + "</span>" : ""; }
 
-  /* the PDF: a button where the files are, and where to find it where they are not. A web page may not open a file
-     on the computer by itself, so there the address is copied, to paste into a new tab. */
   function pdfNote() {
-    if (shots) return '<p class="hp-pdf hp-pdf-row"><a class="hp-launch" href="' + BASE + 'Temple-vs-Xikang.pdf" target="_blank" rel="noopener">Open the PDF &#8599;</a>' +
-      "<span>The comparison in 10 slides, saved on this computer.</span></p>";
-    if (!D.pdf) return "";
-    return '<div class="hp-pdf"><p><b>On the organizer\'s laptop:</b> every photo and a 10-slide PDF. Copy the PDF\'s address, open a new Chrome tab, paste and press Return.</p>' +
-      '<p class="hp-pdf-row"><button type="button" class="hp-launch" data-hp-copy>Copy the PDF\'s address</button><code>' + esc(D.pdf) + "</code></p></div>";
-  }
-
-  function copy(button) {
-    function done() { button.textContent = "Copied"; }
-    function select() { /* no clipboard: select the address instead */
-      var range = document.createRange(), sel = window.getSelection();
-      range.selectNodeContents(dlg.querySelector(".hp-pdf code"));
-      sel.removeAllRanges();
-      sel.addRange(range);
-      button.textContent = "Selected: press Cmd+C";
-    }
-    if (navigator.clipboard) navigator.clipboard.writeText(D.pdf).then(done, select); else select();
+    return '<div class="hp-pdf hp-pdf-row"><a class="hp-launch" href="Temple-vs-Xikang.pdf" target="_blank" rel="noopener">Open photo comparison PDF &#8599;</a>' +
+      '<a class="hp-launch" href="jingan.html" target="_blank" rel="noopener">Explore the neighborhood map &#8599;</a>' +
+      '<span>Pages 2 and 3 compare shops, cafés and nights out.</span></div>';
   }
 
   /* without the pictures: every subject's notes, one under the other */
@@ -116,16 +93,12 @@
         (pick.why && pick.why.length ? "<ul>" + pick.why.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") +
         (pick.flip ? "<p>" + esc(pick.flip) + "</p>" : "") + "</div>" : "") +
       (shots ? '<div class="hp-browse"></div>' : subjects()) +
-      '<p class="ew-foot">' + (shots ? "Pictures posted by guests with their Trip.com reviews, and the hotels\' own. They are saved on this " +
-      "computer only and are not on the live site. Sorted by subject by us, so a few may sit in the wrong group." :
-      "The pictures are not copied here, as they belong to the guests and the hotels: each hotel\'s Trip.com page has them. " +
-      "The notes are ours, from those pictures and the reviews.") + "</p></div>";
+      '<p class="ew-foot">The PDF includes selected guest and hotel photos from Trip.com. The full gallery is available locally. The comparison notes are ours.</p></div>';
     document.body.appendChild(dlg);
     body = dlg.querySelector(".hp-browse");
     dlg.addEventListener("click", function (e) {
       var t = e.target, b;
       if (t === dlg || t.closest("[data-hp-close]")) { close(); return; }
-      if ((b = t.closest("[data-hp-copy]"))) { copy(b); return; }
       if ((b = t.closest("[data-hp-cat]"))) { state.cat = b.getAttribute("data-hp-cat"); reset(); render(); rewind(); return; }
       if ((b = t.closest("[data-hp-src]"))) { state.src = b.getAttribute("data-hp-src"); reset(); render(); rewind(); return; }
       if ((b = t.closest("[data-hp-pic]"))) {
