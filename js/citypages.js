@@ -4,7 +4,10 @@
      <div data-city-picks="beijing" data-types="do,wander" data-limit="6"></div>  top picks with why people go
      <div data-city-hotels="beijing"></div>                                    hotels by tier
      <div data-city-going="beijing"></div>                                     what the group has decided to do (cards with a "going" block)
-     <div data-going-strip></div>                                              the same, both cities, short (its [data-going-sec] hides when empty)
+     <div data-city-maybe="beijing"></div>                                     one person's suggestions, not decided ("going" with "maybe": true);
+                                                                               its [data-maybe-sec] and [data-maybe-link] hide while the city has none
+     <div data-going-strip></div>                                              the same, both cities, short, maybes in a row of their own
+                                                                               (its [data-going-sec] hides when there are neither)
    Needs js/icons.js, js/planner-data.js and js/planner.js (for the card dialog and "add to a day") first. */
 (function () {
   "use strict";
@@ -142,13 +145,18 @@
   }
 
   /* ---------- top picks: photo, why people go, and the practical line ---------- */
-  function goingFlag() { return "<span class=\"mag-flag is-going\">" + icon("check") + "We're doing this</span>"; }
+  /* A going block with "maybe": true is one person's suggestion that the group has not decided on. */
+  function isMaybe(c) { return !!(c.going && c.going.maybe); }
+  function goingFlag(c) {
+    return isMaybe(c) ? "<span class=\"mag-flag is-maybe\">" + icon("chat") + "Maybe</span>" :
+      "<span class=\"mag-flag is-going\">" + icon("check") + "We're doing this</span>";
+  }
   function cardPhoto(c, flag) {
     var a = api();
     return "<div class=\"mag-media\">" +
       (a && a.photoCarousel ? a.photoCarousel(c, "mag-photo", "data-card-open") : "<button type=\"button\" class=\"mag-photo\" data-card-open=\"" + esc(c.id) + "\" aria-label=\"Open " + esc(c.title) + "\">" + thumb(c, "mag-img") + "</button>") +
       flag +
-      (a && a.favoriteButton && !c.going ? a.favoriteButton(c, "pl-iconbtn mag-heart") : "") + "</div>";
+      (a && a.favoriteButton && (!c.going || isMaybe(c)) ? a.favoriteButton(c, "pl-iconbtn mag-heart") : "") + "</div>";
   }
   function magCard(c) {
     var t = TYPES[c.type] || TYPES["do"], pick = c.getting_there && PICK[c.getting_there.pick];
@@ -156,7 +164,7 @@
     var shut = a && a.closedNote ? a.closedNote(c) : "";
     var popular = cardText(c, "why_popular"), reason = cardText(c, "why_go");
     return "<article class=\"mag-card t-" + c.type + " c-" + c.city + "\">" +
-      cardPhoto(c, c.going ? goingFlag() : inPlan ? "<span class=\"mag-flag\">" + icon("check") + "In your plan</span>" : "") +
+      cardPhoto(c, c.going ? goingFlag(c) : inPlan ? "<span class=\"mag-flag\">" + icon("check") + "In your plan</span>" : "") +
       "<div class=\"mag-body\">" +
       "<p class=\"pl-kicker\">" + icon(t[0]) + "<span>" + t[1] + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
       "<h4><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h4>" +
@@ -169,19 +177,21 @@
       (c.boat && c.boat.private ? "<span>" + icon("people") + "Whole boat</span>" : "") +
       (pick ? "<span>" + icon(pick[0]) + pick[1] + "</span>" : "") +
       (shut ? "<span class=\"pl-warn\">" + icon("warn") + esc(shut) + "</span>" : "") + "</div>" +
-      "<div class=\"mag-act\">" + (c.going ? "" : "<button type=\"button\" class=\"btn\" data-card-add=\"" + esc(c.id) + "\">" + icon("plus") + "Add to a day</button>") +
+      "<div class=\"mag-act\">" + (c.going && !isMaybe(c) ? "" : "<button type=\"button\" class=\"btn\" data-card-add=\"" + esc(c.id) + "\">" + icon("plus") + "Add to a day</button>") +
       "<button type=\"button\" class=\"btn quiet\" data-card-open=\"" + esc(c.id) + "\">" + icon("info") + "Details and photos</button></div>" +
       "</div></article>";
   }
 
   /* ---------- what the group has decided to do ---------- */
   var MOOD = { good: ["check", "is-good"], mixed: ["info", "is-mixed"], bad: ["warn", "is-bad"] };
-  function committed(city) {
-    return P.cards.filter(function (c) { return c.going && (!city || c.city === city) && (!Settings || Settings.showCity(c.city)); })
+  function goingCards(city, maybe) {
+    return P.cards.filter(function (c) { return c.going && isMaybe(c) === maybe && (!city || c.city === city) && (!Settings || Settings.showCity(c.city)); })
       .sort(function (a, b) {
         return (a.going.order || 99) - (b.going.order || 99) || String(a.going.added).localeCompare(String(b.going.added)) || a.title.localeCompare(b.title);
       });
   }
+  function committed(city) { return goingCards(city, false); }
+  function maybes(city) { return goingCards(city, true); }
   function goingFact(ic, label, html) { return html ? "<div><dt>" + icon(ic) + label + "</dt><dd>" + html + "</dd></div>" : ""; }
   function small(s) { return s ? "<small>" + esc(s) + "</small>" : ""; }
   /* the timed plan on the card itself; the detail view adds each step's note (planner.js) */
@@ -199,13 +209,13 @@
       var m = MOOD[th.mood] || ["info", ""];
       return "<li class=\"" + m[1] + "\">" + icon(m[0]) + "<span><b>" + esc(th.title) + "</b> " + esc(firstSentence(th.finding, 150)) + "</span></li>";
     }).join("");
-    return "<article class=\"going-card t-" + c.type + " c-" + c.city + "\">" +
+    return "<article class=\"going-card t-" + c.type + " c-" + c.city + (isMaybe(c) ? " is-maybe" : "") + "\">" +
       "<div class=\"mag-media going-media\">" +
-      (a && a.photoCarousel ? a.photoCarousel(c, "going-photo", "data-card-open") : thumb(c, "going-photo")) + goingFlag() + "</div>" +
+      (a && a.photoCarousel ? a.photoCarousel(c, "going-photo", "data-card-open") : thumb(c, "going-photo")) + goingFlag(c) + "</div>" +
       "<div class=\"going-body\">" +
       "<p class=\"pl-kicker\">" + icon(t[0]) + "<span>" + t[1] + "</span>" + (district(c) ? "<span class=\"pl-dot\"></span><span>" + esc(district(c)) + "</span>" : "") + "</p>" +
       "<h3><button type=\"button\" class=\"pl-open\" data-card-open=\"" + esc(c.id) + "\">" + esc(c.title) + "</button>" + zh(c.zh, c.city) + "</h3>" +
-      "<p class=\"going-asked\">" + icon("people") + "<span><b>Asked for:</b> " + esc(g.asked) + "</span></p>" +
+      "<p class=\"going-asked\">" + icon(isMaybe(c) ? "chat" : "people") + "<span><b>" + (isMaybe(c) ? "Suggested:" : "Asked for:") + "</b> " + esc(g.asked) + "</span></p>" +
       "<p class=\"going-sum\">" + esc(g.summary) + "</p>" +
       goingSchedule(g) +
       "<dl class=\"going-facts\">" +
@@ -227,13 +237,28 @@
     var planner = api();
     if (planner && planner.bindPhotoCarousels) planner.bindPhotoCarousels(el);
   }
-  function goingStrip(el) {
-    var cards = committed(null), section = el.closest("[data-going-sec]");
+  /* one person's suggestions: the section under "We're doing these", hidden with its link at the top of the page
+     while the city has none */
+  function maybeList(el) {
+    var key = el.getAttribute("data-city-maybe");
+    if (!P.cities[key]) return;
+    var cards = maybes(key), section = el.closest("[data-maybe-sec]");
     if (section) section.hidden = !cards.length;
-    el.innerHTML = cards.length ? "<div class=\"going-strip\">" + cards.map(function (c) {
+    each("[data-maybe-link=\"" + key + "\"]", function (link) { link.hidden = !cards.length; });
+    el.innerHTML = cards.length ? "<div class=\"going-list\">" + cards.map(goingCard).join("") + "</div>" : "";
+    var planner = api();
+    if (planner && planner.bindPhotoCarousels) planner.bindPhotoCarousels(el);
+  }
+  function goingStrip(el) {
+    var cards = committed(null), maybe = maybes(null), section = el.closest("[data-going-sec]");
+    if (section) section.hidden = !cards.length && !maybe.length;
+    function mini(c) {
       return "<button type=\"button\" class=\"going-mini c-" + c.city + " t-" + c.type + "\" data-card-open=\"" + esc(c.id) + "\">" + thumb(c, "going-thumb") +
         "<span class=\"going-mini-body\"><b>" + esc(c.title) + "</b><small>" + esc(P.cities[c.city].name) + (c.going.when ? " &middot; " + esc(c.going.when) : "") + "</small></span></button>";
-    }).join("") + "</div>" : "";
+    }
+    el.innerHTML = (cards.length ? "<div class=\"going-strip\">" + cards.map(mini).join("") + "</div>" : "") +
+      (maybe.length ? "<h3 class=\"going-sub\">" + icon("chat") + "<span>Maybes, suggested by one of us</span></h3>" +
+        "<div class=\"going-strip\">" + maybe.map(mini).join("") + "</div>" : "");
   }
   function pickGroup(label, cards) {
     return cards.length ? "<section class=\"mag-pick-group\"><h3>" + esc(label) + "</h3><div class=\"mag-grid\">" + cards.map(magCard).join("") + "</div></section>" : "";
@@ -379,6 +404,7 @@
     each("[data-city-picks]", picks);
     each("[data-city-hotels]", hotels);
     each("[data-city-going]", goingList);
+    each("[data-city-maybe]", maybeList);
     each("[data-going-strip]", goingStrip);
   }
   document.addEventListener("click", function (e) {

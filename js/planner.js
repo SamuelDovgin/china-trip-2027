@@ -298,6 +298,8 @@
       "\" data-heart=\"" + esc(c.id) + "\" aria-pressed=\"" + saved + "\" title=\"" + esc(label) +
       "\" aria-label=\"" + esc(label) + "\">" + icon("heart") + (withText ? "Favorite" : "") + "</button>";
   }
+  /* a going block is decided unless it has "maybe": true (one person's suggestion, shown one rank lower) */
+  function decided(c) { return !!(c.going && !c.going.maybe); }
   function cardHTML(c, opts) {
     opts = opts || {};
     var anchor = opts.anchor, d = anchor ? km(anchor, c) : null;
@@ -310,7 +312,8 @@
       photoCarousel(c, "pl-card-photo") +
       "<div class=\"pl-cbody\">" +
         "<div class=\"pl-kicker\">" + icon(TYPES[c.type].icon) + "<span>" + esc(TYPES[c.type].label) + "</span>" + (districtName(c) ? "<span class=\"pl-dot\"></span><span>" + t(c, districtName(c)) + "</span>" : "") +
-          (c.going ? "<span class=\"pl-top is-going\">" + icon("check") + "We're doing this</span>" : c.featured ? "<span class=\"pl-top\">" + icon("star") + "Top pick</span>" : "") + "</div>" +
+          (c.going && c.going.maybe ? "<span class=\"pl-top is-maybe\">" + icon("chat") + "Maybe</span>" :
+            c.going ? "<span class=\"pl-top is-going\">" + icon("check") + "We're doing this</span>" : c.featured ? "<span class=\"pl-top\">" + icon("star") + "Top pick</span>" : "") + "</div>" +
         "<h4><button type=\"button\" class=\"pl-open\" data-open=\"" + esc(c.id) + "\">" + t(c, c.title) + "</button>" + zhTag(c.zh, c.city) + "</h4>" +
         (hook ? "<p class=\"pl-hook\">" + t(c, hook) + "</p>" : "") +
         "<div class=\"pl-meta\">" + priceLevel(c.price_level) +
@@ -323,7 +326,7 @@
         "</div>" +
       "</div>" +
       "<div class=\"pl-cact\">" + actions +
-        (c.going ? "" : favoriteButton(c, "pl-iconbtn")) +
+        (decided(c) ? "" : favoriteButton(c, "pl-iconbtn")) +
         (opts.choose ? "" : "<span class=\"pl-grip\" data-grip title=\"Drag onto a day\" aria-hidden=\"true\">" + icon("grip") + "</span>") +
       "</div>" +
     "</article>";
@@ -522,7 +525,7 @@
     return true;
   }
   function score(c) {
-    return (c.going ? 100 : 0) + (c.confidence === "high" ? 3 : c.confidence === "medium" ? 2 : 0) + (c.photo && c.photo.file ? 1 : 0) + (state.saved.indexOf(c.id) >= 0 ? 5 : 0) + (c.featured ? 4 : 0);
+    return (c.going ? (c.going.maybe ? 50 : 100) : 0) + (c.confidence === "high" ? 3 : c.confidence === "medium" ? 2 : 0) + (c.photo && c.photo.file ? 1 : 0) + (state.saved.indexOf(c.id) >= 0 ? 5 : 0) + (c.featured ? 4 : 0);
   }
   function sorted(cards, sortBy, anchor) {
     var arr = cards.slice();
@@ -685,9 +688,10 @@
     var best = SLOTS.filter(function (s) { return fitsSlot(c, s); })[0] || SLOTS[1];
     var slotOpts = SLOTS.map(function (s) { return "<option value=\"" + s.id + "\"" + (s === best ? " selected" : "") + ">" + s.label + "</option>"; }).join("");
     return "<div class=\"pl-addto\"><select id=\"pl-addto-day\" aria-label=\"Day\">" + opts + "</select><select id=\"pl-addto-slot\" aria-label=\"Time of day\">" + slotOpts + "</select>" +
-      "<button type=\"button\" class=\"btn\" data-addto=\"" + esc(c.id) + "\">" + icon("plus") + (c.going ? "Pick this day" : "Add to plan") + "</button></div>";
+      "<button type=\"button\" class=\"btn\" data-addto=\"" + esc(c.id) + "\">" + icon("plus") + (decided(c) ? "Pick this day" : "Add to plan") + "</button></div>";
   }
-  /* ---------- the extra sections of a card the group has decided to do (its "going" block) ---------- */
+  /* ---------- the extra sections of a card the group has decided to do (its "going" block), or that one of us
+     suggested ("maybe": true in that block) ---------- */
   var MOOD = { good: ["check", "Mostly good"], mixed: ["info", "Mixed"], bad: ["warn", "Complaints"] };
   function savedLink(archive) { return LOCAL && archive ? " <a class=\"pl-saved\" href=\"" + esc((window.PLANNER_ARCHIVE || "../") + archive + "/page.txt") + "\">saved copy</a>" : ""; }
   function bulletSec(c, ic, title, items) {
@@ -785,11 +789,12 @@
       "<div class=\"pl-dbody\">" +
         "<div class=\"pl-kicker\">" + icon(TYPES[c.type].icon) + "<span>" + esc(TYPES[c.type].label) + "</span><span class=\"pl-dot\"></span>" + icon(CITY_ICON[c.city]) + "<span>" + esc(P.cities[c.city].name) + "</span>" + (districtName(c) ? "<span class=\"pl-dot\"></span><span>" + t(c, districtName(c)) + "</span>" : "") + "</div>" +
         "<h2 id=\"pl-dtitle\">" + t(c, c.title) + zhTag(c.zh, c.city) + "</h2>" +
-        (c.going ? "<div class=\"pl-going-band\"><p>" + icon("check") + "<span><b>We're doing this.</b> Asked for: " + t(c, c.going.asked) + "</span></p><p>" + t(c, c.going.summary) + "</p></div>" : "") +
+        (c.going ? "<div class=\"pl-going-band" + (c.going.maybe ? " is-maybe" : "") + "\"><p>" + icon(c.going.maybe ? "chat" : "check") + "<span><b>" +
+          (c.going.maybe ? "A maybe.</b> Suggested by one of us: " : "We're doing this.</b> Asked for: ") + t(c, c.going.asked) + "</span></p><p>" + t(c, c.going.summary) + "</p></div>" : "") +
         (hook ? "<p class=\"pl-dhook\">" + t(c, hook) + "</p>" : "") +
         "<div class=\"pl-tags\">" + priceLevel(c.price_level) + tagChips(c) + (c.confidence === "low" ? "<span class=\"pl-tag is-warn\">" + icon("warn") + "Thin evidence: check before going</span>" : "") + "</div>" +
         "<div class=\"pl-dactions\">" + addControls(c) +
-          (c.going ? "" : favoriteButton(c, "btn quiet", true)) + "</div>" +
+          (decided(c) ? "" : favoriteButton(c, "btn quiet", true)) + "</div>" +
         "<div class=\"pl-dcols\"><div class=\"pl-dmain\">" + (c.going ? goingSections(c) : "") + why + boatBlock + todo + tips + hotelBlock + eventBlock + "</div>" +
           "<aside class=\"pl-dside\">" + facts + getting +
             (pairs ? "<section class=\"pl-sec\"><h4>" + icon("route") + "Pairs well with</h4><ul class=\"pl-plain\">" + pairs + "</ul></section>" : "") +

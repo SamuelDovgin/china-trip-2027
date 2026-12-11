@@ -57,6 +57,17 @@ section[data-going-sec][hidden] + section { margin-top: 0; }
 .mag-flag.is-going { background: var(--seal); color: var(--seal-ink); }
 .pl-kicker > span.pl-top.is-going { background: color-mix(in srgb, var(--seal) 14%, var(--surface)); color: var(--seal); }
 
+/* ---------- one person's suggestions ("maybe": true): the section under "We're doing these" ---------- */
+[data-maybe-link][hidden] { display: none !important; }
+.mag-flag.is-maybe { background: var(--surface); color: var(--ink); }
+.mag-flag.is-maybe .ic, .going-card.is-maybe .going-asked .ic, .going-sub .ic { color: var(--amber); }
+.pl-kicker > span.pl-top.is-maybe { background: color-mix(in srgb, var(--ink) 8%, var(--surface)); color: var(--ink); }
+.pl-kicker > span.pl-top.is-maybe .ic { color: var(--amber); }
+.going-card.is-maybe .going-asked { background: color-mix(in srgb, var(--amber) 9%, var(--surface)); }
+.going-sub { display: flex; gap: 0.4rem; align-items: center; margin: 0.9rem 0 0.5rem; font-size: var(--step--1); font-weight: 800; }
+.pl-going-band.is-maybe { border-left-color: var(--amber); background: color-mix(in srgb, var(--amber) 9%, var(--surface)); }
+.pl-going-band.is-maybe .ic { color: var(--amber); }
+
 /* ---------- the detail view ---------- */
 .pl-going-band { display: grid; gap: 0.35rem; padding: 0.7rem 0.85rem; border-left: 4px solid var(--seal); border-radius: 12px; background: color-mix(in srgb, var(--seal) 9%, var(--surface)); }
 .pl-going-band p { font-size: var(--step--1); line-height: 1.5; }
