@@ -1,10 +1,10 @@
-/* tables.js - on phones, the wide tables on the city, hotels, guide, flights, getting-ready and apps pages read as a stack of
+/* tables.js - on phones, the wide tables on the city, hotels, guide, flights, getting-ready, apps and two-cities pages read as a stack of
    rows instead of scrolling sideways. This marks each row's first cell as its title and gives the other
    cells their column heading; css/tables.css does the layout. A new wide table on these pages is picked
    up by itself. */
 (function () {
   "use strict";
-  var VIEWS = ["beijing", "shanghai", "hotels", "guide", "flights", "ready", "apps"];
+  var VIEWS = ["beijing", "shanghai", "hotels", "guide", "flights", "ready", "apps", "twocities"];
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
   function mark(table) {

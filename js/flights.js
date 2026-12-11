@@ -10,6 +10,7 @@
   var CITY = { bj: { en: "Beijing", zh: "北京" }, sh: { en: "Shanghai", zh: "上海" }, cq: { en: "Chongqing", zh: "重庆" } };
   var AIR = { bj: { en: "Beijing Capital", zh: "首都机场" }, sh: { en: "Shanghai Pudong", zh: "浦东机场" }, cq: { en: "Chongqing Jiangbei", zh: "江北机场" } };
   var WHO = { four: "The four", two: "The two" };
+  var B = F.booked;      // the four's tickets as booked (flightPlan.booked)
   var DAYS = { Sun: "Sunday", Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday" };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -25,6 +26,27 @@
   function num(s) { return +day(s).split(" ")[1]; }      // "Sat 24 Apr, 1:05 AM" -> 24
   function word(n) { return ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* The four's booked tickets (flightPlan.booked): the paths whose ticket for the four is the booked one, the note
+     on its card, and the warning when the path picked has another ticket for the four. */
+  function bookedPaths() {
+    var ids = Object.keys(F.paths).filter(function (k) { return F.paths[k].four === B.ticket; });
+    return ids.length > 1 ? "paths " + ids.slice(0, -1).join(", ") + " and " + ids[ids.length - 1] : "path " + ids.join("");
+  }
+  function bookedNote() {
+    var f = B.fares.map(function (x) {
+      return word(x.n) + (x.n > 1 ? " seats" : "") + " in " + x.brand + " at " + usd(x.price) + (x.n > 1 ? ", each with " : ", with ") +
+        word(x.bags) + " free checked bag" + (x.bags > 1 ? "s" : "");
+    });
+    return "<p class=\"fp-alt\"><b>Booked on " + esc(B.on) + "</b> on " + esc(B.via) + ", on " + word(B.bookings) + " bookings: " + f.join(", and ") +
+      ". On Saver a second bag costs " + usd(B.bag2) + " each way. Seats can be picked free until 48 hours before each flight, except in fare class T, " +
+      "where they cost about " + usd(B.seatsT) + " a person for the four flights, or are free at check-in.</p>";
+  }
+  function notBooked() {
+    var t = F.tickets[B.ticket];
+    return " <span class=\"chip warn\">Not what is booked</span> The four&rsquo;s tickets, booked on " + esc(B.on) + ", fly into " + city(t.into) +
+      " and home from " + city(t.from) + ", the ticket for " + bookedPaths() + ".";
+  }
 
   /* For the two's ticket home from Shanghai (paths A, B and D), from TRIP.twoHome: the plan of four more nights after
      the four leave (twoHome.nights), on the same flight home sooner, with New York on it too so the two leave together;
@@ -84,14 +106,14 @@
      extra is more paragraphs (the two's other days home and Chongqing); out: they check out at noon on the day of a
      late flight home and keep no room for its evening (dayOut in T.cost.nights). */
   function card(who, key, extra, out) {
-    var t = F.tickets[key], o = F.out[t.into], h = t.home[0];
+    var t = F.tickets[key], o = F.out[t.into], h = t.home[0], bk = who === "four" && B && B.ticket === key;
     var other = t.home.slice(1).map(function (x) {
       return (x.price === h.price ? "At the same price: " : "For " + usd(x.price) + ": ") + "the " + time(x.leave) + " flight on " +
         DAYS[day(x.leave).split(" ")[0]] + ", with " + x.seoul + " overnight in Seoul, landing " + longDay(x.land) + " at " + time(x.land) + ".";
     }).join(" ");
     return "<article class=\"panel fp-card\">" +
       "<header class=\"fp-head\"><div><div class=\"fp-who\">" + window.TripIcon("plane", "fp-ic") + WHO[who] +
-      " <span class=\"chip\">home " + esc(longDay(h.land)) + "</span></div>" +
+      " <span class=\"chip\">home " + esc(longDay(h.land)) + "</span>" + (bk ? " <span class=\"chip ok\">Booked</span>" : "") + "</div>" +
       "<div class=\"fp-route\">" + route(t) + "</div></div>" +
       "<div class=\"fp-price\"><b>" + usd(h.price) + "</b><span>economy, round trip</span></div></header>" +
       "<div class=\"fp-legs\">" +
@@ -102,7 +124,7 @@
         "Check out at 12:00 on " + h.night + " and leave the bags at the hotel desk for the day; collect them and leave for the airport by about 10 PM. No room is booked for " +
         h.night + " night." :
         "Leave the hotel by about 10 PM, and keep " + h.night + " night&rsquo;s room so there is somewhere to rest until then.") + "</p>" +
-      (other ? "<p class=\"fp-alt\">" + other + "</p>" : "") + (extra || "") +
+      (bk ? bookedNote() : "") + (other ? "<p class=\"fp-alt\">" + other + "</p>" : "") + (extra || "") +
       "<p class=\"fp-links\">" + link(F.links[key].url, "Live search on Google Flights") + " <span aria-hidden=\"true\">&middot;</span> " +
       link("https://www.koreanair.com/", "Korean Air") + "</p>" +
       "</article>";
@@ -156,8 +178,11 @@
     var four = F.tickets[p.four], two = F.tickets[p.two];
     var path = T.paths.filter(function (x) { return x.id === id; })[0] || {};
     var name = path.name ? (/^(Beijing|Shanghai)/.test(path.name) ? path.name : path.name.charAt(0).toLowerCase() + path.name.slice(1)) : "";
-    lede.innerHTML = "The tickets we would book for <b>path " + esc(id) + "</b>" + (name ? " (" + esc(name) + ")" : "") +
-      ", picked on the <a href=\"#decide\">Start page</a>. Prices are for one adult, taxes included, as Google Flights showed them on " +
+    var isB = B && B.ticket === p.four,
+      named = "<b>path " + esc(id) + "</b>" + (name ? " (" + esc(name) + ")" : "") + ", picked on the <a href=\"#decide\">Start page</a>";
+    lede.innerHTML = (isB ? "For " + named + ": the four&rsquo;s tickets, booked on " + esc(B.on) + ", and the ticket we would book for the two." :
+        "The tickets we would book for " + named + "." + (B ? notBooked() : "")) +
+      " Prices are for one adult, taxes included, as Google Flights showed them on " +
       esc(F.checked) + (two.checked ? " (the two&rsquo;s on " + esc(two.checked) + ")" : "") +
       ". They change daily, so each link opens the live search. The flights home we propose leave after midnight, " +
       "so the last evening in China is the night before the date on the ticket. " + (two.from === "cq" ?
@@ -323,6 +348,13 @@
   function city(k) { return CITY[k].en + zh(CITY[k].zh); }
   function place(code) { var a = F.airports[code]; return "<span class=\"xl-no\">" + prose(a[0]) + "</span>" + (a[1] ? zh(a[1]) : "") + " <span class=\"fs-code xl-no\">" + code + "</span>"; }
   function icon(name, cls) { return window.TripIcon ? window.TripIcon(name, cls) : ""; }
+  /* The warning when the path picked has another ticket for the four than the one booked (flightPlan.booked). */
+  function notBooked(B) {
+    var t = F.tickets[B.ticket], ids = Object.keys(F.paths).filter(function (k) { return F.paths[k].four === B.ticket; });
+    return "<span class=\"chip warn\">Not what is booked</span> The four&rsquo;s tickets, booked on " + esc(B.on) + ", fly into " + city(t.into) +
+      " and home from " + city(t.from) + ", the ticket for " +
+      (ids.length > 1 ? "paths " + ids.slice(0, -1).join(", ") + " and " + ids[ids.length - 1] : "path " + ids.join("")) + ". ";
+  }
 
   function li(cls, timeHtml, rail, what) {
     return "<li class=\"" + cls + "\"><span class=\"fs-time\">" + timeHtml + "</span><span class=\"fs-rail\" aria-hidden=\"true\">" + rail +
@@ -362,9 +394,9 @@
     });
     return n;
   }
-  function card(who, chip, route, codes, d, startNote, endNote, foot) {
+  function card(who, chip, route, codes, d, startNote, endNote, foot, booked) {
     return "<article class=\"panel fs-card\"><header class=\"fs-head\"><div><div class=\"fs-who\">" + icon("plane", "fs-ic") + who +
-      " <span class=\"chip\">" + chip + "</span></div><div class=\"fs-route\">" + route + "</div></div>" +
+      " <span class=\"chip\">" + chip + "</span>" + (booked ? " <span class=\"chip ok\">" + booked + "</span>" : "") + "</div><div class=\"fs-route\">" + route + "</div></div>" +
       "<div class=\"fs-total\"><b>" + dur(total(codes)) + "</b>in all</div></header>" +
       journey(codes, d, startNote, endNote) + (foot || "") + "</article>";
   }
@@ -379,6 +411,7 @@
       return;
     }
     var four = F.tickets[p.four], two = F.tickets[p.two], h = four.home[0], h2 = two.home[0], o = F.out[four.into];
+    var B = F.booked, homeB = B && B.ticket === p.four, outB = B && F.tickets[B.ticket].into === four.into;
     var outCodes = F.flights.out[four.into], homeCodes = F.flights.home[four.from], into = F.legs[outCodes[outCodes.length - 1]];
     var nyc = F.legs[F.flights.nyc], meet = clock(F.legs[outCodes[1]].leave) - clock(nyc.land);
     lede.innerHTML = "For <b>path " + esc(id) + "</b>, picked on the <a href=\"#decide\">Start page</a>: all six fly out together on " +
@@ -386,6 +419,7 @@
       city(four.from) + " late on " + h.night + " night (" + time(h.leave) + " on " + longDay(day(h.leave)) + "). " +
       (two.from === "cq" ? "The two fly to " + city("cq") + " on " + longDay(day(h.leave)) + " and home from there late on " + h2.night +
         " night (" + time(h2.leave) + " on " + longDay(day(h2.leave)) + "). " : "") +
+      (homeB ? "The four&rsquo;s flights are booked; the two&rsquo;s are not yet. " : B ? notBooked(B) : "") +
       "Times are local: in April, Seoul is 14 hours ahead of Chicago, and Beijing, Shanghai and Chongqing are 13. " +
       "Flight details as Google Flights showed them on 7 December 2026" + (two.from === "cq" ? " (the two&rsquo;s on 10 December)" : "") +
       "; airlines can change times before April." +
@@ -397,9 +431,10 @@
     var homeOk = F.legs[homeCodes[0]].leave === time(h.leave);
     cards.innerHTML =
       card("All six fly out", esc(day(o.leave)), "Chicago O&rsquo;Hare to " + city(four.into) + ", one change in Seoul", outCodes, day(o.leave),
-        "", DAYS[day(o.land).split(" ")[0]] + " night: the first night is in " + CITY[four.into].en, foot) +
+        "", DAYS[day(o.land).split(" ")[0]] + " night: the first night is in " + CITY[four.into].en, foot, outB ? "Booked for the four" : "") +
       (homeOk ? card("The four fly home", esc(day(h.leave)), city(four.from) + " to Chicago O&rsquo;Hare, one change in Seoul", homeCodes, day(h.leave),
-        "Late on " + h.night + " night: the last evening ends at the airport", DAYS[day(h.land).split(" ")[0]] + " morning, local time") : "");
+        "Late on " + h.night + " night: the last evening ends at the airport", DAYS[day(h.land).split(" ")[0]] + " morning, local time", "",
+        homeB ? "Booked" : "") : "");
     var twoHome = F.flights.home[two.from];
     var good = function (wide) {
       return "<div class=\"note fs-notes" + (wide ? " fs-wide" : "") + "\"><strong>Good to know</strong><ul class=\"r-list\">" +
@@ -738,7 +773,7 @@
       .concat((Ch.other || []).filter(function (x) { return x !== go; }));
     var landDay = DAYS[Kp.chi.land.split(" ")[0]];
 
-    lede.innerHTML = "<b>Decided: the two go on to Chongqing" + zh(C.zh) + ".</b> After the four fly home late on " + h4.night +
+    lede.innerHTML = "<b>On this plan the two go on to Chongqing" + zh(C.zh) + ".</b> They are also weighing Chengdu" + zh("成都") + ": <a href=\"#twocities\">compare the two</a>. After the four fly home late on " + h4.night +
       " night, the two sleep one more night in Shanghai" + zh("上海") + ", fly to Chongqing on " + longDay(go.leave) + " and spend " + word(there) +
       " nights there. On " + Kp.chi.night + " night they go to the airport for Korean Air&rsquo;s " + time(Kp.chi.leave) + " flight to Seoul, " +
       "where one flies on to Chicago and one to New York; both land on " + landDay + " morning. Prices are for one adult in economy, " +

@@ -1,0 +1,80 @@
+/* The "Chongqing or Chengdu" tab (view #twocities): two cities side by side for the two who stay longer.
+   Chengdu 成都 takes a bamboo green; Chongqing 重庆 already has its violet in theme.css. */
+:root { --cd: #3f7d20; --cd-2: #b26a00; --cd-soft: #eef6e6; --cd-deep: #1f4010; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --cd: #9bd36a; --cd-2: #ffbe5c; --cd-soft: #1b2514; --cd-deep: #d6f2bd; }
+}
+:root[data-theme="dark"] { --cd: #9bd36a; --cd-2: #ffbe5c; --cd-soft: #1b2514; --cd-deep: #d6f2bd; }
+.c-chengdu { --city: var(--cd); --city-2: var(--cd-2); --city-soft: var(--cd-soft); --city-deep: var(--cd-deep); --city-on-white: #24500f; }
+
+#twocities .r-toc { margin-top: 0.2rem; gap: 0.4rem; }
+#twocities .r-toc .chip { font-size: var(--step--1); letter-spacing: 0; padding: 0.3rem 0.75rem; color: var(--ink); background: var(--surface); text-decoration: none; white-space: normal; }
+#twocities .r-toc .chip:hover { border-color: var(--ink); }
+
+/* a column that belongs to one city */
+#twocities .tc-city { border-top: 5px solid var(--city); }
+#twocities .tc-city > h3 { color: var(--city); display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; margin: 0; }
+#twocities .tc-city > h3 .zh { color: var(--muted); font-weight: 600; }
+#twocities .tc-city > .tc-tag { margin: 0; color: var(--muted); font-size: var(--step--1); }
+
+/* the answer */
+#twocities .tc-answer { border-left: 5px solid var(--seal); background: var(--surface); box-shadow: var(--shadow-2); border-radius: var(--radius); padding: 1.15rem 1.3rem; display: grid; gap: 0.55rem; }
+#twocities .tc-answer h3 { margin: 0; font-size: var(--step-1); }
+#twocities .tc-answer p { margin: 0; max-width: 75ch; }
+#twocities .tc-reasons { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+
+/* scoreboard: which city is better for each thing they like */
+#twocities .tc-score td:not(:first-child), #twocities .tc-score th:not(:first-child) { text-align: left; }
+#twocities .tc-win { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; white-space: nowrap; background: color-mix(in srgb, var(--city) 14%, var(--surface)); color: var(--city); }
+#twocities .tc-even { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; white-space: nowrap; background: var(--wash); color: var(--muted); }
+
+/* maps */
+#twocities .tc-map { display: block; width: 100%; height: auto; font-family: inherit; }
+#twocities .tc-ground { fill: var(--wash); }
+#twocities .tc-river { fill: none; stroke: #b3d4ee; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+#twocities .tc-river-name { fill: #35648f; font-size: 13px; font-weight: 600; }
+#twocities .tc-ring { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 5; opacity: 0.55; }
+#twocities .tc-ring-name, #twocities .tc-scale text { fill: var(--muted); font-size: 12px; }
+#twocities .tc-scale line { stroke: var(--muted); stroke-width: 2; }
+#twocities .tc-lead { stroke: var(--muted); stroke-width: 1; }
+#twocities .tc-spot { fill: var(--city); }
+#twocities .tc-dot { fill: var(--city); }
+#twocities .tc-num { fill: var(--surface); font-size: 12px; font-weight: 800; }
+#twocities .tc-hotel { fill: var(--ink); }
+#twocities .tc-hotel-letter { fill: var(--surface); font-size: 13px; font-weight: 800; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #twocities .tc-river { stroke: #24466b; }
+  :root:not([data-theme="light"]) #twocities .tc-river-name { fill: #93c0ea; }
+}
+:root[data-theme="dark"] #twocities .tc-river { stroke: #24466b; }
+:root[data-theme="dark"] #twocities .tc-river-name { fill: #93c0ea; }
+#twocities .tc-legend { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.3rem 0.9rem; font-size: var(--step--1); }
+#twocities .tc-legend li { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0.35rem; }
+#twocities .tc-legend b { flex: none; display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--city); color: var(--surface); font-size: 0.72rem; }
+#twocities .tc-legend .tc-hotel-li b { background: var(--ink); border-radius: 5px; }
+#twocities .tc-far { color: var(--muted); white-space: nowrap; }
+#twocities .tc-off { margin: 0; color: var(--muted); font-size: var(--step--1); }
+
+/* things to do */
+#twocities .tc-list { list-style: none; margin: 0; padding: 0; display: grid; }
+#twocities .tc-list > li { padding: 0.7rem 0; border-top: 1px solid var(--line); display: grid; gap: 0.2rem; }
+#twocities .tc-list > li:first-child { border-top: 0; padding-top: 0.2rem; }
+#twocities .tc-list > li > strong { line-height: 1.3; }
+#twocities .tc-list .zh { color: var(--muted); font-weight: 500; }
+#twocities .tc-list p { margin: 0; }
+#twocities .tc-meta { color: var(--muted); font-size: var(--step--1); }
+#twocities .tc-say { font-size: var(--step--1); border-left: 3px solid var(--city); padding-left: 0.55rem; color: var(--ink); }
+#twocities .tc-say b { color: var(--city); font-weight: 700; }
+#twocities .tc-block + .tc-block { margin-top: 2rem; }
+#twocities .tc-block > h3 { margin: 0 0 0.35rem; }
+#twocities .tc-block > p { margin: 0 0 0.7rem; color: var(--muted); max-width: 75ch; }
+
+/* three days */
+#twocities .tc-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+#twocities .tc-days > li { display: grid; gap: 0.15rem; padding-left: 0.75rem; border-left: 3px solid var(--city); }
+#twocities .tc-days > li > strong { color: var(--city); }
+#twocities .tc-days span { font-size: var(--step--1); color: var(--ink); }
+
+/* on a phone the cost table stacks; colour each city's label */
+#twocities .tbl-cards td[data-label^="Chongqing"]::before { color: var(--cq); }
+#twocities .tbl-cards td[data-label^="Chengdu"]::before { color: var(--cd); }

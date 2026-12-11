@@ -8,7 +8,7 @@
    Fares and hotel rates were read on 2 December 2026 for 9-18 April 2027 (9-24 April for the two); economy and
    premium economy fares were checked again on 6 December 2026. */
 window.TRIP = {
-  meta: { draft: "Decision draft from checked research", updated: "10 December 2026" },
+  meta: { draft: "Decision draft from checked research", updated: "11 December 2026" },
 
   group: { short: 4, long: 2, shortLabel: "The four", longLabel: "The two staying on" },
 
@@ -100,7 +100,7 @@ window.TRIP = {
   decisions: [
     {
       id: "dates", title: "When to go", ask: "Which window works for all six?", by: "Mid-December 2026",
-      why: "The window sets the fares, the weather and the crowds, and when visas can be filed, since applications open 90 days before arrival.",
+      why: "The window sets the fares, the weather and the crowds, and when visas can be filed, since applications open 90 days before arrival. The four's flights are booked for mid-April (9 to 19 April).",
       more: "#ready", moreLabel: "Season and holidays",
       options: [
         { id: "mar", land: "2027-03-20", title: "Late March: 19 to 29 March", short: "Late March",
@@ -113,7 +113,7 @@ window.TRIP = {
     },
     {
       id: "path", title: "The shape of the trip", ask: "One city for the four, or two?", by: "Mid-December 2026",
-      why: "It decides which tickets to buy (a round trip, or into one city and home from another), how many hotel moves and train days there are, and which cities the four see.",
+      why: "It decides which tickets to buy (a round trip, or into one city and home from another), how many hotel moves and train days there are, and which cities the four see. The four's tickets, booked on 10 December, fly into Beijing and home from Shanghai, which fits paths B and D.",
       more: "#shanghai", moreLabel: "Shanghai details",
       options: [
         { id: "A", title: "A: Beijing together, Shanghai for two", short: "A: Beijing, then Shanghai for two",
@@ -130,7 +130,7 @@ window.TRIP = {
     },
     {
       id: "cabin", title: "How to fly", ask: "Which cabin? Every priced fare has one stop.", by: "Mid-December 2026",
-      why: "Flights are the largest single cost for each traveler, and there is no nonstop from Chicago; Google rated mid-April fares from Chicago as low on 2 December.",
+      why: "Flights are the largest single cost for each traveler, and there is no nonstop from Chicago; Google rated mid-April fares from Chicago as low on 2 December. The four booked economy on 10 December; the two have not booked yet.",
       more: "#ready-flights", moreLabel: "Proposed flights",
       options: [
         { id: "economy", title: "Economy, one stop", short: "Economy via Seoul", rec: true,
@@ -143,7 +143,7 @@ window.TRIP = {
     },
     {
       id: "entry", title: "Visa or visa-free transit", ask: "Does everyone get a tourist visa?", by: "Mid-December 2026",
-      why: "A US passport needs a tourist visa or the 240-hour visa-free transit, and transit only works on tickets that arrive from one country and leave for another, so this choice changes the flight booking.",
+      why: "A US passport needs a tourist visa or the 240-hour visa-free transit, and transit only works on tickets that arrive from one country and leave for another, so this choice changes the flight booking. The four's tickets, booked on 10 December, connect in Seoul both ways, so the four need visas.",
       more: "#ready", moreLabel: "Visa steps",
       options: [
         { id: "visa", title: "Tourist visa for all six", short: "Visas for all six", rec: true,
@@ -483,6 +483,14 @@ window.TRIP = {
      cost.flights: change both together. links are the live searches, as tools/check_flights.py builds them. */
   flightPlan: {
     checked: "6 December 2026",
+    /* The four's tickets as booked by the organizer on Chase Travel on 10 December 2026, read from the two trip pages
+       on 11 December [flights: "10 December 2026: the four's flights booked"]: the ticket oj19 below, on two bookings,
+       with each fare type's price and free checked bags; bag2 is a Saver traveler's second bag each way, seatsT the
+       about $100 a person to pick seats ahead on all four flights in booking class T (9 December check). The Flights
+       page marks them booked where the path's ticket for the four is this one (paths B and D). No names or booking
+       references on the hub. */
+    booked: { ticket: "oj19", on: "10 December", via: "Chase Travel", bookings: 2, bag2: 200, seatsT: 100,
+              fares: [{ n: 3, brand: "Economy Saver", price: 1015.79, bags: 1 }, { n: 1, brand: "Economy Standard", price: 1115.79, bags: 2 }] },
     /* Korean Air from O'Hare on Friday 9 April; from JFK the 1:20 PM flight meets it in Seoul.
        premium: EVA Air via Taipei; mixed means the Taipei-Beijing flight is economy. */
     out: {
@@ -950,9 +958,9 @@ window.TRIP = {
     title: "China, spring 2027: what we need to decide",
     summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two stay Sunday night, fly to Chongqing 重庆 on Monday for three nights and fly home late on Thursday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, and a guide for the Great Wall and Forbidden City days.",
     timeline: [
-      { when: "Mid-December", what: "Settle dates, trip shape, cabin and visas, then book flights; six economy seats held one price on 2 December. The two buy theirs as one multi-city ticket, home from Chongqing." },
+      { when: "Mid-December", what: "The four's flights are booked (10 December, Korean Air via Seoul), so they need visas. The two buy theirs as one multi-city ticket: out on the same flights, home from Chongqing." },
+      { when: "By 22 December", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment (the first hotel, on 8 December)." },
       { when: "Late December", what: "Check that the US visa office has posted the 2027 visa fee notice ($140 was extended on 10 December)." },
-      { when: "By early January", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
       { when: "January", what: "Book hotels (most cancel free), including Shanghai and Chongqing, and the two's flight to Chongqing; ask guide companies to quote for six." },
       { when: "Late March", what: "Book the Great Wall van or guide (deposit about two weeks ahead); Mutianyu tickets open 15 to 30 days ahead." },
@@ -961,7 +969,6 @@ window.TRIP = {
     ],
     open: [
       "No guide company has quoted for six for spring 2027; guide costs are list prices.",
-      "Which fare type, and so how many free bags, the cheapest Korean Air tickets carry.",
       "Whether the four could take a ninth night (path B).",
       "Whether all six start in Hong Kong 香港 (path E), for about $750 more."
     ]
