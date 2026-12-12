@@ -1,5 +1,6 @@
-/* The "Chongqing or Chengdu" tab (view #twocities): two cities side by side for the two who stay longer.
-   Chengdu 成都 takes a bamboo green; Chongqing 重庆 already has its violet in theme.css. */
+/* The Chengdu tab (view #twocities): the two who stay longer, after Shanghai, with their two ways there (fly on the
+   Sunday or the Monday) side by side. Until 12 December 2026 it compared Chongqing and Chengdu, hence the view's id.
+   Chengdu 成都 takes a bamboo green. */
 :root { --cd: #3f7d20; --cd-2: #b26a00; --cd-soft: #eef6e6; --cd-deep: #1f4010; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --cd: #9bd36a; --cd-2: #ffbe5c; --cd-soft: #1b2514; --cd-deep: #d6f2bd; }
@@ -23,7 +24,7 @@
 #twocities .tc-answer p { margin: 0; max-width: 75ch; }
 #twocities .tc-reasons { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
 
-/* scoreboard: which city is better for each thing they like */
+/* side by side: which way is better for each point */
 #twocities .tc-score td:not(:first-child), #twocities .tc-score th:not(:first-child) { text-align: left; }
 #twocities .tc-win { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; white-space: nowrap; background: color-mix(in srgb, var(--city) 14%, var(--surface)); color: var(--city); }
 #twocities .tc-even { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; white-space: nowrap; background: var(--wash); color: var(--muted); }
@@ -66,15 +67,16 @@
 #twocities .tc-say { font-size: var(--step--1); border-left: 3px solid var(--city); padding-left: 0.55rem; color: var(--ink); }
 #twocities .tc-say b { color: var(--city); font-weight: 700; }
 #twocities .tc-block + .tc-block { margin-top: 2rem; }
+#twocities .tc-pair + .tc-pair { margin-top: 1rem; }      /* things to do: two kinds of thing to a row */
 #twocities .tc-block > h3 { margin: 0 0 0.35rem; }
 #twocities .tc-block > p { margin: 0 0 0.7rem; color: var(--muted); max-width: 75ch; }
 
-/* three days */
+/* day by day */
 #twocities .tc-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
 #twocities .tc-days > li { display: grid; gap: 0.15rem; padding-left: 0.75rem; border-left: 3px solid var(--city); }
 #twocities .tc-days > li > strong { color: var(--city); }
 #twocities .tc-days span { font-size: var(--step--1); color: var(--ink); }
 
-/* on a phone the cost table stacks; colour each city's label */
-#twocities .tbl-cards td[data-label^="Chongqing"]::before { color: var(--cq); }
-#twocities .tbl-cards td[data-label^="Chengdu"]::before { color: var(--cd); }
+/* on a phone the tables stack; colour each column's label */
+#twocities .tbl-cards td[data-label]::before { color: var(--cd); }
+#twocities .tbl td .small { display: block; margin-top: 0.15rem; }

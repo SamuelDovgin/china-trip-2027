@@ -79,7 +79,7 @@
      Night 0 is the Saturday the group lands; each leg of a path says how many nights a city gets. */
   var WEEKDAY = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
   var NUMBER = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"];
-  var CITY_NAME = { beijing: "Beijing", shanghai: "Shanghai", hong_kong: "Hong Kong", chongqing: "Chongqing" };
+  var CITY_NAME = { beijing: "Beijing", shanghai: "Shanghai", hong_kong: "Hong Kong", chengdu: "Chengdu" };
   var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -150,7 +150,8 @@
       (t.next ? (st.four.out ? ", and the two " : " and the two ") + onward(t) : st.four.out ? ", and the two fly home" : " and the two") + " on the " + wd(t.to) + " after";
     var stay = "All six " + (t.prev ? "arrive" : "land") + came + " and stay " + num(t.nights) + " nights";
     if (!t.next) return stay;
-    return stay + (st.four.next ? ", then all six " + onward(t) : "; the four fly home on the " + wd(t.to) + ", when the two " + onward(t));
+    return stay + (st.four.next ? ", then all six " + onward(t) : st.four.out ? "; " + fourHome(st, true) + ", and that day the two " + onward(t) :
+      "; the four fly home on the " + wd(t.to) + ", when the two " + onward(t));
   }
   function landOf(win) {
     var d = T.decisions.filter(function (x) { return x.id === "dates"; })[0], o = d && d.options.filter(function (x) { return x.id === win; })[0];

@@ -57,15 +57,18 @@
      the path picked there (window.TripPicks, from app.js) both ways. "hk-sh" and "custom" are the planner's own. */
   var T = window.TRIP || { paths: [] };
   var CITY_OF = { "Beijing": "beijing", "Shanghai": "shanghai", "Hong Kong": "hong_kong" };
-  /* A city the planner has no cards for (Chongqing, decided for the two on 10 December 2026; its days are to be
-     planned later) is left out of the legs, and laterNote() says so under the days. It comes last on its path. */
+  /* A city the planner has no cards for (Chengdu, the two's last city since 12 December 2026, which replaced
+     Chongqing; its days are planned on the Chengdu tab, #tc-days) is left out of the legs, and laterNote() says so
+     under the days. It comes last on its path. */
   function pathLegs(p) {
     var four = p.short.filter(function (l) { return !l.move; });
     /* dayOut (T.cost.nights): the four's last day, after their last night, before a flight home that night. */
     var out = (((T.cost && T.cost.nights[p.id]) || {}).short || {}).dayOut || 0;
     return p.long.filter(function (l) { return !l.move && CITY_OF[l.city]; }).map(function (l, i) {
       var f = four[i] && four[i].city === l.city ? four[i] : null, days = f ? f.nights + (i === four.length - 1 ? out : 0) : 0;
-      return [CITY_OF[l.city], l.nights, !f ? "The two who stay" : days >= l.nights ? "All six" : "All six for " + days + " days, then the two"];
+      /* The leg has a day for each of the two's nights, or more when the four's day out comes after them (path D
+         since 12 December 2026: the two fly on to Chengdu on the Sunday the four spend in Shanghai). */
+      return [CITY_OF[l.city], Math.max(l.nights, days), !f ? "The two who stay" : days >= l.nights ? "All six" : "All six for " + days + " days, then the two"];
     });
   }
   var ROUTES = (T.paths || []).map(function (p) { return { id: p.id, label: p.id + ": " + p.name, legs: pathLegs(p) }; }).concat([
@@ -216,8 +219,9 @@
     });
     if (OLD_ROUTE[out.route]) out.route = OLD_ROUTE[out.route];
     if (!ROUTES.some(function (r) { return r.id === out.route; })) out.route = "custom";
-    /* v2 (10 December 2026): path D's two leave Shanghai for Chongqing after five nights, so a saved path-D plan
-       takes the new legs once; its day plans stay. */
+    /* v2 (10 December 2026): path D's two leave Shanghai for a third city after five nights, so a saved path-D plan
+       takes the new legs once; its day plans stay. Since 12 December 2026 the city is Chengdu and the two leave on
+       the Sunday, but the Shanghai leg keeps its five days, the four's day out included, so v2 plans need nothing. */
     if (s.v !== 2 && out.route === "D") out.legs = freshLegs("D");
     out.v = 2;
     if (!out.legs.length) out.legs = freshLegs(out.route);
@@ -482,7 +486,7 @@
     var p = (T.paths || []).filter(function (x) { return x.id === route; })[0];
     return (p ? p.long.filter(function (l) { return !l.move && !CITY_OF[l.city]; }) : []).map(function (l) {
       return "<div class=\"note pl-later\"><strong>Then " + esc(l.city) + (l.zh ? " <span class=\"zh\" lang=\"zh-Hans\">" + esc(l.zh) + "</span>" : "") +
-        ", " + l.nights + " nights for the two</strong><span>Its days are not planned yet; flights and hotels are under " +
+        ", " + l.nights + " nights for the two" + (l.or ? ", " + esc(l.or) : "") + "</strong><span>Its days are planned on the <a href=\"#tc-days\">" + esc(l.city) + " tab</a>, not here; flights and hotels are under " +
         "<a href=\"#flights-two\">Flights</a> and <a href=\"#ht-ckg\">Hotels</a>.</span></div>";
     }).join("");
   }
