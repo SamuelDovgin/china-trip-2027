@@ -68,7 +68,7 @@ window.TRIP = {
       pros: [
         "Both cities, with four full days in Shanghai: the last is the Sunday, after checking out at noon, so it needs no hotel night.",
         "The two get a third city, Chengdu 成都: tea houses, hot pot, big shopping streets and the pandas.",
-        "Beijing's three big days still fit: the Temple of Heaven, the Great Wall on Monday and the Forbidden City on Tuesday."
+        "Beijing's three big days still fit: the Forbidden City on Sunday, the Lama Temple on Monday, and the Great Wall with the Summer Palace on Tuesday, the day before the train."
       ],
       cons: [
         "Only three full days in Beijing after a late Saturday arrival, with no slack if wind or rain spoils one.",
@@ -182,14 +182,14 @@ window.TRIP = {
       ]
     },
     {
-      id: "guide", title: "Guide and driver", ask: "How much hand-holding do we want?", by: "Late March 2027",
+      id: "guide", title: "Guide and driver", ask: "How much hand-holding do we want?", by: "Early March 2027",
       why: "Six people plus a guide do not fit a seven-seat car, so any guided day needs a van. Companies want passports and a 20 to 30% deposit about two weeks ahead, and none has quoted for six yet, so these are list prices.",
       more: "#guide", moreLabel: "How guides work",
       options: [
         { id: "none", title: "On our own", short: "No guide",
           note: "Subway, DiDi in two cars and an airport van, plus a six-seat van with driver for the Great Wall day ($164) or the official bus at $12 (CNY 80) each. Of 35 recent travelers who said how they got around, 15 used no help and 2 hired only a driver for the Wall." },
         { id: "hybrid", title: "A few guided days", short: "A few guided days", rec: true,
-          note: "A guided Great Wall day and a guided Forbidden City day, about $1,100 for six with tickets and tips; on our own the other days and in Shanghai. Our pick: a guide helps most where tickets, security lines and the vehicle matter, and every recent traveler who judged paid help spoke well of it." },
+          note: "A guided Great Wall day, with the Summer Palace after lunch, and a guided Forbidden City day, about $1,100 for six with tickets and tips; on our own the other days and in Shanghai. Our pick: a guide helps most where tickets, security lines and the vehicle matter, and every recent traveler who judged paid help spoke well of it." },
         { id: "full", title: "Guide and van every day", short: "Guide every day",
           note: "A guide and a 15-seat van every Beijing day at about $385 a day with tips, airport runs included, and the same in Shanghai for the two. Nothing to arrange, but the van sits idle on shopping afternoons." }
       ]
@@ -940,14 +940,14 @@ window.TRIP = {
 
   brief: {
     title: "China, spring 2027: what we need to decide",
-    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two fly on to Chengdu 成都 at midday on Sunday for five nights, or on Monday after one more night in Shanghai, and fly home late on Friday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, and a guide for the Great Wall and Forbidden City days.",
+    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two fly on to Chengdu 成都 at midday on Sunday for five nights, or on Monday after one more night in Shanghai, and fly home late on Friday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, a private guided Great Wall and Summer Palace day on Tuesday 13 April, and a guide for the Forbidden City.",
     timeline: [
       { when: "Mid-December", what: "The four's flights are booked (10 December, Korean Air via Seoul), so they need visas. The two buy theirs on Korean Air as one multi-city ticket: out on the same flights, home from Chengdu." },
       { when: "By 22 December", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment (the first hotel, on 8 December)." },
       { when: "Late December", what: "Check that the US visa office has posted the 2027 visa fee notice ($140 was extended on 10 December)." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
       { when: "January", what: "Book hotels (most cancel free), including Shanghai and Chengdu, and the two's flight to Chengdu once they pick Sunday or Monday; ask guide companies to quote for six." },
-      { when: "Late March", what: "Book the Great Wall van or guide (deposit about two weeks ahead); Mutianyu tickets open 15 to 30 days ahead." },
+      { when: "Early March", what: "Book the private Great Wall and Summer Palace day for Tuesday 13 April, and send the six passport names by mid-March, when Mutianyu tickets open (15 to 30 days ahead)." },
       { when: "From 30 March", what: "Train tickets to Shanghai go on sale; Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
       { when: "Before flying", what: "Set up Alipay and WeChat Pay with a US card, an eSIM and DiDi on three phones; fill in the arrival card online (free)." }
     ],
@@ -958,40 +958,42 @@ window.TRIP = {
     ]
   },
 
-  /* Draft eight-night Beijing plan, built from the day cards below (dayCards.beijing). The Wall goes on the Monday,
+  /* Draft eight-night Beijing plan, built from the day cards below (dayCards.beijing). The Wall and the Summer Palace
+     go together on the Tuesday, the private guided day the group chose on 12 December 2026 (card
+     bj-trip-wall-summer-palace-private-day); the Forbidden City goes on the Sunday, and the Lama Temple on the Monday,
      when the Forbidden City, the National Museum, the Temple of Heaven halls, the Confucius Temple and the Drum Tower
-     close; the weekend days take cards that cope with crowds.
+     close. Keep data/cards/samples.json (the planner's sample week) in the same order.
      anchor, wander, eat and note are inserted as HTML. */
   days: [
     { n: "1", when: "Sat", title: "Arrive in Beijing", chips: [["Book the airport van", "warn"]],
       anchor: "Land at Capital Airport 首都机场 at about 9:30 PM and allow about 1.5 hours to the kerb. A pre-booked 15-seat van takes all six and the bags to the hotel ($90 for six).",
       wander: "A short walk near the hotel, or straight to bed.", eat: "",
       note: "Hotels scan every passport at check-in, so all six go to the desk together." },
-    { n: "2", when: "Sun", title: "Lama Temple and Wudaoying", chips: [["Book the temple", "warn"], ["Late dinner street", "ok"]],
-      anchor: "Lama Temple 雍和宫 from about 10:30 on a booked slot, $3.75 (CNY 25), then the Confucius Temple 孔庙 and Imperial College 国子监, $4.50 (CNY 30), 5 to 10 minutes away.",
-      wander: "Wudaoying Hutong 五道营胡同 for independent boutiques, vintage and cafes, and quiet Guozijian Street.",
-      eat: "Dinner on Guijie 簋街, where most restaurants stay open until 3:00: Huda 胡大 for crayfish, or Hua's 花家怡园, which takes bookings and serves duck.",
-      note: "Book the Lama Temple slot up to 7 days ahead on Trip.com or the temple's WeChat account. A gentle first day after a late landing." },
-    { n: "3", when: "Mon", title: "The Great Wall at Mutianyu, then Sanlitun", chips: [["Long day", "warn"], ["Book the van and tickets", "warn"]],
-      anchor: "Mutianyu 慕田峪 with a six-seat van and driver ($164 for the day), leaving about 7:30: up by chairlift or cable car, about 2 hours on a level stretch of wall, down by toboggan or chairlift. Entry, shuttle and lifts are $30 to $39 (CNY 200 to 260) each.",
-      wander: "Dropped at Sanlitun 三里屯 on the way back, for Taikoo Li's shops until 22:00.",
-      eat: "Dim sum at Tao Tao Ju 陶陶居 in Taikoo Li West, or duck at Sheng Yong Xing 晟永兴 (ask the hotel to phone).",
-      note: "Monday is the day to be out of town, since the Forbidden City, the National Museum, the Temple of Heaven halls and the Drum Tower close. For the Wall at sunset and after dark, swap in Simatai and Gubei Water Town from the day cards. Wall tickets are in each traveler's name and April weekends sell out. The toboggan closes in rain and enforces an age limit of 60; the chairlift down costs the same. Queues of about two hours have been reported on busy days." },
-    { n: "4", when: "Tue", title: "The Forbidden City with a guide", chips: [["Tickets 7 days ahead", "warn"], ["About 3.5 km on foot", ""]],
+    { n: "2", when: "Sun", title: "The Forbidden City with a guide", chips: [["Tickets 7 days ahead", "warn"], ["About 3.5 km on foot", ""]],
       anchor: "Forbidden City 故宫 with a guide on an afternoon ticket from about 11:00: $9 (CNY 60), 3 to 4 hours on level ground. A guided half day with tickets was listed from about $34.",
       wander: "Jingshan 景山 for the view back over the palace roofs (2 minutes from the north exit), then Longfu Temple 隆福寺's cafes or the malls of Wangfujing 王府井.",
       eat: "Duck at Siji Minfu 四季民福 by the palace moat, $39 (CNY 259) for a whole duck for 3 to 5; ask the hotel to take a queue number.",
-      note: "Tickets only on the museum's own site, with passport numbers, from 20:00 Beijing time seven days ahead (07:00 Chicago time the Tuesday before); a tour that holds its own tickets avoids the race. Not keen on palaces? Take Beihai by boat and the Shichahai lakes, or the Temple of Heaven and the Red Theatre acrobatics, instead." },
+      note: "Tickets only on the museum's own site, with passport numbers, from 20:00 Beijing time seven days ahead (07:00 Chicago time on the Sunday before); a tour that holds its own tickets avoids the race. The palace is shut on Mondays and Tuesday is the Wall day, so Sunday is its day; the afternoon ticket leaves a slow morning after the late landing. Not keen on palaces? Take Beihai by boat and the Shichahai lakes, or the Temple of Heaven and the Red Theatre acrobatics, instead." },
+    { n: "3", when: "Mon", title: "Lama Temple and Wudaoying", chips: [["Book the temple", "warn"], ["Works on a Monday", "ok"], ["Late dinner street", "ok"]],
+      anchor: "Lama Temple 雍和宫 from about 10:30 on a booked slot, $3.75 (CNY 25). The Confucius Temple 孔庙 and Imperial College 国子监 ($4.50, CNY 30) are shut on Mondays, so walk Guozijian Street 国子监街 instead.",
+      wander: "Wudaoying Hutong 五道营胡同 for independent boutiques, vintage and cafes, and quiet Guozijian Street.",
+      eat: "Dinner on Guijie 簋街, where most restaurants stay open until 3:00: Huda 胡大 for crayfish, or Hua's 花家怡园, which takes bookings and serves duck.",
+      note: "Book the Lama Temple slot up to 7 days ahead on Trip.com or the temple's WeChat account. Monday is the day for a temple and lanes that stay open, since the Forbidden City, the National Museum and the Drum Tower are shut, and it is a lighter day before the long Wall day." },
+    { n: "4", when: "Tue", title: "The Great Wall and the Summer Palace, with a private guide", chips: [["Long day", "warn"], ["Book by early March", "warn"]],
+      anchor: "Mutianyu 慕田峪 with a private guide and van leaving the hotel at 8:30: the cable car up about 10:30, about an hour and a half on a level stretch of wall, lunch near the gate, then the Summer Palace 颐和园 from about 15:00 for a ferry across Kunming Lake and the Long Corridor. About $620 to $840 for six with the lift, lunch and both entries; Discover Beijing Tours is $732.",
+      wander: "Back at the hotel in Sanlitun 三里屯 at about 18:30, in time for Taikoo Li's shops until 22:00.",
+      eat: "Lunch is in the package; ask the guide to name the restaurant first. Dinner at Tao Tao Ju 陶陶居 in Taikoo Li West for dim sum, or duck at Sheng Yong Xing 晟永兴 (ask the hotel to phone).",
+      note: "Tuesday suits both sights, since the Summer Palace's halls close on Mondays. Ask two or three companies for the same written terms in January and book by early March; Mutianyu tickets are in each traveler's name, so send the six passport numbers by mid-March. The full plan, the booking steps and what travelers say are on the card at the top of this page." },
     { n: "5", when: "Wed", title: "The Drum Tower, hutong lanes and a food crawl", chips: [["Easy walking", "ok"], ["Food tour: book ahead", "warn"]],
       anchor: "Drum and Bell Towers 鼓楼 钟楼 from about 10:30, in time for the 11:00 drum show: $5 (CNY 30) for both.",
       wander: "The side lanes of Nanluoguxiang 南锣鼓巷 and the vintage shops of Gulou East Street 鼓楼东大街, then Houhai 后海 at sunset.",
       eat: "Lost Plate's hutong food tour from Shichahai station at 18:30: $75 each, 3.5 hours, four stops, beer included. Then Modernista or The Caterpillar Bar.",
       note: "A weekday keeps Nanluoguxiang bearable; leave the main lane after 200 m for the side lanes." },
-    { n: "6", when: "Thu", title: "A boat day at the Summer Palace", chips: [["Not in rain", "warn"], ["About 4 km on foot", ""]],
-      anchor: "Summer Palace 颐和园 from the North Palace Gate (Line 4) about 10:00, downhill through the gardens to Kunming Lake, where a six-seat electric boat is $30 (CNY 200) an hour for all six. Entry $4.50 to $9 (CNY 30 to 60).",
-      wander: "Line 4 to Xidan 西单, about 35 minutes, for Joy City and the Chinese labels at Xidan The New.",
-      eat: "",
-      note: "Tickets 1 to 7 days ahead on the park's WeChat account, or at the gate with a passport. If it rains, swap with Friday." },
+    { n: "6", when: "Thu", title: "The Temple of Heaven and the Hongqiao pearl market", chips: [["Market is indoors", "ok"], ["Expect to bargain", "warn"]],
+      anchor: "Temple of Heaven 天坛 from the South Gate about 10:00, then the flat main axis north, about 2 km and 2 hours, out at the East Gate about 12:30: $5 (CNY 34) with the halls.",
+      wander: "Hongqiao Pearl Market 红桥市场, about 7 minutes from Tiantan Dongmen station exit B: pearls at moderate prices on the 3rd floor, and a rooftop garden that looks at the Hall of Prayer for Good Harvests 祈年殿. Finish by 19:00.",
+      eat: "Nanmen Shuanrou 南门涮肉 for copper-pot lamb at the park's south gate (about $14 a head), or the food court in Hongqiao's basement.",
+      note: "Tickets at the gate with a passport, for cash or Visa or Mastercard. Coach groups fill the Hall of Prayer from 10:00 to 14:00, so the market first and the temple after 14:00 is calmer. The Red Theatre acrobatics leave from the same station at 16:10 or 17:40 ($42 to $57). The Summer Palace is on Tuesday's Wall day. If it rains, swap with Friday." },
     { n: "7", when: "Fri", title: "Big malls, acrobatics and karaoke", chips: [["Indoors", "ok"], ["Show: book ahead", "warn"]],
       anchor: "China World Mall 国贸商城, SKP and SKP-S at Guomao 国贸 from late morning, then the Chaoyang Theatre 朝阳剧场 acrobatics at 17:30: $42 to $57 (CNY 280 to 380).",
       wander: "The free 6th-floor terrace at China World for the skyline, or a drink at Atmosphere on the 80th floor of China World Tower.",
@@ -1070,7 +1072,7 @@ window.TRIP = {
         eat: "Lunch at the base: there are no cafes on the wall. In Sanlitun: Tao Tao Ju 陶陶居 for Cantonese dim sum on the 5th floor of Taikoo Li West, Sheng Yong Xing 晟永兴 for Michelin-starred duck (phone bookings only, so ask the hotel), or PeKing Hotpot (about $31 a head; book at weekends).",
         drink: "Sanlitun is the city's main bar area: The Local, The Bricks jazz club and Casa Bacardi's rooftop (2024 report). See the cocktails card.",
         check: "Tickets are in each traveler's name with passport numbers; booking opens 15 to 30 days ahead (sources differ) and April weekends sell out. A return lift ticket works only on the system it was bought for: chairlift up and toboggan down is $21 (CNY 140); cable car up and toboggan down is two singles. From 16 March the cable car keeps the park's hours, 7:30 to 18:00 on weekdays and to 18:30 at weekends, and ticket sales end an hour before closing; the chairlift and toboggan run 8:00 to 17:00, and one guide says their queues often close around 16:30. The toboggan closes in any rain and enforces an age limit of 60 on site; the chairlift down costs the same. The facilities shut in rain, thunderstorms and fog. Avoid 3 to 5 April and 1 to 5 May. A six-seat Buick van with driver is $164 (CNY 1,090) for the day from Wild Great Wall, an indicative price; Tour-Beijing offers vans only to groups of three to five and puts six in a 19-seat Coaster, $250.",
-        why: "The day most visitors remember, done the easy way: lifts at both ends and a short, level walk on the wall, so it is the group's Great Wall day. It is the one S card where the shopping is not next door, but Sanlitun is on the way back and is also the best place in the city for open-air shopping and cocktails." },
+        why: "The day most visitors remember, done the easy way: lifts at both ends and a short, level walk on the wall, so it is the group's Great Wall day. It is the one S card where the shopping is not next door, but Sanlitun is on the way back and is also the best place in the city for open-air shopping and cocktails. The group's day is the private guided version on Tuesday 13 April, with the Summer Palace in the afternoon: see We're doing these, above." },
 
       { id: "bj-gulou", tier: "S", event: "The Drum and Bell Towers 鼓楼 钟楼", area: "the side lanes of Nanluoguxiang 南锣鼓巷 and Gulou East Street 鼓楼东大街",
         link: "All on foot: the lanes and the vintage street start a few minutes from the towers.",
@@ -1122,7 +1124,7 @@ window.TRIP = {
         shop: "Xidan Joy City 西单大悦城 (Salomon, Jellycat, restaurants on floors 6 to 9) and Xidan The New for Chinese labels such as Tagi; more local than Wangfujing.",
         eat: "Xidan Joy City's restaurant floors; nothing inside the palace was checked.",
         check: "Gates 6:00 to 19:00 from April to October; tickets 1 to 7 days ahead on the park's WeChat account, or at the gate window with a passport. Electric boats are sold until 16:30 with a $90 (CNY 600) deposit; ferries are $5 to $6 (CNY 30 to 40) one way. Sources disagree on whether the halls open on Mondays. Another way in: the Imperial Waterway boat 皇家御河 from the Beijing Zoo dock, an hour for $18 (CNY 120), landing inside the palace.",
-        why: "The group asked for one boat day with friends, and a six-seat electric boat on Kunming Lake under the palace hill is exactly that, for about $5 each. It is a palace in name but a lake and gardens in practice, and Xidan's malls are a straight ride back." },
+        why: "The group asked for one boat day with friends, and a six-seat electric boat on Kunming Lake under the palace hill is exactly that, for about $5 each. It is a palace in name but a lake and gardens in practice, and Xidan's malls are a straight ride back. On Tuesday 13 April the guided Wall day already ends here by ferry; this card is for a boat day of its own." },
 
       { id: "bj-beihai", tier: "A", event: "Beihai Park 北海公园 by boat", area: "the Shichahai lakes 什刹海 and Yandai Xiejie 烟袋斜街",
         link: "Beihai North station serves the park's north gate and the lakes; Yandai Xiejie is 8 minutes on foot from the Silver Ingot Bridge 银锭桥.",
@@ -1245,7 +1247,7 @@ window.TRIP = {
         why: "A photo stop rather than a day; it mostly gives a Gulou evening a different opening act." }
     ], avoid: [
       "The Forbidden City, Tiananmen Square and the National Museum on one day: three bookings, two security checks and a queue of 30 to 90 minutes for the square.",
-      "The Great Wall plus anything timed back in the city. Only an evening in Sanlitun on the way back works.",
+      "The Great Wall plus anything timed back in the city. The Summer Palace on the guided day is the exception, since its grounds stay open until 20:00; otherwise only an evening in Sanlitun on the way back works.",
       "798 on a Monday, or as a quick add-on to a day in the centre.",
       "A Monday built on a sight that closes on Mondays: the Forbidden City, the National Museum, the Temple of Heaven halls, the Confucius Temple, the Drum and Bell Towers, Prince Gong's Mansion, teamLab and most 798 galleries. Monday cards: Mutianyu, Simatai, Beihai (the park and lake; its temple halls close), the Lama Temple with Wudaoying, the Guomao malls, the zoo and both evening cards.",
       "The national holidays, 3 to 5 April and 1 to 5 May 2027, for the Wall, the Forbidden City and the busy lanes.",

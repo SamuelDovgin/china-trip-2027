@@ -4,7 +4,7 @@
    up by itself. */
 (function () {
   "use strict";
-  var VIEWS = ["beijing", "shanghai", "hotels", "guide", "flights", "ready", "apps", "twocities"];
+  var VIEWS = ["beijing", "shanghai", "hotels", "guide", "flights", "ready", "apps", "twocities", "restaurants"];
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
   function mark(table) {

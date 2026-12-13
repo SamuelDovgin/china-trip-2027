@@ -1,0 +1,100 @@
+/* The Restaurants tab (view #restaurants, written by tools/build_restaurants.py into partials/restaurants.html):
+   one dinner with a reservation in each city, and ranked casual places for each neighborhood. Uses only the design
+   tokens from site.css and theme.css, so the light and dark themes both work. Phones: js/tables.js turns the wide
+   tables into stacks of cards (the first cell is the card's title). */
+
+/* jump links under the page header, as on the other tabs */
+#restaurants .r-toc { margin-top: 0.2rem; gap: 0.4rem; }
+#restaurants .r-toc .chip { font-size: var(--step--1); letter-spacing: 0; padding: 0.3rem 0.75rem; color: var(--ink); background: var(--surface); text-decoration: none; white-space: normal; }
+#restaurants .r-toc .chip:hover { border-color: var(--ink); }
+#restaurants .r-toc .chip.c-beijing { border-color: var(--bj); }
+#restaurants .r-toc .chip.c-shanghai { border-color: var(--sh); }
+
+/* each city's two sections carry the city colour */
+#restaurants .eat-city { border-top: 5px solid var(--city); padding-top: 1rem; }
+#restaurants .eat-city .section-head h2 { color: var(--city); }
+#restaurants .eat-city .section-head h2 .zh { color: var(--muted); font-weight: 600; }
+#restaurants .eat-city + .eat-city { margin-top: 2rem; }
+
+/* the suggested dinner */
+#restaurants .eat-pick { grid-template-columns: minmax(0, 1fr); border-left: 5px solid var(--city); background: var(--surface); box-shadow: var(--shadow-2); border-radius: var(--radius); padding: 1.15rem 1.3rem; display: grid; gap: 0.75rem; }
+#restaurants .eat-pick > h3 { margin: 0; font-size: var(--step-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
+#restaurants .eat-pick > h3 .zh { color: var(--muted); font-weight: 600; font-size: var(--step-1); }
+#restaurants .eat-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--city); }
+#restaurants .eat-pick p { margin: 0; max-width: 75ch; }
+#restaurants .eat-why { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; max-width: 75ch; }
+
+/* the short list of casual places, above the neighborhoods */
+#restaurants .eat-top { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; margin: 0 0 1.25rem; display: grid; gap: 0.65rem; }
+#restaurants .eat-top > h3 { margin: 0; font-size: var(--step-1); }
+#restaurants .eat-top > p { margin: 0; color: var(--muted); max-width: 75ch; }
+#restaurants .eat-toplist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.7rem 1.5rem; }
+#restaurants .eat-toplist > li { display: grid; grid-template-columns: auto 1fr; gap: 0.55rem; align-items: start; }
+#restaurants .eat-toplist > li > div { display: grid; gap: 0.1rem; min-width: 0; }
+#restaurants .eat-toplink { font-weight: 600; overflow-wrap: anywhere; }
+#restaurants .eat-toplink .zh { color: var(--muted); font-weight: 500; }
+#restaurants .eat-meta { font-size: var(--step--1); color: var(--muted); }
+#restaurants .eat-topwhy { font-size: var(--step--1); }
+
+/* a dinner option */
+#restaurants .eat-dinners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+#restaurants .eat-dinner { min-width: 0; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1.05rem; display: grid; gap: 0.55rem; }
+#restaurants .eat-dinner > header, #restaurants .eat-pick > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+#restaurants .eat-dinner h4 { margin: 0; font-size: var(--step-1); }
+#restaurants .eat-dinner h4 .zh, #restaurants .eat-name .zh { color: var(--muted); font-weight: 500; white-space: normal; overflow-wrap: anywhere; }
+#restaurants .eat-price { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+#restaurants .eat-price small { display: block; font-weight: 500; color: var(--muted); font-size: 0.72rem; }
+#restaurants .eat-style { margin: 0; color: var(--muted); font-size: var(--step--1); }
+#restaurants .eat-line { margin: 0; max-width: 78ch; }
+#restaurants .eat-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.55rem 1.4rem; margin: 0; }
+#restaurants .eat-facts div { display: grid; gap: 0.05rem; align-content: start; min-width: 0; }
+#restaurants .eat-facts dt { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+#restaurants .eat-facts dd { margin: 0; font-size: var(--step--1); overflow-wrap: anywhere; }
+
+/* the rank pill, the same as the hotel ranking's */
+#restaurants .eat-n { display: inline-block; min-width: 1.35rem; margin-right: 0.15rem; padding: 0 0.3rem; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 0.7rem; font-weight: 700; line-height: 1.35rem; text-align: center; font-variant-numeric: tabular-nums; vertical-align: 0.05em; }
+#restaurants .eat-n.top { background: var(--city); color: #fff; }
+
+/* what backs a place: awards stand out, platform scores and writers are plain */
+#restaurants .eat-badges { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+#restaurants .eat-badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; line-height: 1.3rem; border: 1px solid var(--line); color: var(--muted); background: var(--surface); white-space: nowrap; }
+#restaurants .eat-badge.award { border-color: var(--amber); color: var(--amber); }
+#restaurants .eat-badge.score { color: var(--ink); background: var(--wash); }
+#restaurants .eat-badge a { color: inherit; text-decoration: none; }
+#restaurants .eat-badge a:hover, #restaurants .eat-badge a:focus-visible { text-decoration: underline; }
+#restaurants .eat-order { margin: 0; font-size: var(--step--1); color: var(--ink); }
+#restaurants .eat-order b { font-weight: 700; color: var(--muted); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.3rem; }
+#restaurants .eat-warn { margin: 0; font-size: var(--step--1); color: var(--amber); }
+
+/* a neighborhood of casual places */
+#restaurants .eat-area { display: grid; gap: 0.5rem; }
+#restaurants .eat-area + .eat-area { margin-top: 1.75rem; }
+#restaurants .eat-area > h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; font-size: var(--step-1); }
+#restaurants .eat-area > h3 .zh { color: var(--muted); font-weight: 500; font-size: var(--step-0); }
+#restaurants .eat-area > p { margin: 0; color: var(--muted); font-size: var(--step--1); max-width: 78ch; }
+#restaurants .eat-tbl td { vertical-align: top; }
+#restaurants .eat-tbl td .small { display: block; margin-top: 0.15rem; color: var(--muted); }
+#restaurants .eat-tbl td.eat-first strong { font-weight: 600; }
+#restaurants .eat-tbl td.eat-first .zh { color: var(--muted); font-weight: 500; margin-left: 0.25rem; }
+#restaurants .eat-tbl .eat-more { color: var(--muted); font-size: var(--step--1); }
+#restaurants .eat-tbl .eat-badges { margin-top: 0.1rem; }
+#restaurants .eat-tbl .n .small { display: block; }
+
+/* how we ranked, and how to book */
+#restaurants .eat-how ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+#restaurants .eat-how li { margin: 0; }
+#restaurants .eat-night { margin-top: 0.75rem; }
+
+/* small screens: the dinner header stacks, the price moves under the name */
+@media screen and (max-width: 640px) {
+  #restaurants .eat-price { margin-left: 0; text-align: left; flex-basis: 100%; }
+  #restaurants .eat-price small { display: inline; margin-left: 0.3rem; }
+  #restaurants .eat-pick { padding: 1rem; }
+  #restaurants .tbl.tbl-cards td.eat-first { flex-basis: 100%; }
+  #restaurants .tbl.tbl-cards .eat-badges { margin-top: 0; }
+}
+
+/* the numbered order inside "How the lists are ranked": the checklist boxes do not apply to it */
+#restaurants .checklist ol { margin: 0.4rem 0 0; padding-left: 1.2rem; list-style: decimal; display: grid; gap: 0.3rem; }
+#restaurants .checklist ol li { padding-left: 0.2rem; }
+#restaurants .checklist ol li::before { content: none; }
