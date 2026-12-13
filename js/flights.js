@@ -1,6 +1,6 @@
 /* flights.js - Proposed flights on the Flights page (#ready-flights): the tickets we would book for the path
    picked on the Start page, each with a link to its live search (on the two's ticket home from Chengdu, the flight
-   there too, on the Sunday or the Monday; on their ticket from Shanghai on the other paths, the plan of four more
+   there too, on Monday 19 April; on their ticket from Shanghai on the other paths, the plan of four more
    nights after the four leave; both from TRIP.twoHome), and the ways to more legroom short of business class. Drawn
    from TRIP.flightPlan in data.js; redrawn when the path or the dates change. */
 (function () {
@@ -68,18 +68,19 @@
     return out;
   }
 
-  /* The two's ticket home from Chengdu (path D, twoHome.plan): the flight there, a ticket of its own, at midday on the
-     Sunday (our pick) or on the Monday, after one more night in Shanghai (plan.ways, flights in twoHome.ctu.hops). */
+  /* The two's ticket home from Chengdu (path D, twoHome.plan): the flight there, a ticket of its own, at midday on
+     Monday 19 April after one more night in Shanghai (the final plan of 13 December 2026; plan.ways, flights in
+     twoHome.ctu.hops). With more than one way, the first is our pick and the others follow it. */
   function toCd(H) {
-    var C = H.ctu, L = H.links, out = "";
+    var C = H.ctu, L = H.links, out = "", many = H.plan.ways.length > 1;
     H.plan.ways.forEach(function (w, i) {
       var go = C.hops.filter(function (o) { return num(o.leave) === w.day; })[0];
       if (!go) return;
-      out += "<p class=\"fp-alt\"><b>" + (i ? "Or on " + DAYS[day(go.leave).split(" ")[0]] : "Getting there, our pick") + ":</b> " + go.air + " " + go.no + " from " + port(go.from) +
+      out += "<p class=\"fp-alt\"><b>" + (i ? "Or on " + DAYS[day(go.leave).split(" ")[0]] : many ? "Getting there, our pick" : "Getting there") + ":</b> " + go.air + " " + go.no + " from " + port(go.from) +
         " at " + time(go.leave) + " on " + longDay(go.leave) + ", landing at " + port(go.to) + " at " + time(go.land) + " (" + usd(go.price) +
         ", a ticket of its own; a checked bag " + (go.bag ? "included" : "costs extra") + "), " + esc(w.short) + ". " + link(L[go.link], "Live search") + "</p>";
     });
-    return out + "<p class=\"fp-alt\"><a href=\"#flights-two\">Both days, with the other flights</a> &middot; <a href=\"#tc-days\">the days in Chengdu</a></p>";
+    return out + "<p class=\"fp-alt\"><a href=\"#flights-two\">" + (many ? "Both days, with the other flights" : "The other flights that day") + "</a> &middot; <a href=\"#tc-days\">the days in Chengdu</a></p>";
   }
 
   function route(t) {
@@ -112,7 +113,8 @@
       "<p class=\"fp-tip\"><b>" + time(h.leave) + " is late on " + h.night + " night.</b> " + (out ?
         "Check out at 12:00 on " + h.night + " and leave the bags at the hotel desk for the day; collect them and leave for the airport by about " + (t.leaveBy || "10 PM") +
         (t.far ? ", as " + t.far : "") + ". No room is booked for " + h.night + " night." :
-        "Leave the hotel by about 10 PM, and keep " + h.night + " night&rsquo;s room so there is somewhere to rest until then.") + "</p>" +
+        "Leave the hotel by about " + (t.leaveBy || "10 PM") + (t.far ? ", as " + t.far : "") + ", and keep " + h.night +
+        " night&rsquo;s room so there is somewhere to rest until then.") + "</p>" +
       (bk ? bookedNote() : "") + (other ? "<p class=\"fp-alt\">" + other + "</p>" : "") + (extra || "") +
       "<p class=\"fp-links\">" + link(F.links[key].url, "Live search on Google Flights") + " <span aria-hidden=\"true\">&middot;</span> " +
       link("https://www.koreanair.com/", "Korean Air") + "</p>" +
@@ -462,8 +464,9 @@
 
 /* The two's flights on the Flights page (#flights-two): of the two who stay longer, one flies home to Chicago and
    one to New York. Since 12 December 2026 their plan is Chengdu (twoHome.plan, path D; it replaced Chongqing, the
-   plan of 10 December): the flight there at midday on the Sunday, our pick, or on the Monday after one more night in
-   Shanghai (plan.ways, with the flights in twoHome.ctu.hops), and home on Korean Air only, late on the Friday night
+   plan of 10 December): since the final plan of 13 December, the flight there at midday on Monday 19 April after one
+   more night in Shanghai (plan.ways, with the flights in twoHome.ctu.hops; until then midday on the Sunday was our
+   pick), and home on Korean Air only, late on the Friday night, keeping the Chengdu room that night
    (twoHome.ctu.homes), with the ways home priced before the decision folded away below. On the other paths, as
    before: the plan of 8 December, after the four leave the two stay four more nights (twoHome.nights), then go to
    the airport together and take the same Korean Air flight to Seoul, where they part. Three ways home, cheapest first
@@ -663,24 +666,30 @@
     notes.querySelector("ul").innerHTML = n.map(li).join("");
     if (!planOnly) return;
 
-    /* The plan (twoHome.plan): Chengdu, flown to at midday on the Sunday (our pick) or the Monday (plan.ways, each with
-       its flight in ctu.hops by day), and home on Korean Air's flight to Seoul late on the Friday night (ctu.homes[0]);
-       the ways home priced before the decision folded away, with the notes on Vietnam. */
+    /* The plan (twoHome.plan): Chengdu, flown to at midday on Monday 19 April (plan.ways, each with its flight in
+       ctu.hops by day; one way since the final plan of 13 December, "settled", with the old wording kept for more than
+       one), and home on Korean Air's flight to Seoul late on the Friday night (ctu.homes[0]); the ways home priced
+       before the decision folded away, with the notes on Vietnam. */
     var P = H.plan, C = H.ctu, K = C.homes[0], from = C.from || "TFU";
     var vers = P.ways.map(function (w) { return { w: w, go: C.hops.filter(function (o) { return num(o.leave) === w.day; })[0] }; })
       .filter(function (v) { return v.go; });
-    lede.innerHTML = "<b>On this plan the two end the trip in Chengdu" + zh(C.zh) + ".</b> After the last days in Shanghai" + zh("上海") + " with the four, they fly there at midday on " +
-      vers.map(function (v, i) {
-        return (i ? " or on " : "") + longDay(v.go.leave) + " (" + word(v.w.nights) + " nights in Chengdu" + (v.w.pick ? ", our pick" : ", " + prose(v.w.short)) + ")";
-      }).join("") + ". " +
-      "Either way they go to the airport on " + K.chi.night + " night for Korean Air&rsquo;s " + time(K.chi.leave) + " flight to Seoul, where one flies on to Chicago and one to New York; " +
+    var settled = P.decided && vers.length === 1;
+    lede.innerHTML = (settled ?
+      "<b>Settled on " + esc(P.decided) + ": the two end the trip in Chengdu" + zh(C.zh) + ".</b> They fly there at midday on " +
+        longDay(vers[0].go.leave) + ", " + prose(vers[0].w.short) + ", for " + word(vers[0].w.nights) + " nights. They keep the room on " + K.chi.night +
+        " night and go to the airport late that night for Korean Air&rsquo;s " :
+      "<b>On this plan the two end the trip in Chengdu" + zh(C.zh) + ".</b> After the last days in Shanghai" + zh("上海") + " with the four, they fly there at midday on " +
+        vers.map(function (v, i) {
+          return (i ? " or on " : "") + longDay(v.go.leave) + " (" + word(v.w.nights) + " nights in Chengdu" + (v.w.pick ? ", our pick" : ", " + prose(v.w.short)) + ")";
+        }).join("") + ". " +
+        "Either way they go to the airport on " + K.chi.night + " night for Korean Air&rsquo;s ") + time(K.chi.leave) + " flight to Seoul, where one flies on to Chicago and one to New York; " +
       "both land on " + DAYS[K.chi.land.split(" ")[0]] + " morning. Korean Air is the only airline priced for the flight home. Prices are for one adult in economy, taxes in, as shown on " +
       esc(P.checked) + ". The ticket from the US (out with the group on " + longDay(F.out.bj.leave) + ", home from Chengdu) is " + usd(K.chi.price) + " from Chicago and " +
       usd(K.nyc.price) + " from New York; the flight to Chengdu is a ticket of its own. Their days there are planned on the <a href=\"#twocities\">Chengdu tab</a>.";
 
     var goCards = vers.map(function (v, i) {
       var g = v.go, more = g.other || [];
-      return card(0, (i ? "Or fly on " : "Fly to Chengdu on ") + longDay(g.leave), (v.w.pick ? [{ t: "our pick", c: "pick" }] : []).concat([word(v.w.nights) + " nights in Chengdu"]),
+      return card(0, (i ? "Or fly on " : "Fly to Chengdu on ") + longDay(g.leave), (v.w.pick ? [{ t: settled ? "the plan" : "our pick", c: "pick" }] : []).concat([word(v.w.nights) + " nights in Chengdu"]),
         prose(g.air) + " from " + port(g.from) + "; a ticket of its own",
         hopRow("Both, to Chengdu", g, "ft-all") + (more.length ? sub("Other flights that day") + more.map(function (x) { return hopRow("To Chengdu, " + x.what, x); }).join("") : ""),
         [v.w.why ? zhb(v.w.why) : "",
@@ -698,8 +707,8 @@
     notes.querySelector("ul").innerHTML = (C.notes || []).map(function (x) { return "<b>" + prose(x.b) + ":</b> " + zhb(x.t); }).concat([
       "<b>Visas:</b> the two need tourist visas, our suggestion for all six under Visa or visa-free transit on the <a href=\"#decide\">Start page</a>: " +
         "from landing on 10 April to the flight on " + longDay(K.chi.leave) + " is longer than the 10 days visa-free transit allows.",
-      "<b>Booking:</b> buy the US ticket as one multi-city ticket on Korean Air (out to Beijing" + zh("北京") + " with the group, home from Chengdu), " +
-        "and the flight to Chengdu as a ticket of its own once the two pick the day. Check each price again first."]).map(li).join("");
+      "<b>Booking:</b> buy the US ticket as one multi-city ticket on Korean Air&rsquo;s flights (out to Beijing" + zh("北京") + " with the group, home from Chengdu), " +
+        "and the flight to Chengdu as a ticket of its own" + (settled ? "" : " once the two pick the day") + ". Check each price again first."]).map(li).join("");
   }
 
   document.addEventListener("trip:path", render);

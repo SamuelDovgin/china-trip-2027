@@ -413,7 +413,7 @@ window.TRIP_LINKS = [
   {k:"wildchina",en:["WildChina"],city:"cn",url:"https://wildchina.com/",from:["wildchina.com"]},
   {k:"tbl",en:["ToursByLocals"],city:"cn",url:"https://www.toursbylocals.com/tours/china/beijing",from:["toursbylocals.com"]},
   {k:"viator",en:["Viator"],city:"cn",url:"https://www.viator.com/Beijing/d321-ttd",from:["viator.com"]},
-  {k:"mubus",en:["MuBus","Mu Bus"],city:"bj",url:"https://www.viator.com/Beijing/d321-ttd",from:["beijingmubus.com"]},
+  {k:"mubus",en:["MuBus","Mu Bus"],city:"bj",url:"https://beijingmubus.com/",from:["beijingmubus.com"]},
   {k:"discoverbj",en:["Discover Beijing Tours","Discover Beijing"],city:"cn",url:"https://www.discoverbeijingtour.com/",from:["discoverbeijingtour.com"]},
   {k:"cathay",en:["Cathay Pacific"],city:"cn",url:"https://www.cathaypacific.com/cx/en_US/baggage/extra-baggage-charges.html",cell:1},
   {k:"gyg",en:["GetYourGuide"],city:"cn",from:["getyourguide.com"]},

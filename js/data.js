@@ -62,9 +62,9 @@ window.TRIP = {
     },
     {
       id: "D", line: "l5", name: "Both cities in eight nights", pick: true, tag: "Tight",
-      blurb: "Four nights in Beijing 北京, then the train to Shanghai 上海 for four more. The four check out on Sunday, have the day in the city and fly home late that night, landing in Chicago on Monday morning. The two fly on to Chengdu 成都 at midday on Sunday for five nights (or on Monday, after one more night in Shanghai) and fly home late on Friday night.",
+      blurb: "Four nights in Beijing 北京, then the train to Shanghai 上海 for four more. The four check out on Sunday, have the day in the city and fly home late that night, landing in Chicago on Monday morning. The two stay one more night in Shanghai, fly on to Chengdu 成都 at midday on Monday for five nights and fly home late on Friday night.",
       short: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 4 }],
-      long: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 4 }, { move: "flight" }, { city: "Chengdu", zh: "成都", nights: 5, or: "or 4 if they fly on Monday" }],
+      long: [{ city: "Beijing", zh: "北京", nights: 4 }, { move: "train" }, { city: "Shanghai", zh: "上海", nights: 5 }, { move: "flight" }, { city: "Chengdu", zh: "成都", nights: 5 }],
       pros: [
         "Both cities, with four full days in Shanghai: the last is the Sunday, after checking out at noon, so it needs no hotel night.",
         "The two get a third city, Chengdu 成都: tea houses, hot pot, big shopping streets and the pandas.",
@@ -123,7 +123,7 @@ window.TRIP = {
         { id: "C", title: "C: Shanghai for the four", short: "C: Shanghai for the four",
           note: "Eight nights in Shanghai, the easier city with the most shopping; the two go on to Beijing for six. The four miss the Great Wall and the Forbidden City, and the two end in the harder city." },
         { id: "D", title: "D: Both cities in eight nights", short: "D: both cities in eight nights", rec: true,
-          note: "Beijing four nights and Shanghai four; the four check out on Sunday, have the day in Shanghai and fly home at 1:05 AM on Monday, landing that morning, so they take Monday off as well as Friday. The two fly on to Chengdu 成都 at midday on Sunday for five nights, or on Monday after one more night in Shanghai, and fly home from there on Friday night. Four full Shanghai days, but only three in Beijing and a train day in the middle." },
+          note: "Beijing four nights and Shanghai four; the four check out on Sunday, have the day in Shanghai and fly home at 1:05 AM on Monday, landing that morning, so they take Monday off as well as Friday. The two stay one more night in Shanghai, fly on to Chengdu 成都 at midday on Monday for five nights, and fly home from there late on Friday night. Four full Shanghai days, but only three in Beijing and a train day in the middle." },
         { id: "E", title: "E: Hong Kong together, Beijing for two", short: "E: Hong Kong first",
           note: "Seven nights in Hong Kong 香港 for all six; the four fly home from there and the two take the fast train to Beijing 北京 for seven more. The four need no visa and stay in the easiest city for English and cards, but never see the mainland. With the other picks as suggested the group pays about $750 more than A: the four about the same (their dearer flight is offset by no visa and a night fewer), the two about $550 more." }
       ]
@@ -134,7 +134,7 @@ window.TRIP = {
       more: "#ready-flights", moreLabel: "Proposed flights",
       options: [
         { id: "economy", title: "Economy, one stop", short: "Economy via Seoul", rec: true,
-          note: "Korean Air via Seoul, with 2- to 3-hour connections: $1,087 round trip from Chicago with the 1 AM flight home that lands the same morning ($1,016 with 13 to 23 hours in Seoul), $1,017 from New York, and $1,137 for the two flying home from Chengdu on 24 April. Our pick: the cheapest from both cities, and on 2 December six seats on one booking held the same price. To Hong Kong (path E): $1,311 from Chicago via Taipei and $1,073 from New York via Seoul." },
+          note: "Korean Air via Seoul, with 2- to 3-hour connections: $1,087 round trip from Chicago with the 1 AM flight home that lands the same morning ($1,016 with 13 to 23 hours in Seoul), $1,017 from New York, and $1,099 for the two flying home from Chengdu on 24 April. Our pick: the cheapest from both cities, and on 2 December six seats on one booking held the same price. To Hong Kong (path E): $1,311 from Chicago via Taipei and $1,073 from New York via Seoul." },
         { id: "premium", title: "Premium economy", short: "Premium economy",
           note: "$2,371 to $2,409 from Chicago on 6 December (EVA via Taipei 台北), about $1,300 more than economy, on a flight that leaves O'Hare at 12:30 AM, apart from the group. Into Beijing the Taipei-Beijing flight is economy. Korean Air's extra-legroom seats cost about $264 a person instead. To Hong Kong: $2,448 via Los Angeles, also partly economy, or $3,292 on Cathay Pacific's nonstop." },
         { id: "business", title: "Business class", short: "Business",
@@ -189,7 +189,7 @@ window.TRIP = {
         { id: "none", title: "On our own", short: "No guide",
           note: "Subway, DiDi in two cars and an airport van, plus a six-seat van with driver for the Great Wall day ($164) or the official bus at $12 (CNY 80) each. Of 35 recent travelers who said how they got around, 15 used no help and 2 hired only a driver for the Wall." },
         { id: "hybrid", title: "A few guided days", short: "A few guided days", rec: true,
-          note: "A guided Great Wall day, with the Summer Palace after lunch, and a guided Forbidden City day, about $1,100 for six with tickets and tips; on our own the other days and in Shanghai. Our pick: a guide helps most where tickets, security lines and the vehicle matter, and every recent traveler who judged paid help spoke well of it." },
+          note: "A guided Great Wall day, with the Summer Palace after lunch, and a guided Forbidden City day, about $1,250 for six with tickets and tips; on our own the other days and in Shanghai. Our pick: a guide helps most where tickets, security lines and the vehicle matter, and every recent traveler who judged paid help spoke well of it." },
         { id: "full", title: "Guide and van every day", short: "Guide every day",
           note: "A guide and a 15-seat van every Beijing day at about $385 a day with tips, airport runs included, and the same in Shanghai for the two. Nothing to arrange, but the van sits idle on shopping afternoons." }
       ]
@@ -203,14 +203,15 @@ window.TRIP = {
        on Sunday 18 April, home at 1:05 AM on Monday 19 [flights: "8 December 2026: the four fly home on Monday"]. It
        counts for day money and for the four's ticket home (openjawNine below), not for hotels; the other paths keep
        the room until a late flight, so their last night is a hotel night. Since 12 December 2026 path D's two go on
-       to Chengdu (before that, from 10 December, Chongqing) and have one too: out of the hotel on Friday 23 April,
-       home at 12:10 AM on Saturday 24. long counts our pick, flying on at midday on the Sunday the four leave: four
-       Shanghai nights and five in Chengdu. Flying on the Monday instead moves one night from Chengdu to Shanghai. */
+       to Chengdu (before that, from 10 December, Chongqing). The organizer's final plan, 13 December 2026: they stay
+       one more night in Shanghai, fly on at midday on Monday 19 April and keep the Chengdu room until Saturday 24,
+       though they leave for the 12:10 AM flight late on Friday night, so five Shanghai nights, five in Chengdu and no
+       day out. Until then they had a day out on Friday 23, after checking out at noon. */
     nights: {
       A: { short: { bj: 8, sh: 0 }, long: { bj: 8, sh: 6 } },
       B: { short: { bj: 5, sh: 4 }, long: { bj: 5, sh: 9 } },
       C: { short: { bj: 0, sh: 8 }, long: { bj: 6, sh: 8 } },
-      D: { short: { bj: 4, sh: 4, dayOut: 1 }, long: { bj: 4, sh: 4, cd: 5, dayOut: 1 } },
+      D: { short: { bj: 4, sh: 4, dayOut: 1 }, long: { bj: 4, sh: 5, cd: 5 } },
       E: { short: { hk: 7 }, long: { hk: 7, bj: 7 } }
     },
     flights: {
@@ -220,7 +221,8 @@ window.TRIP = {
          Business is from 2 December: the cheapest fare with a connection under about 5 hours.
          beijing and shanghai: 9-18 April. openjaw: into Beijing 9 April, home from Shanghai 24 April (the two).
          openjawCd: into Beijing 9 April, home from Chengdu 24 April (path D's two, since 12 December 2026; Korean Air
-         only, economy only, read that day, and the ticket home from Shanghai stands in for the other cabins).
+         only, economy only; the organizer's chosen ticket, the lowest total on Google's booking page on 13 December,
+         from a travel agency; the ticket home from Shanghai stands in for the other cabins).
          openjawShort: the four's open jaw home on Sunday 18 April, late on the Saturday night (path D until
          8 December 2026). openjawNine: home on Monday 19 April, late on the Sunday night (paths B and D). Where a
          cabin has neither, the open jaw stands in.
@@ -229,7 +231,7 @@ window.TRIP = {
          hongkong: round trip 9-16 April (path E, the four). hkbj: into Hong Kong 9 April, home from Beijing 24 April
          (path E, the two), on fares whose return does not connect in Hong Kong [hk: hong_kong_entry_flights_routing.md]. */
       chicago: {
-        economy: { beijing: 1087, openjaw: 1066, openjawShort: 1087, openjawNine: 1016, openjawCd: 1137, shanghai: 1087,
+        economy: { beijing: 1087, openjaw: 1066, openjawShort: 1087, openjawNine: 1016, openjawCd: 1099, shanghai: 1087,
                    hongkong: 1311, hkbj: 1267 },      // Korean Air via Seoul [flights]. EVA via Taipei; Korean Air via Seoul both ways [hk]
         premium: { beijing: 2371, openjaw: 2409, openjawShort: 2409, openjawNine: 2371, shanghai: 2371,
                    hongkong: 2448, hkbj: 2538 },      // EVA via Taipei, partly economy into Beijing [flights]. United via LA; EVA [hk]
@@ -237,7 +239,7 @@ window.TRIP = {
                     hongkong: 6614, hkbj: 6403 }      // normal connections [dates]. Cathay via Seattle; EVA [hk]
       },
       nyc: {
-        economy: { beijing: 1017, openjaw: 1067, openjawShort: 1017, openjawNine: 1017, openjawCd: 1138, shanghai: 1017,
+        economy: { beijing: 1017, openjaw: 1067, openjawShort: 1017, openjawNine: 1017, openjawCd: 1100, shanghai: 1017,
                    hongkong: 1073, hkbj: 1129 },      // Korean Air, the 1:20 PM flight from JFK [flights]. Korean Air via Seoul [hk]
         premium: { beijing: 1505, openjaw: 2659, openjawShort: 2708, openjawNine: 2509, shanghai: 1352,
                    hongkong: 2310, hkbj: 3993 },      // Air China; American and JAL via Tokyo [flights]. United via LA; EVA, two results [hk]
@@ -267,14 +269,16 @@ window.TRIP = {
     dailyHk: { value: 55, mid: 100, splurge: 225 },     // the same in Hong Kong, from 2026 meal and transport prices [hk]
     /* Guide and driver, whole-group dollars [sights section 5]. fixed = set pieces; perDay = each further full day
        in the city; pairShare = the share of the group price the two pay when only they are in that city.
-       hybrid's 1,100 includes about 230-290 of Wall and palace tickets. full includes every airport and station run. */
+       hybrid's 1,250 (12 December 2026) is Discover Beijing Tours' six-person price for the Wall and Summer Palace day (732, tickets
+       and the cable car in), the palace ferry (36), Beijing Hikers' Forbidden City tour (383, tickets in) and about 100 in tips
+       [wall_palace_tour_apr13.md]. full includes every airport and station run. */
     guide: {
       none: { bj: { fixed: 164, perDay: 0, pairShare: 0.8 }, sh: { fixed: 0, perDay: 0, pairShare: 0.8 }, transfersIncluded: false },
-      hybrid: { bj: { fixed: 1100, perDay: 0, pairShare: 0.53 }, sh: { fixed: 0, perDay: 0, pairShare: 1 }, transfersIncluded: false },
+      hybrid: { bj: { fixed: 1250, perDay: 0, pairShare: 0.53 }, sh: { fixed: 0, perDay: 0, pairShare: 1 }, transfersIncluded: false },
       full: { bj: { fixed: 285, perDay: 385, pairShare: 0.85 }, sh: { fixed: 165, perDay: 385, pairShare: 0.85 }, transfersIncluded: true }
     },
     train: { value: 100, mid: 160, splurge: 300 },      // Beijing South to Shanghai Hongqiao, one way, second, first or business class, with booking fee [stay]
-    flightCd: 187,                        // path D's two, Shanghai Hongqiao to Chengdu Tianfu on Spring Airlines 9C 6747 at 12:45 PM on Sunday 18 April, $187 on Trip.com with a 20 kg checked bag ($209 on the Monday), 12 December [chengdu_flights_hotels.md]
+    flightCd: 209,                        // path D's two, Shanghai Hongqiao to Chengdu Tianfu on Spring Airlines 9C 6747 at 12:45 PM on Monday 19 April, $209 on Trip.com with a 20 kg checked bag, 12 December [chengdu_flights_hotels.md]
     flightCdLabel: "Flight from Shanghai to Chengdu, with a checked bag",
     airportRun: 15,                                     // per person each way: pre-booked 15-seat van from Capital, $90 for six [stay]
     airportRunHk: 15,                                   // per person each way: Airport Express group ticket or a share of two taxis [hk]
@@ -351,10 +355,10 @@ window.TRIP = {
         how: "Cheapest well-timed economy round trips for 19-26 March and 7-14 May against 9-16 April: from Chicago $1,350 both times (Korean Air via Seoul, United via Los Angeles), from New York $1,168 (Korean Air) and $1,093 (Philippine Airlines via Manila). Applied to every cabin and to the open jaw.", seen: "3 Dec 2026",
         url: "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDdqBRIDT1JEcgUSA0hLRxoaEgoyMDI3LTA1LTE0agUSA0hLR3IFEgNPUkRAAUgBmAEB&curr=USD&hl=en&gl=us",
         dir: "archive/snapshots/google.com/travel-flights-search-tfs-ghoscjiwmjctmdutmddqbridt1jecgusa0hlrxoaegoy-826163bf/20261203T041826Z" },
-      { line: "flights", what: "Path D's two: economy into Beijing, home from Chengdu", value: "$1,137 from Chicago; $1,138 from New York",
-        how: "Korean Air via Seoul on Google Flights, one adult, taxes in: out on 9 April with the group, home on the 12:10 AM flight from Chengdu Tianfu on Saturday 24 April, the same price as a night sooner. Korean Air only, as the organizer asked. Premium economy and business were not priced.", seen: "12 Dec 2026",
-        url: "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaKxIKMjAyNy0wNC0yNDICS0VqBwgBEgNDVFVqBwgBEgNURlVyBwgBEgNPUkRAAUgBcAGCAQsI____________AZgBAw&hl=en&gl=us&curr=USD",
-        dir: "archive/snapshots/google.com/travel-flights-search-tfs-cbwqahpoegoymdi3lta0lta5ih4ka09srbikmjayny0w-1d330885/20261212T160655Z" },
+      { line: "flights", what: "Path D's two: economy into Beijing, home from Chengdu", value: "$1,099 from Chicago; $1,100 from New York",
+        how: "The ticket the organizer chose: Korean Air via Seoul, one adult, taxes in, out on 9 April with the group and home on the 12:10 AM flight from Chengdu Tianfu on Saturday 24 April. The lowest total on Google's booking page, from the travel agency AranGrant (Ovago $1,100 and $1,101; FlightHub and Justfly $1,117 and $1,118); Google listed no Korean Air price for this ticket, and its results page showed $1,137 and $1,138. Korean Air only, as the organizer asked. Premium economy and business were not priced.", seen: "13 Dec 2026",
+        url: "https://www.google.com/travel/flights/booking?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gabBIKMjAyNy0wNC0yNCIfCgNURlUSCjIwMjctMDQtMjQaA0lDTioCS0UyAzE3NCIeCgNJQ04SCjIwMjctMDQtMjQaA09SRCoCS0UyAjM3MgJLRWoHCAESA0NUVWoHCAESA1RGVXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJWTNaMWMzSXpNakU1UVdOQlRXOVJkMEZDUnkwdExTMHRMUzF2ZVdkc05pMXVNVUZCUVVGQlIzTmtZMUpOU1ZReVRsVkJFZ3hMUlRFM05IeExSVE0zSXpJYUN3aVArQVlRQWhvRFZWTkVPQnh3ai9nRxICCAAiAA&hl=en&gl=us&curr=USD",
+        dir: "archive/snapshots/google.com/travel-flights-booking-tfs-cbwqahpoegoymdi3lta0lta5ih4ka09srbikmjayny0-da3ee35b/20261213T161214Z" },
       { line: "hotels", what: "Beijing, good value twin room, 10-17 April", value: "$100 a room a night",
         how: "Median all-in rate of 46 value twin rooms on Trip.com (middle half $77 to $109), taxes and fees in.", seen: "2 Dec 2026",
         url: "https://us.trip.com/hotels/list?city=1&checkin=2027/04/10&checkout=2027/04/17&adult=2&children=0&crn=1&curr=CNY&locale=en-US&listFilters=8~31*8*31*2%2C16~4*16*4*2%2C4~2*4*2*2",
@@ -434,10 +438,10 @@ window.TRIP = {
         how: "A pre-booked 15-seat van from Capital Airport for six and their bags is $90; two metered taxis would be about $8 each. Left out when a guide option already includes the runs.", seen: "2 Dec 2026",
         url: "https://www.tour-beijing.com/airport/",
         dir: "archive/snapshots/tour-beijing.com/airport-76d05db1/20261202T192134Z" },
-      { line: "ground", what: "Path D: the two's flight, Shanghai Hongqiao to Chengdu Tianfu, 18 April", value: "$187 each, checked bag included",
-        how: "Spring Airlines 9C 6747 at 12:45 PM on Trip.com, one adult, taxes in; its fare panel shows a 20 kg (44 lb) checked bag. On Monday 19 April the same flight is $209. Korean Air does not fly inside China, so this is a ticket of its own. The full-service airlines start at $348 (China Southern from Pudong) and $422 (China Eastern, Hongqiao to Shuangliu).", seen: "12 Dec 2026",
-        url: "https://www.trip.com/chinaflights/ShowFareFirst?dcity=SHA&acity=CTU&ddate=2027-04-18&triptype=ow&class=y&quantity=1&lang=en-US&curr=USD",
-        dir: "archive/snapshots/trip.com/chinaflights-showfarefirst-dcity-sha-acity-ctu-ddate-2027-04-18-tripty-bc54ec89/20261212T161214Z" },
+      { line: "ground", what: "Path D: the two's flight, Shanghai Hongqiao to Chengdu Tianfu, Monday 19 April", value: "$209 each, checked bag included",
+        how: "Spring Airlines 9C 6747 at 12:45 PM on Trip.com, one adult, taxes in; its fare panel shows a 20 kg (44 lb) checked bag. Korean Air does not fly inside China, so this is a ticket of its own. The full-service airlines start at $348 (China Southern from Pudong) and $422 (China Eastern, Hongqiao to Shuangliu).", seen: "12 Dec 2026",
+        url: "https://www.trip.com/chinaflights/ShowFareFirst?dcity=SHA&acity=CTU&ddate=2027-04-19&triptype=ow&class=y&quantity=1&lang=en-US&curr=USD",
+        dir: "archive/snapshots/trip.com/chinaflights-showfarefirst-dcity-sha-acity-ctu-ddate-2027-04-19-tripty-d7b6d95f/20261212T161134Z" },
       { line: "ground", what: "Path E: fast train, Hong Kong West Kowloon to Beijing West, one way", value: "Second $187; first $275; business $531",
         how: "Published fares of CNY 1,248, 1,832 and 3,539 (HK$1,458, 2,140 and 4,133 when bought in Hong Kong dollars), on the one daytime train, G382 (11:19 to 19:30 in the operator's timetable).", seen: "3 Dec 2026",
         url: "https://www.highspeed.mtr.com.hk/res/pdf/rmb-implemented-fare-chart.pdf",
@@ -466,10 +470,10 @@ window.TRIP = {
         how: "Wild Great Wall's six-seat Buick MPV (up to six guests, driver excluded) for a Mutianyu day, CNY 1,090, an indicative price. Tour-Beijing offers vans only to groups of three to five and puts six in a 19-seat Coaster, $250 to Mutianyu. The official bus would be CNY 80 a person return. Other days by subway and DiDi.", seen: "2 Dec 2026",
         url: "https://www.wildgreatwall.com/car-hire-to-great-wall-from-beijing/",
         dir: "archive/snapshots/wildgreatwall.com/car-hire-to-great-wall-from-beijing-27d60657/20261202T193103Z" },
-      { line: "guide", what: "A few guided days: Great Wall and Forbidden City", value: "$1,100 for the group",
-        how: "A private guided Mutianyu day ($432 to $776 for six) and a guided Forbidden City day ($262 to $516) with tickets and tips; Catherine Lu's all-in Wall day is $110 a person.", seen: "2 Dec 2026",
-        url: "https://www.catherinelutours.com/beijing-tours/cl-g-01.html",
-        dir: "archive/snapshots/catherinelutours.com/beijing-tours-cl-g-01-html-8763e603/20261202T193001Z" },
+      { line: "guide", what: "A few guided days: Great Wall with the Summer Palace, and the Forbidden City", value: "$1,250 for the group",
+        how: "Discover Beijing Tours' private Mutianyu and Summer Palace day is $122 a head at six ($732), with the guide, van, lunch, entry tickets and the cable car both ways. The Summer Palace ferry is not in it: about $36 for six (CNY 40 each, one way). Beijing Hikers' private Forbidden City tour is CNY 2,550 ($383) for six, tickets in. About $100 for tips on the two days. Other companies' six-person prices for the Wall and Summer Palace day run from about $621 (MuBus, with the cable car) to about $838 (Wild Great Wall, with the cable car).", seen: "12 Dec 2026",
+        url: "https://www.discoverbeijingtour.com/tour/mutianyu-great-wall-and-summer-palace-private-tour/",
+        dir: "archive/snapshots/discoverbeijingtour.com/tour-mutianyu-great-wall-and-summer-palace-private-tour-f8c80925/20261212T191713Z" },
       { line: "guide", what: "Guide and van every day", value: "Beijing $285 plus $385 a day; Shanghai $165 plus $385 a day, the two paying 85%",
         how: "A guide at CNY 800 to 1,000 a day per group, a van for six plus the guide at $150 to $237 a day and CNY 300 to 450 in tips; the fixed part covers airport and station runs. Shanghai uses Beijing prices; no company has quoted for six.", seen: "2 Dec 2026",
         url: "https://www.travelofchina.com/china-tour-guide-cost/",
@@ -516,9 +520,9 @@ window.TRIP = {
       oj19: { into: "bj", from: "sh", home: [
                 { price: 1016, leave: "Mon 19 Apr, 1:05 AM", night: "Sunday", land: "Mon 19 Apr, 9:40 AM", seoul: "6 h 35 min" }],
               nyc: 1017, premium: 2371, premiumNyc: { price: 2509, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
-      cd24: { into: "bj", from: "cd", checked: "12 December 2026", leaveBy: "8:30 PM", far: "Tianfu Airport is about 1 hour 20 minutes away by car", home: [
-                { price: 1137, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min" }],
-              nyc: 1138 },        // premium economy not priced home from Chengdu
+      cd24: { into: "bj", from: "cd", checked: "13 December 2026", leaveBy: "8:30 PM", far: "Tianfu Airport is about 1 hour 20 minutes away by car", home: [
+                { price: 1099, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min" }],
+              nyc: 1100 },        // premium economy not priced home from Chengdu
       oj24: { into: "bj", from: "sh", home: [
                 { price: 1066, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h 35 min" }],
               nyc: 1067, premium: 2409, premiumNyc: { price: 2659, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
@@ -547,14 +551,13 @@ window.TRIP = {
       KE37: { no: "KE 37", from: "ICN", to: "ORD", leave: "10:40 AM", land: "9:40 AM", time: "13 h", plane: "Boeing 777", legroom: 33 },
       KE174: { no: "KE 174", from: "TFU", to: "ICN", leave: "12:10 AM", land: "5:10 AM", time: "4 h", plane: "Airbus A321neo", legroom: 31 },     // 12 December 2026
       KE83: { no: "KE 83", from: "ICN", to: "JFK", leave: "8:25 AM", land: "10:00 AM", time: "14 h 35 min", plane: "Boeing 777" },
-      /* The two's flight to Chengdu, a ticket of its own (flights.hop: our pick on Sunday 18 April, then the same
-         flight on the Monday), as Trip.com showed it on 12 December 2026 [chengdu_flights_hotels.md]. */
-      CD18: { no: "9C 6747", air: "Spring Airlines", from: "SHA", to: "TFU", leave: "12:45 PM", land: "3:50 PM", time: "3 h 5 min", day: "Sun 18 Apr" },
+      /* The two's flight to Chengdu on Monday 19 April, the organizer's final plan of 13 December 2026, a ticket of its
+         own (flights.hop), as Trip.com showed it on 12 December 2026 [chengdu_flights_hotels.md]. */
       CD19: { no: "9C 6747", air: "Spring Airlines", from: "SHA", to: "TFU", leave: "12:45 PM", land: "3:50 PM", time: "3 h 5 min", day: "Mon 19 Apr" },
       KE82: { no: "KE 82", from: "JFK", to: "ICN", leave: "1:20 PM", land: "5:50 PM", next: true, time: "15 h 30 min", plane: "Airbus A380", legroom: 33, late: true }
     },
     /* The flights on each ticket, by city; nyc meets the flight out in Seoul. Into Shanghai its change is only 1 h 5 min. */
-    flights: { out: { bj: ["KE38", "KE863"], sh: ["KE38", "KE891"] }, home: { bj: ["KE864", "KE37"], sh: ["KE894", "KE37"], cd: ["KE174", "KE37"] }, hop: ["CD18", "CD19"], nyc: "KE82", nycHome: "KE83",
+    flights: { out: { bj: ["KE38", "KE863"], sh: ["KE38", "KE891"] }, home: { bj: ["KE864", "KE37"], sh: ["KE894", "KE37"], cd: ["KE174", "KE37"] }, hop: ["CD19"], nyc: "KE82", nycHome: "KE83",
                nycAlt: { sh: "Korean Air's 2:00 AM Friday flight from JFK (late Thursday night) waits 2 h 20 min in Seoul and lands at Pudong at 9:40 AM on Saturday, for the same $1,017." } },
     links: {
       bjrt: {
@@ -783,19 +786,19 @@ window.TRIP = {
      The prices are also in data/prices/live_prices.csv and data/prices/chengdu_flights_hotels.csv; link names the
      page in links. */
   twoHome: {
-    checked: "7 to 12 December 2026",
+    checked: "7 to 13 December 2026",
     nights: 4,
     /* Chengdu, decided by the organizer on 12 December 2026 ("Chengdu is the option now. Let's not consider
-       Chongqing anymore"): the two fly on at midday on Sunday 18 April, the day the four check out (our pick; the
-       organizer's "probably midday Sunday"), or on Monday 19 April after one more night in Shanghai ("potentially
-       they might stay one more day in Shanghai and leave midday Monday"), and fly home on Korean Air only ("let's
-       just restrict it to that airline") late on Friday 23 April. ways: the day of April they fly on (matched to the
-       day of a flight in ctu.hops), the nights in Chengdu, pick for ours, short for how a card names the other, and
-       why. checked: the day the prices were read. */
-    plan: { checked: "12 December 2026",
+       Chongqing anymore"), with the flight home on Korean Air only ("let's just restrict it to that airline"). The
+       final plan, 13 December 2026 ("the final final plan"): one more night at the same Holiday Inn Express in
+       Shanghai, Sunday to Monday; fly on during Monday 19 April; a Chengdu room from Monday to Saturday 24, although
+       they leave for the airport late on Friday night for the 12:10 AM flight. Until then the hub also offered flying on
+       at midday on Sunday 18 April (the earlier pick). ways: the day of April they fly on (matched to the day of a
+       flight in ctu.hops), the nights in Chengdu, pick for the plan, short and why; decided: the day the plan was
+       settled; checked: the day the prices were read. */
+    plan: { checked: "12 and 13 December 2026", decided: "13 December 2026",
       ways: [
-        { id: "sun", day: 18, nights: 5, pick: true, short: "five nights in Chengdu", why: "Spring Airlines' 12:45 PM flight is the cheapest around midday, and its fare on Trip.com includes a 20 kg checked bag. It leaves from Terminal 1 at Hongqiao Airport{虹桥机场}, which Line 2 does not reach, so take a taxi from the Jing'an Temple hotel by about 10:30 AM; Spring closes check-in 25 minutes before. It lands at Tianfu{天府机场}, an hour to an hour and a half from the Grand Hyatt by taxi." },
-        { id: "mon", day: 19, nights: 4, short: "after one more night in Shanghai", why: "The same Spring flight on Monday is $209. The night before, the two stay on at the Jing'an Temple hotel in a City View twin room, $180 with breakfast for both, or take the Hyatt Place near Hongqiao for 4,500 points: see Hotels." }] },
+        { id: "mon", day: 19, nights: 5, pick: true, short: "after one more night in Shanghai", why: "Spring Airlines' 12:45 PM flight is the cheapest around midday, and its fare on Trip.com includes a 20 kg checked bag. It leaves from Terminal 1 at Hongqiao Airport{虹桥机场}, which Line 2 does not reach, so take a taxi from the Jing'an Temple hotel by about 10:30 AM, after breakfast; Spring closes check-in 25 minutes before. It lands at Tianfu{天府机场} at 3:50 PM, an hour to an hour and a half from Chunxi Road{春熙路} by taxi." }] },
     four: {
       checked: "7 December 2026",
       chi: 1016, nyc: 1017,
@@ -838,13 +841,6 @@ window.TRIP = {
     ctu: {
       city: "Chengdu", zh: "成都", from: "TFU",
       hops: [
-        { air: "Spring Airlines", no: "9C 6747", from: "SHA", to: "TFU", price: 187, bag: true, leave: "Sun 18 Apr, 12:45 PM", land: "Sun 18 Apr, 3:50 PM", time: "3 h 5 min", link: "sha-ctu-18",
-          note: "from Terminal 1, which Line 2 does not reach; to cancel, from $47",
-          other: [
-            { what: "full service", air: "China Eastern", no: "MU 5409", from: "SHA", to: "CTU", price: 422, bag: true, leave: "Sun 18 Apr, 12:30 PM", land: "Sun 18 Apr, 3:40 PM", time: "3 h 10 min",
-              note: "from Terminal 2, on Line 2 from Jing'an Temple, to Shuangliu, the nearer airport; free to change or cancel" },
-            { what: "evening", air: "Spring Airlines", no: "9C 6101", from: "SHA", to: "TFU", price: 163, bag: true, leave: "Sun 18 Apr, 7:50 PM", land: "Sun 18 Apr, 10:55 PM", time: "3 h 5 min",
-              note: "the cheapest of the day, for one more afternoon in Shanghai" }] },
         { air: "Spring Airlines", no: "9C 6747", from: "SHA", to: "TFU", price: 209, bag: true, leave: "Mon 19 Apr, 12:45 PM", land: "Mon 19 Apr, 3:50 PM", time: "3 h 5 min", link: "sha-ctu-19",
           note: "from Terminal 1, which Line 2 does not reach; to cancel, from $54",
           other: [
@@ -853,13 +849,13 @@ window.TRIP = {
             { what: "evening", air: "Spring Airlines", no: "9C 6101", from: "SHA", to: "TFU", price: 163, bag: true, leave: "Mon 19 Apr, 7:50 PM", land: "Mon 19 Apr, 10:55 PM", time: "3 h 5 min",
               note: "the cheapest of the day, for one more afternoon in Shanghai" }] }],
       homes: [
-        { chi: { price: 1137, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min", link: "ctu-chi" },
-          nyc: { price: 1138, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "3 h 15 min", link: "ctu-nyc" } }],
-      last: "Check out at 12:00 on Friday and leave the bags with the Grand Hyatt's concierge, free. Leave for Tianfu Airport{天府机场} by about 8:30 PM: the hotel puts it about 1 hour 20 minutes away by car, about CNY 200 ($30) by taxi. Korean Air closes check-in an hour before international flights, so at 11:10 PM; Asiana's guide for this flight, under its old Asiana number, has check-in in Terminal 1 on the fourth floor, counters D13 to D18, from 9:30 PM.",
+        { chi: { price: 1099, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min", link: "ctu-chi" },
+          nyc: { price: 1100, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "3 h 15 min", link: "ctu-nyc" } }],
+      last: "The room is kept on Friday night, so the bags stay in it and there is somewhere to rest and shower before the flight. Leave for Tianfu Airport{天府机场} by about 8:30 PM: it is about 1 hour 20 minutes by car from Chunxi Road{春熙路} by the Grand Hyatt's reckoning, about CNY 200 ($30) by taxi. Korean Air closes check-in an hour before international flights, so at 11:10 PM; Asiana's guide for this flight, under its old Asiana number, has check-in in Terminal 1 on the fourth floor, counters D13 to D18, from 9:30 PM.",
       alt: ["Korean Air flies from Chengdu once a day, at 12:10 AM, on every day of the week in April by its own timetable, so the two take it together and part in Seoul. The same ticket home a night sooner costs the same.",
-            "Google's booking page for this ticket listed only travel agencies, from $1,099; Korean Air's own price for it was not read, and booking with the airline keeps any change with Korean Air. The first checked bag is free."],
+            "The prices are the lowest on Google's booking page for this ticket, from the travel agency AranGrant (Ovago is $1 more); Google listed no price from Korean Air itself. Bought through an agency, any change or refund goes through the agency, not Korean Air. The first checked bag is free."],
       notes: [
-        { b: "Korean Air only", t: "the flight home is Korean Air's, as asked. Korean Air does not fly inside China, so the flight from Shanghai to Chengdu is a ticket of its own on a Chinese airline, bought once the two pick the day." },
+        { b: "Korean Air only", t: "the flight home is Korean Air's, as asked. Korean Air does not fly inside China, so the flight from Shanghai to Chengdu is a ticket of its own on a Chinese airline." },
         { b: "Bags", t: "the Korean Air ticket includes the first checked bag. Spring's fare on Trip.com includes a 20 kg (44 lb) checked bag and one cabin bag of up to 15 lb (7 kg); Google Flights shows Spring for about $25 less, perhaps without the bag, so check what the fare includes before paying." },
         { b: "Power banks", t: "on the flight to Chengdu, as on every domestic flight in China, a power bank needs a clear 3C mark and goes in the cabin bag." }]
     },
@@ -913,8 +909,8 @@ window.TRIP = {
       "pvg-han": "https://www.google.com/travel/flights/search?tfs=CBwQAhonEgoyMDI3LTA0LTIwagcIARIDUFZHagcIARIDU0hBcgcIARIDSEFOQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD",
       "han-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaHhIKMjAyNy0wNC0yM2oHCAESA0hBTnIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
       "han-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA0hBTnIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
-      "ctu-chi": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaKxIKMjAyNy0wNC0yNDICS0VqBwgBEgNDVFVqBwgBEgNURlVyBwgBEgNPUkRAAUgBcAGCAQsI____________AZgBAw&hl=en&gl=us&curr=USD",
-      "ctu-nyc": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaNBIKMjAyNy0wNC0yNDICS0VqBwgBEgNDVFVqBwgBEgNURlVyBwgBEgNKRktyBwgBEgNFV1JAAUgBcAGCAQsI____________AZgBAw&hl=en&gl=us&curr=USD",
+      "ctu-chi": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gabBIKMjAyNy0wNC0yNCIfCgNURlUSCjIwMjctMDQtMjQaA0lDTioCS0UyAzE3NCIeCgNJQ04SCjIwMjctMDQtMjQaA09SRCoCS0UyAjM3MgJLRWoHCAESA0NUVWoHCAESA1RGVXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJWTNaMWMzSXpNakU1UVdOQlRXOVJkMEZDUnkwdExTMHRMUzF2ZVdkc05pMXVNVUZCUVVGQlIzTmtZMUpOU1ZReVRsVkJFZ3hMUlRFM05IeExSVE0zSXpJYUN3aVArQVlRQWhvRFZWTkVPQnh3ai9nRxICCAAiAA&hl=en&gl=us&curr=USD",
+      "ctu-nyc": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gadRIKMjAyNy0wNC0yNCIfCgNURlUSCjIwMjctMDQtMjQaA0lDTioCS0UyAzE3NCIeCgNJQ04SCjIwMjctMDQtMjQaA0pGSyoCS0UyAjgzMgJLRWoHCAESA0NUVWoHCAESA1RGVXIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJUVhsa2FIRlRTbWxtVHpSQlRVZGhja0ZDUnkwdExTMHRMUzB0TFc5NWVITXlNMEZCUVVGQlIzTmtZMHh6UjBaSVZXZEJFZ3hMUlRFM05IeExSVGd6SXpJYUN3anorQVlRQWhvRFZWTkVPQnh3OC9nRxICCAAiAA&hl=en&gl=us&curr=USD",
       "sh-chi-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yMmoHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
       "sh-chi-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gaJxIKMjAyNy0wNC0yM2oHCAESA1BWR2oHCAESA1NIQXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
       "sh-nyc-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaMBIKMjAyNy0wNC0yMmoHCAESA1BWR2oHCAESA1NIQXIHCAESA0pGS3IHCAESA0VXUkABSAFwAYIBCwj___________8BmAED&hl=en&gl=us&curr=USD",
@@ -940,13 +936,13 @@ window.TRIP = {
 
   brief: {
     title: "China, spring 2027: what we need to decide",
-    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two fly on to Chengdu 成都 at midday on Sunday for five nights, or on Monday after one more night in Shanghai, and fly home late on Friday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, a private guided Great Wall and Summer Palace day on Tuesday 13 April, and a guide for the Forbidden City.",
+    summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two stay one more night in Shanghai, fly on to Chengdu 成都 at midday on Monday for five nights and fly home late on Friday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, a private guided Great Wall and Summer Palace day on Tuesday 13 April, and a guide for the Forbidden City.",
     timeline: [
       { when: "Mid-December", what: "The four's flights are booked (10 December, Korean Air via Seoul), so they need visas. The two buy theirs on Korean Air as one multi-city ticket: out on the same flights, home from Chengdu." },
       { when: "By 22 December", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment (the first hotel, on 8 December)." },
       { when: "Late December", what: "Check that the US visa office has posted the 2027 visa fee notice ($140 was extended on 10 December)." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
-      { when: "January", what: "Book hotels (most cancel free), including Shanghai and Chengdu, and the two's flight to Chengdu once they pick Sunday or Monday; ask guide companies to quote for six." },
+      { when: "January", what: "Book hotels (most cancel free), including the two's extra night in Shanghai and their five in Chengdu, and the two's Monday flight to Chengdu; ask guide companies to quote for six." },
       { when: "Early March", what: "Book the private Great Wall and Summer Palace day for Tuesday 13 April, and send the six passport names by mid-March, when Mutianyu tickets open (15 to 30 days ahead)." },
       { when: "From 30 March", what: "Train tickets to Shanghai go on sale; Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
       { when: "Before flying", what: "Set up Alipay and WeChat Pay with a US card, an eSIM and DiDi on three phones; fill in the arrival card online (free)." }
