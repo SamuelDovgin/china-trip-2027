@@ -100,7 +100,7 @@ window.TRIP = {
   decisions: [
     {
       id: "dates", title: "When to go", ask: "Which window works for all six?", by: "Mid-December 2026",
-      why: "The window sets the fares, the weather and the crowds, and when visas can be filed, since applications open 90 days before arrival. The four's flights are booked for mid-April (9 to 19 April).",
+      why: "The window sets the fares, the weather and the crowds, and when visas can be filed, since applications open 90 days before arrival. The four's flights are booked for mid-April (9 to 19 April), and the two's to 24 April.",
       more: "#ready", moreLabel: "Season and holidays",
       options: [
         { id: "mar", land: "2027-03-20", title: "Late March: 19 to 29 March", short: "Late March",
@@ -113,7 +113,7 @@ window.TRIP = {
     },
     {
       id: "path", title: "The shape of the trip", ask: "One city for the four, or two?", by: "Mid-December 2026",
-      why: "It decides which tickets to buy (a round trip, or into one city and home from another), how many hotel moves and train days there are, and which cities the four see. The four's tickets, booked on 10 December, fly into Beijing and home from Shanghai, which fits paths B and D.",
+      why: "It decides which tickets to buy (a round trip, or into one city and home from another), how many hotel moves and train days there are, and which cities the four see. The four's tickets, booked on 10 December, fly into Beijing and home from Shanghai, which fits paths B and D; the two's, booked on 13 December, come home from Chengdu, which fits path D.",
       more: "#shanghai", moreLabel: "Shanghai details",
       options: [
         { id: "A", title: "A: Beijing together, Shanghai for two", short: "A: Beijing, then Shanghai for two",
@@ -130,11 +130,11 @@ window.TRIP = {
     },
     {
       id: "cabin", title: "How to fly", ask: "Which cabin? Every priced fare has one stop.", by: "Mid-December 2026",
-      why: "Flights are the largest single cost for each traveler, and there is no nonstop from Chicago; Google rated mid-April fares from Chicago as low on 2 December. The four booked economy on 10 December; the two have not booked yet.",
+      why: "Flights are the largest single cost for each traveler, and there is no nonstop from Chicago; Google rated mid-April fares from Chicago as low on 2 December. The four booked economy on 10 December and the two on 13 December.",
       more: "#ready-flights", moreLabel: "Proposed flights",
       options: [
         { id: "economy", title: "Economy, one stop", short: "Economy via Seoul", rec: true,
-          note: "Korean Air via Seoul, with 2- to 3-hour connections: $1,087 round trip from Chicago with the 1 AM flight home that lands the same morning ($1,016 with 13 to 23 hours in Seoul), $1,017 from New York, and $1,099 for the two flying home from Chengdu on 24 April. Our pick: the cheapest from both cities, and on 2 December six seats on one booking held the same price. To Hong Kong (path E): $1,311 from Chicago via Taipei and $1,073 from New York via Seoul." },
+          note: "Korean Air via Seoul, with 2- to 3-hour connections: $1,087 round trip from Chicago with the 1 AM flight home that lands the same morning ($1,016 with 13 to 23 hours in Seoul), $1,017 from New York, and $1,137 for the two flying home from Chengdu on 24 April, as booked on 13 December. Our pick: the cheapest from both cities, and on 2 December six seats on one booking held the same price. To Hong Kong (path E): $1,311 from Chicago via Taipei and $1,073 from New York via Seoul." },
         { id: "premium", title: "Premium economy", short: "Premium economy",
           note: "$2,371 to $2,409 from Chicago on 6 December (EVA via Taipei 台北), about $1,300 more than economy, on a flight that leaves O'Hare at 12:30 AM, apart from the group. Into Beijing the Taipei-Beijing flight is economy. Korean Air's extra-legroom seats cost about $264 a person instead. To Hong Kong: $2,448 via Los Angeles, also partly economy, or $3,292 on Cathay Pacific's nonstop." },
         { id: "business", title: "Business class", short: "Business",
@@ -143,7 +143,7 @@ window.TRIP = {
     },
     {
       id: "entry", title: "Visa or visa-free transit", ask: "Does everyone get a tourist visa?", by: "Mid-December 2026",
-      why: "A US passport needs a tourist visa or the 240-hour visa-free transit, and transit only works on tickets that arrive from one country and leave for another, so this choice changes the flight booking. The four's tickets, booked on 10 December, connect in Seoul both ways, so the four need visas.",
+      why: "A US passport needs a tourist visa or the 240-hour visa-free transit, and transit only works on tickets that arrive from one country and leave for another, so this choice changes the flight booking. The four's tickets (booked 10 December) and the two's (13 December) connect in Seoul both ways, so all six need visas.",
       more: "#ready", moreLabel: "Visa steps",
       options: [
         { id: "visa", title: "Tourist visa for all six", short: "Visas for all six", rec: true,
@@ -221,8 +221,9 @@ window.TRIP = {
          Business is from 2 December: the cheapest fare with a connection under about 5 hours.
          beijing and shanghai: 9-18 April. openjaw: into Beijing 9 April, home from Shanghai 24 April (the two).
          openjawCd: into Beijing 9 April, home from Chengdu 24 April (path D's two, since 12 December 2026; Korean Air
-         only, economy only; the organizer's chosen ticket, the lowest total on Google's booking page on 13 December,
-         from a travel agency; the ticket home from Shanghai stands in for the other cabins).
+         only, economy only; booked on 13 December 2026: from Chicago the ticket's total, $1,136.79, and from New York
+         Korean Air's price for that ticket on Google Flights that day, since its total was not in the organizer's
+         screenshots; the ticket home from Shanghai stands in for the other cabins).
          openjawShort: the four's open jaw home on Sunday 18 April, late on the Saturday night (path D until
          8 December 2026). openjawNine: home on Monday 19 April, late on the Sunday night (paths B and D). Where a
          cabin has neither, the open jaw stands in.
@@ -231,7 +232,7 @@ window.TRIP = {
          hongkong: round trip 9-16 April (path E, the four). hkbj: into Hong Kong 9 April, home from Beijing 24 April
          (path E, the two), on fares whose return does not connect in Hong Kong [hk: hong_kong_entry_flights_routing.md]. */
       chicago: {
-        economy: { beijing: 1087, openjaw: 1066, openjawShort: 1087, openjawNine: 1016, openjawCd: 1099, shanghai: 1087,
+        economy: { beijing: 1087, openjaw: 1066, openjawShort: 1087, openjawNine: 1016, openjawCd: 1137, shanghai: 1087,
                    hongkong: 1311, hkbj: 1267 },      // Korean Air via Seoul [flights]. EVA via Taipei; Korean Air via Seoul both ways [hk]
         premium: { beijing: 2371, openjaw: 2409, openjawShort: 2409, openjawNine: 2371, shanghai: 2371,
                    hongkong: 2448, hkbj: 2538 },      // EVA via Taipei, partly economy into Beijing [flights]. United via LA; EVA [hk]
@@ -239,7 +240,7 @@ window.TRIP = {
                     hongkong: 6614, hkbj: 6403 }      // normal connections [dates]. Cathay via Seattle; EVA [hk]
       },
       nyc: {
-        economy: { beijing: 1017, openjaw: 1067, openjawShort: 1017, openjawNine: 1017, openjawCd: 1100, shanghai: 1017,
+        economy: { beijing: 1017, openjaw: 1067, openjawShort: 1017, openjawNine: 1017, openjawCd: 1138, shanghai: 1017,
                    hongkong: 1073, hkbj: 1129 },      // Korean Air, the 1:20 PM flight from JFK [flights]. Korean Air via Seoul [hk]
         premium: { beijing: 1505, openjaw: 2659, openjawShort: 2708, openjawNine: 2509, shanghai: 1352,
                    hongkong: 2310, hkbj: 3993 },      // Air China; American and JAL via Tokyo [flights]. United via LA; EVA, two results [hk]
@@ -355,10 +356,10 @@ window.TRIP = {
         how: "Cheapest well-timed economy round trips for 19-26 March and 7-14 May against 9-16 April: from Chicago $1,350 both times (Korean Air via Seoul, United via Los Angeles), from New York $1,168 (Korean Air) and $1,093 (Philippine Airlines via Manila). Applied to every cabin and to the open jaw.", seen: "3 Dec 2026",
         url: "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDdqBRIDT1JEcgUSA0hLRxoaEgoyMDI3LTA1LTE0agUSA0hLR3IFEgNPUkRAAUgBmAEB&curr=USD&hl=en&gl=us",
         dir: "archive/snapshots/google.com/travel-flights-search-tfs-ghoscjiwmjctmdutmddqbridt1jecgusa0hlrxoaegoy-826163bf/20261203T041826Z" },
-      { line: "flights", what: "Path D's two: economy into Beijing, home from Chengdu", value: "$1,099 from Chicago; $1,100 from New York",
-        how: "The ticket the organizer chose: Korean Air via Seoul, one adult, taxes in, out on 9 April with the group and home on the 12:10 AM flight from Chengdu Tianfu on Saturday 24 April. The lowest total on Google's booking page, from the travel agency AranGrant (Ovago $1,100 and $1,101; FlightHub and Justfly $1,117 and $1,118); Google listed no Korean Air price for this ticket, and its results page showed $1,137 and $1,138. Korean Air only, as the organizer asked. Premium economy and business were not priced.", seen: "13 Dec 2026",
-        url: "https://www.google.com/travel/flights/booking?tfs=CBwQAhpoEgoyMDI3LTA0LTA5Ih4KA09SRBIKMjAyNy0wNC0wORoDSUNOKgJLRTICMzgiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNPUkRyBwgBEgNQRUtyBwgBEgNQS1gabBIKMjAyNy0wNC0yNCIfCgNURlUSCjIwMjctMDQtMjQaA0lDTioCS0UyAzE3NCIeCgNJQ04SCjIwMjctMDQtMjQaA09SRCoCS0UyAjM3MgJLRWoHCAESA0NUVWoHCAESA1RGVXIHCAESA09SREABSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJWTNaMWMzSXpNakU1UVdOQlRXOVJkMEZDUnkwdExTMHRMUzF2ZVdkc05pMXVNVUZCUVVGQlIzTmtZMUpOU1ZReVRsVkJFZ3hMUlRFM05IeExSVE0zSXpJYUN3aVArQVlRQWhvRFZWTkVPQnh3ai9nRxICCAAiAA&hl=en&gl=us&curr=USD",
-        dir: "archive/snapshots/google.com/travel-flights-booking-tfs-cbwqahpoegoymdi3lta0lta5ih4ka09srbikmjayny0-da3ee35b/20261213T161214Z" },
+      { line: "flights", what: "Path D's two: economy into Beijing, home from Chengdu", value: "$1,137 from Chicago, as booked; $1,138 from New York",
+        how: "Booked by the organizer on 13 December 2026, one ticket from each city: Korean Air via Seoul, one adult, taxes in, Economy Saver, out on 9 April with the group and home on the 12:10 AM flight from Chengdu Tianfu on Saturday 24 April. The Chicago ticket cost $1,136.79, of which $507.79 taxes and fees. The New York ticket's total was not in the organizer's screenshots, so its figure is Korean Air's price for that ticket on Google Flights that day. Earlier that day Google's booking page had listed $1,099 and $1,100 from the travel agency AranGrant. Korean Air only, as the organizer asked. Premium economy and business were not priced.", seen: "13 Dec 2026",
+        url: "https://www.google.com/travel/flights/search?tfs=CBwQAhpxEgoyMDI3LTA0LTA5Ih4KA0pGSxIKMjAyNy0wNC0wORoDSUNOKgJLRTICODIiHwoDSUNOEgoyMDI3LTA0LTEwGgNQRUsqAktFMgM4NjNqBwgBEgNKRktqBwgBEgNFV1JyBwgBEgNQRUtyBwgBEgNQS1gaNBIKMjAyNy0wNC0yNDICS0VqBwgBEgNDVFVqBwgBEgNURlVyBwgBEgNKRktyBwgBEgNFV1JAAUgBcAGCAQsI____________AZgBAw&hl=en&gl=us&curr=USD",
+        dir: "archive/snapshots/google.com/travel-flights-search-tfs-cbwqahpxegoymdi3lta0lta5ih4ka0pgsxikmjayny0w-377a17e4/20261213T160251Z" },
       { line: "hotels", what: "Beijing, good value twin room, 10-17 April", value: "$100 a room a night",
         how: "Median all-in rate of 46 value twin rooms on Trip.com (middle half $77 to $109), taxes and fees in.", seen: "2 Dec 2026",
         url: "https://us.trip.com/hotels/list?city=1&checkin=2027/04/10&checkout=2027/04/17&adult=2&children=0&crn=1&curr=CNY&locale=en-US&listFilters=8~31*8*31*2%2C16~4*16*4*2%2C4~2*4*2*2",
@@ -496,6 +497,12 @@ window.TRIP = {
        references on the hub. */
     booked: { ticket: "oj19", on: "10 December", via: "Chase Travel", bookings: 2, bag2: 200, seatsT: 100,
               fares: [{ n: 3, brand: "Economy Saver", price: 1015.79, bags: 1 }, { n: 1, brand: "Economy Standard", price: 1115.79, bags: 2 }] },
+    /* The two's tickets as booked by the organizer on 13 December 2026, read from screenshots of the two trip pages
+       and of Korean Air's My Trips [chengdu: "13 December 2026: the two's Korean Air tickets booked"]: the ticket cd24
+       below, one booking from O'Hare and one from JFK, both Economy Saver with one free checked bag, fare class T out
+       and Q home. chi is the Chicago ticket's total; the New York total was not in the screenshots, so nyc is null and
+       the hub gives Korean Air's price for that ticket that day (cd24.nyc). No names or booking references on the hub. */
+    bookedTwo: { ticket: "cd24", on: "13 December", bookings: 2, brand: "Economy Saver", bags: 1, chi: 1136.79, nyc: null },
     /* Korean Air from O'Hare on Friday 9 April; from JFK the 1:20 PM flight meets it in Seoul.
        premium: EVA Air via Taipei; mixed means the Taipei-Beijing flight is economy. */
     out: {
@@ -521,8 +528,8 @@ window.TRIP = {
                 { price: 1016, leave: "Mon 19 Apr, 1:05 AM", night: "Sunday", land: "Mon 19 Apr, 9:40 AM", seoul: "6 h 35 min" }],
               nyc: 1017, premium: 2371, premiumNyc: { price: 2509, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
       cd24: { into: "bj", from: "cd", checked: "13 December 2026", leaveBy: "8:30 PM", far: "Tianfu Airport is about 1 hour 20 minutes away by car", home: [
-                { price: 1099, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min" }],
-              nyc: 1100 },        // premium economy not priced home from Chengdu
+                { price: 1137, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min" }],
+              nyc: 1138 },        // Chicago as booked; New York, Korean Air's price on 13 December (bookedTwo). Premium economy not priced home from Chengdu
       oj24: { into: "bj", from: "sh", home: [
                 { price: 1066, leave: "Sat 24 Apr, 1:05 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "6 h 35 min" }],
               nyc: 1067, premium: 2409, premiumNyc: { price: 2659, how: "American and JAL via Tokyo, 2 h 40 min change; the Tokyo-Beijing flight is economy" } },
@@ -849,11 +856,11 @@ window.TRIP = {
             { what: "evening", air: "Spring Airlines", no: "9C 6101", from: "SHA", to: "TFU", price: 163, bag: true, leave: "Mon 19 Apr, 7:50 PM", land: "Mon 19 Apr, 10:55 PM", time: "3 h 5 min",
               note: "the cheapest of the day, for one more afternoon in Shanghai" }] }],
       homes: [
-        { chi: { price: 1099, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min", link: "ctu-chi" },
-          nyc: { price: 1100, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "3 h 15 min", link: "ctu-nyc" } }],
+        { chi: { price: 1137, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min", link: "ctu-chi" },
+          nyc: { price: 1138, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "3 h 15 min", link: "ctu-nyc" } }],
       last: "The room is kept on Friday night, so the bags stay in it and there is somewhere to rest and shower before the flight. Leave for Tianfu Airport{天府机场} by about 8:30 PM: it is about 1 hour 20 minutes by car from Chunxi Road{春熙路} by the Grand Hyatt's reckoning, about CNY 200 ($30) by taxi. Korean Air closes check-in an hour before international flights, so at 11:10 PM; Asiana's guide for this flight, under its old Asiana number, has check-in in Terminal 1 on the fourth floor, counters D13 to D18, from 9:30 PM.",
       alt: ["Korean Air flies from Chengdu once a day, at 12:10 AM, on every day of the week in April by its own timetable, so the two take it together and part in Seoul. The same ticket home a night sooner costs the same.",
-            "The prices are the lowest on Google's booking page for this ticket, from the travel agency AranGrant (Ovago is $1 more); Google listed no price from Korean Air itself. Bought through an agency, any change or refund goes through the agency, not Korean Air. The first checked bag is free."],
+            "Booked on 13 December, both in Economy Saver: the Chicago ticket cost $1,136.79, and the New York price here is Korean Air's for that ticket that day. Saver includes the first checked bag; a second costs $200 each way."],
       notes: [
         { b: "Korean Air only", t: "the flight home is Korean Air's, as asked. Korean Air does not fly inside China, so the flight from Shanghai to Chengdu is a ticket of its own on a Chinese airline." },
         { b: "Bags", t: "the Korean Air ticket includes the first checked bag. Spring's fare on Trip.com includes a 20 kg (44 lb) checked bag and one cabin bag of up to 15 lb (7 kg); Google Flights shows Spring for about $25 less, perhaps without the bag, so check what the fare includes before paying." },
@@ -938,7 +945,7 @@ window.TRIP = {
     title: "China, spring 2027: what we need to decide",
     summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two stay one more night in Shanghai, fly on to Chengdu 成都 at midday on Monday for five nights and fly home late on Friday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, a private guided Great Wall and Summer Palace day on Tuesday 13 April, and a guide for the Forbidden City.",
     timeline: [
-      { when: "Mid-December", what: "The four's flights are booked (10 December, Korean Air via Seoul), so they need visas. The two buy theirs on Korean Air as one multi-city ticket: out on the same flights, home from Chengdu." },
+      { when: "Mid-December", what: "The four's flights are booked (10 December) and the two's (13 December, home from Chengdu), all on Korean Air via Seoul, so all six need visas." },
       { when: "By 22 December", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment (the first hotel, on 8 December)." },
       { when: "Late December", what: "Check that the US visa office has posted the 2027 visa fee notice ($140 was extended on 10 December)." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
