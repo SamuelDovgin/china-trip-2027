@@ -387,7 +387,7 @@ window.TRIP = {
         how: "The same hotels' median against mid-April: 0.86 in Beijing for 6-13 March (late March was not sampled) and 1.00 in both cities in mid-May.", seen: "2 Dec 2026",
         url: "", dir: "data/prices/beijing_neighborhoods_hotels.csv" },
       { line: "hotels", what: "Chengdu, comfortable twin room, 18-23 April", value: "$110 a room a night",
-        how: "The Chengdu Heritage Hotel near Taikoo Li, two single beds and breakfast for both, $548 for the five nights on Trip.com with taxes (also $110 a night for 19-22 April). Good value ($76) is the Hyatt Place or Hyatt House Pebble Walk on hyatt.com with charges, and splurge ($170) the Ritz-Carlton's room with two double beds on Trip.com, both for 19-22 April. Our plan pays the Hampton Apartments by Hilton on Chunxi Road with Hilton points, the fifth night free.", seen: "12 Dec 2026",
+        how: "The Chengdu Heritage Hotel near Taikoo Li, two single beds and breakfast for both, $548 for the five nights on Trip.com with taxes (also $110 a night for 19-22 April). Good value ($76) is the Hyatt Place or Hyatt House Pebble Walk on hyatt.com with charges, and splurge ($170) the Ritz-Carlton's room with two double beds on Trip.com, both for 19-22 April. Booked: the Canopy by Hilton by Tianfu Square, on Hilton points, the fifth night free.", seen: "12 Dec 2026",
         url: "https://us.trip.com/hotels/chengdu-hotel-detail-56464104/chengdu-heritage-hotel/?checkin=2027-04-18&checkout=2027-04-23&adult=2&children=0&crn=1&curr=USD",
         dir: "archive/snapshots/us.trip.com/hotels-chengdu-hotel-detail-56464104-chengdu-heritage-hotel-checkin-20-d897999c/20261212T161912Z" },
       { line: "hotels", what: "Hong Kong, three-star twin room, 9-16 April", value: "$104 a room a night",
@@ -804,7 +804,7 @@ window.TRIP = {
        settled; checked: the day the prices were read. */
     plan: { checked: "12 and 13 December 2026", decided: "13 December 2026",
       ways: [
-        { id: "mon", day: 19, nights: 5, pick: true, short: "after one more night in Shanghai", why: "Spring Airlines' 12:45 PM flight is the cheapest around midday, and its fare on Trip.com includes a 20 kg checked bag. It leaves from Terminal 1 at Hongqiao Airport{虹桥机场}, which Line 2 does not reach, so take a taxi from the Jing'an Temple hotel by about 10:30 AM, after breakfast; Spring closes check-in 25 minutes before. It lands at Tianfu{天府机场} at 3:50 PM, an hour to an hour and a half from Chunxi Road{春熙路} by taxi." }] },
+        { id: "mon", day: 19, nights: 5, pick: true, short: "after one more night in Shanghai", why: "Spring Airlines' 12:45 PM flight is the cheapest around midday, and its fare on Trip.com includes a 20 kg checked bag. It leaves from Terminal 1 at Hongqiao Airport{虹桥机场}, which Line 2 does not reach, so take a taxi from the Jing'an Temple hotel by about 10:30 AM, after breakfast; Spring closes check-in 25 minutes before. It lands at Tianfu{天府机场} at 3:50 PM, an hour to an hour and a half from the hotel by Tianfu Square{天府广场} by taxi." }] },
     four: {
       checked: "7 December 2026",
       chi: 1016, nyc: 1017,
@@ -857,7 +857,7 @@ window.TRIP = {
       homes: [
         { chi: { price: 1137, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 9:40 AM", seoul: "5 h 30 min", link: "ctu-chi" },
           nyc: { price: 1138, leave: "Sat 24 Apr, 12:10 AM", night: "Friday", land: "Sat 24 Apr, 10:00 AM", seoul: "3 h 15 min", link: "ctu-nyc" } }],
-      last: "The room is kept on Friday night, so the bags stay in it and there is somewhere to rest and shower before the flight. Leave for Tianfu Airport{天府机场} by about 8:30 PM: it is an hour to an hour and a half by car from Chunxi Road{春熙路}, about CNY 200 ($30) by taxi. Korean Air closes check-in an hour before international flights, so at 11:10 PM; Asiana's guide for this flight, under its old Asiana number, has check-in in Terminal 1 on the fourth floor, counters D13 to D18, from 9:30 PM.",
+      last: "The room is kept on Friday night, so the bags stay in it and there is somewhere to rest and shower before the flight. Leave for Tianfu Airport{天府机场} by about 8:30 PM: it is an hour to an hour and a half by car from the hotel by Tianfu Square{天府广场}, about CNY 200 ($30) by taxi. Korean Air closes check-in an hour before international flights, so at 11:10 PM; Asiana's guide for this flight, under its old Asiana number, has check-in in Terminal 1 on the fourth floor, counters D13 to D18, from 9:30 PM.",
       alt: ["Korean Air flies from Chengdu once a day, at 12:10 AM, on every day of the week in April by its own timetable, so the two take it together and part in Seoul. The same ticket home a night sooner costs the same.",
             "Booked on 13 December, both in Economy Saver: $1,136.79 from Chicago and $1,137.79 from New York. Saver includes the first checked bag; a second costs $200 each way."],
       notes: [
@@ -948,7 +948,7 @@ window.TRIP = {
       { when: "By 22 December", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment (the first hotel, on 8 December)." },
       { when: "Late December", what: "Check that the US visa office has posted the 2027 visa fee notice ($140 was extended on 10 December)." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
-      { when: "January", what: "Book hotels (most cancel free), including the two's extra night in Shanghai and their five in Chengdu, and the two's Monday flight to Chengdu; ask guide companies to quote for six." },
+      { when: "January", what: "Book hotels (most cancel free), including the two's extra night in Shanghai, and the two's Monday flight to Chengdu; ask guide companies to quote for six." },
       { when: "Early March", what: "Book the private Great Wall and Summer Palace day for Tuesday 13 April, and send the six passport names by mid-March, when Mutianyu tickets open (15 to 30 days ahead)." },
       { when: "From 30 March", what: "Train tickets to Shanghai go on sale; Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
       { when: "Before flying", what: "Set up Alipay and WeChat Pay with a US card, an eSIM and DiDi on three phones; fill in the arrival card online (free)." }
