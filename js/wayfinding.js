@@ -6,7 +6,7 @@
   var icon = window.TripIcon;
   if (!icon) return;
   var VIEW = {
-    start: ["compass", "Start here"], beijing: ["gate", "Beijing"], guide: ["steering", "Guide and driver"],
+    start: ["compass", "Start here"], deadlines: ["clock", "Deadlines"], beijing: ["gate", "Beijing"], guide: ["steering", "Guide and driver"],
     flights: ["plane", "Flights"], ready: ["passport", "Getting ready"], apps: ["phone", "Apps"], shanghai: ["tower", "Shanghai"], hotels: ["bed", "Hotels"], restaurants: ["bowl", "Restaurants"], hongkong: ["sail", "Hong Kong"],
     plan: ["calendar", "Plan the days"], budget: ["wallet", "Budget"], sources: ["book", "Sources"], brief: ["doc", "One-page brief"],
     settings: ["settings", "Settings"]

@@ -189,7 +189,7 @@ window.TRIP = {
         { id: "none", title: "On our own", short: "No guide",
           note: "Subway, DiDi in two cars and an airport van, plus a six-seat van with driver for the Great Wall day ($164) or the official bus at $12 (CNY 80) each. Of 35 recent travelers who said how they got around, 15 used no help and 2 hired only a driver for the Wall." },
         { id: "hybrid", title: "A few guided days", short: "A few guided days", rec: true,
-          note: "A guided Great Wall day, with the Summer Palace after lunch, and a guided Forbidden City day, about $1,250 for six with tickets and tips; on our own the other days and in Shanghai. Our pick: a guide helps most where tickets, security lines and the vehicle matter, and every recent traveler who judged paid help spoke well of it." },
+          note: "A guided Great Wall day, with the Summer Palace after lunch, and a guided Forbidden City day, about $1,280 for six with tickets and tips; on our own the other days and in Shanghai. Our pick: a guide helps most where tickets, security lines and the vehicle matter, and every recent traveler who judged paid help spoke well of it." },
         { id: "full", title: "Guide and van every day", short: "Guide every day",
           note: "A guide and a 15-seat van every Beijing day at about $385 a day with tips, airport runs included, and the same in Shanghai for the two. Nothing to arrange, but the van sits idle on shopping afternoons." }
       ]
@@ -269,18 +269,18 @@ window.TRIP = {
     dailyHk: { value: 55, mid: 100, splurge: 225 },     // the same in Hong Kong, from 2026 meal and transport prices [hk]
     /* Guide and driver, whole-group dollars [sights section 5]. fixed = set pieces; perDay = each further full day
        in the city; pairShare = the share of the group price the two pay when only they are in that city.
-       hybrid's 1,250 (12 December 2026) is Discover Beijing Tours' six-person price for the Wall and Summer Palace day (732, tickets
+       hybrid's 1,280 (13 December 2026) is Leo's Private Tour's six-person price on Trip.com for the Wall and Summer Palace day (760, tickets
        and the cable car in), the palace ferry (36), Beijing Hikers' Forbidden City tour (383, tickets in) and about 100 in tips
        [wall_palace_tour_apr13.md]. full includes every airport and station run. */
     guide: {
       none: { bj: { fixed: 164, perDay: 0, pairShare: 0.8 }, sh: { fixed: 0, perDay: 0, pairShare: 0.8 }, transfersIncluded: false },
-      hybrid: { bj: { fixed: 1250, perDay: 0, pairShare: 0.53 }, sh: { fixed: 0, perDay: 0, pairShare: 1 }, transfersIncluded: false },
+      hybrid: { bj: { fixed: 1280, perDay: 0, pairShare: 0.53 }, sh: { fixed: 0, perDay: 0, pairShare: 1 }, transfersIncluded: false },
       full: { bj: { fixed: 285, perDay: 385, pairShare: 0.85 }, sh: { fixed: 165, perDay: 385, pairShare: 0.85 }, transfersIncluded: true }
     },
     train: { value: 100, mid: 160, splurge: 300 },      // Beijing South to Shanghai Hongqiao, one way, second, first or business class, with booking fee [stay]
     flightCd: 208.6,                      // path D's two, Shanghai Hongqiao to Chengdu Tianfu on Spring Airlines 9C 6747 at 12:45 PM on Monday 19 April, booked 14 December 2026 on Spring's own site: SpringPlus with a 20 kg checked bag, $417.20 for both ($202.50 each and a $12.20 payment fee) [chengdu: "14 December 2026: the flight to Chengdu booked"]
     flightCdLabel: "Flight from Shanghai to Chengdu, booked, with a checked bag",
-    airportRun: 15,                                     // per person each way: pre-booked 15-seat van from Capital, $90 for six [stay]
+    airportRun: 15,                                     // per person each way, rounded: Klook's 13-seat van from Capital, $86.09 for six; the four's car to Pudong, $46.95 for four, or $78.30 in two cars; 13 Dec 2026 [getting_around_money_connectivity.md]
     airportRunHk: 15,                                   // per person each way: Airport Express group ticket or a share of two taxis [hk]
     /* Hong Kong West Kowloon to Beijing West by fast train, one way: second, first or business class [hk]. */
     hkMove: { value: 187, mid: 275, splurge: 531 },
@@ -435,9 +435,9 @@ window.TRIP = {
         url: "https://www.travelchinaguide.com/china-trains/beijing-shanghai-highspeed.htm",
         dir: "archive/snapshots/travelchinaguide.com/china-trains-beijing-shanghai-highspeed-htm-073bfa28/20261202T192035Z" },
       { line: "ground", what: "Airport run, each way", value: "$15 a person",
-        how: "A pre-booked 15-seat van from Capital Airport for six and their bags is $90; two metered taxis would be about $8 each. Left out when a guide option already includes the runs.", seen: "2 Dec 2026",
-        url: "https://www.tour-beijing.com/airport/",
-        dir: "archive/snapshots/tour-beijing.com/airport-76d05db1/20261202T192134Z" },
+        how: "Klook's 13-seat van takes all six and their bags from Capital Airport to the Beijing hotel for $86.09, about $14 each. The four's seven-seat car to Pudong Airport is $46.95, about $12 each, or $78.30 with a second car for more than three big suitcases, about $20 each. Two metered taxis would be about $8 each. Left out when a guide option already includes the runs.", seen: "13 Dec 2026",
+        url: "https://www.klook.com/airport-transfers/results/?flightDirection=1&from=Beijing%20Capital%20International%20Airport%28PEK%29&to=BEI%20Zhaolong%20Hotel,%20JdV%20by%20Hyatt&address=NO.%202%20GONG%20TI%20NORTH%20ROAD,%20CHAOYANG%20DISTRICT,%20Sanlitun%20Bar%20St.%20%26amp%3B%20Embassy%20Area,%20Beijing,%20Beijing,%20Beijing,%20China&lat=40.080111&long=116.584556&poiId=60350976&poi_lat=39.9319136&poi_long=116.454107&time=2027-04-10%2021%3A30&pas=6&place=&ac=&kcid=&klookDestId=&flightNo=KE863&departureName=Incheon%20International%20Airport",
+        dir: "archive/snapshots/klook.com/airport-transfers-results-flightdirection-1-from-beijing-20capital-20i-dcb9cc3a/20261213T215007Z" },
       { line: "ground", what: "Path D: the two's flight, Shanghai Hongqiao to Chengdu Tianfu, Monday 19 April", value: "$209 each, as booked, checked bag included",
         how: "Booked by the organizer on 14 December 2026 on Spring Airlines' own site: 9C 6747 at 12:45 PM on the SpringPlus fare, $202.50 each with taxes (a $172.80 fare, a $7.40 airport fee and a $22.30 fuel surcharge) and a $12.20 payment fee on the order, $417.20 for both. SpringPlus includes a 20 kg (44 lb) checked bag, a 10 kg (22 lb) cabin bag, a front-row seat and a meal; the link is the fare panel the organizer pasted that day. Korean Air does not fly inside China, so this is a ticket of its own. The full-service airlines started at $348 (China Southern from Pudong) and $422 (China Eastern, Hongqiao to Shuangliu).", seen: "14 Dec 2026",
         url: "https://en.ch.com/",
@@ -470,10 +470,10 @@ window.TRIP = {
         how: "Wild Great Wall's six-seat Buick MPV (up to six guests, driver excluded) for a Mutianyu day, CNY 1,090, an indicative price. Tour-Beijing offers vans only to groups of three to five and puts six in a 19-seat Coaster, $250 to Mutianyu. The official bus would be CNY 80 a person return. Other days by subway and DiDi.", seen: "2 Dec 2026",
         url: "https://www.wildgreatwall.com/car-hire-to-great-wall-from-beijing/",
         dir: "archive/snapshots/wildgreatwall.com/car-hire-to-great-wall-from-beijing-27d60657/20261202T193103Z" },
-      { line: "guide", what: "A few guided days: Great Wall with the Summer Palace, and the Forbidden City", value: "$1,250 for the group",
-        how: "Discover Beijing Tours' private Mutianyu and Summer Palace day is $122 a head at six ($732), with the guide, van, lunch, entry tickets and the cable car both ways. The Summer Palace ferry is not in it: about $36 for six (CNY 40 each, one way). Beijing Hikers' private Forbidden City tour is CNY 2,550 ($383) for six, tickets in. About $100 for tips on the two days. Other companies' six-person prices for the Wall and Summer Palace day run from about $621 (MuBus, with the cable car) to about $838 (Wild Great Wall, with the cable car).", seen: "12 Dec 2026",
-        url: "https://www.discoverbeijingtour.com/tour/mutianyu-great-wall-and-summer-palace-private-tour/",
-        dir: "archive/snapshots/discoverbeijingtour.com/tour-mutianyu-great-wall-and-summer-palace-private-tour-f8c80925/20261212T191713Z" },
+      { line: "guide", what: "A few guided days: Great Wall with the Summer Palace, and the Forbidden City", value: "$1,280 for the group",
+        how: "Leo's Private Tour's private Mutianyu and Summer Palace day on Trip.com is $126.74 a head at six ($760), with the guide, van, lunch, entry tickets and the cable car both ways. The Summer Palace ferry is not in it: about $36 for six (CNY 40 each, one way). Beijing Hikers' private Forbidden City tour is CNY 2,550 ($383) for six, tickets in. About $100 for tips on the two days. Other companies' six-person prices for the Wall and Summer Palace day run from about $621 (MuBus, with the cable car) to about $838 (Wild Great Wall, with the cable car). Leo's is the pick for its review record; the Guide page explains.", seen: "13 Dec 2026",
+        url: "https://us.trip.com/things-to-do/detail/20791585",
+        dir: "archive/snapshots/us.trip.com/things-to-do-detail-20791585-79b67c25/20261213T230236Z" },
       { line: "guide", what: "Guide and van every day", value: "Beijing $285 plus $385 a day; Shanghai $165 plus $385 a day, the two paying 85%",
         how: "A guide at CNY 800 to 1,000 a day per group, a van for six plus the guide at $150 to $237 a day and CNY 300 to 450 in tips; the fixed part covers airport and station runs. Shanghai uses Beijing prices; no company has quoted for six.", seen: "2 Dec 2026",
         url: "https://www.travelofchina.com/china-tour-guide-cost/",
@@ -962,6 +962,76 @@ window.TRIP = {
     ]
   },
 
+  /* The Deadlines tab (site/partials/deadlines.html, drawn by site/js/deadlines.js): what is still to book, file or
+     set up for the booked plan (path D, mid-April), in date order. Each line links to the section that holds the
+     detail and its sources; every date here was checked against those sections on 15 December 2026.
+       date    the day to act by, or the day sales open (US date; Beijing-time openings are given in Chicago time)
+       approx  the sources give the date only roughly: the countdown says "about"
+       show    a word for the date box in place of the day ("Early" for early March)
+       when    "now" (first, no date) or "trip" (last: things done in China)
+       tag     what the date means; who: "each" (every traveler), "all" (one booking for all six), "two" (the two)
+       best    the best time to do it, when that is earlier than the date; short: the name used under Next up
+       hot     the one the organizer asked to stand out (the train)
+       done    set it to the date it was done ("14 Jan"): the line is ticked and drops out of Next up */
+  deadlines: {
+    fly: "2027-04-09",
+    booked: [
+      "Flights for all six, out and home",
+      "The two&rsquo;s flight to Chengdu <span class=\"zh\" lang=\"zh-Hans\">成都</span>",
+      "Every hotel night"
+    ],
+    items: [
+      { when: "now", show: "Now", tag: "Do now", who: "each", link: "#entry",
+        title: "Check every passport",
+        line: "It must be valid past 10 October 2027, with two blank pages. Renew now if not: the visa forms open on 10 January." },
+      { date: "2026-12-22", tag: "Buy by", who: "each", link: "#ready-insurance",
+        title: "Travel insurance, if we want the extra cover", short: "Travel insurance",
+        line: "Cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first payment (8 December)." },
+      { date: "2027-01-10", approx: true, tag: "Opens", who: "each", link: "#entry", best: "Best time: January",
+        title: "Visa forms open", short: "Visa forms open",
+        line: "Fill in the online form, then hand in your passport within 30 days; it is ready about four business days later." },
+      { date: "2027-03-01", approx: true, show: "Early", tag: "Book by", who: "all", link: "#gd-wall", best: "Best time: January &middot; latest: early March",
+        title: "Book the Great Wall and Summer Palace day, Tuesday 13 April", short: "Book the Great Wall day",
+        line: "Leo&rsquo;s Private Tour on Trip.com. Free to cancel until the day before, so booking early costs nothing. Send the six passport numbers before 14 March, for the Mutianyu <span class=\"zh\" lang=\"zh-Hans\">慕田峪</span> tickets." },
+      { date: "2027-03-01", approx: true, show: "Early", tag: "Settle by", who: "all", link: "#sh-going",
+        title: "Costco: two membership cards", short: "Costco cards",
+        line: "Each card brings in three of us, so six need two. Who has one? A card bought in the US must arrive before we fly." },
+      { date: "2027-03-19", tag: "Hand in by", who: "each", link: "#entry",
+        title: "Last day to hand in passports for visas", short: "Passports in for visas",
+        line: "Our three-week margin before flying, at the Chicago or New York consulate. A friend can take yours in." },
+      { date: "2027-03-28", tag: "Book by", who: "all", link: "#bj-book",
+        title: "Forbidden City <span class=\"zh\" lang=\"zh-Hans\">故宫</span> guide for Sunday 11 April", short: "Forbidden City guide",
+        line: "A guided tour buys the tickets for us. Beijing Hikers asks for booking and payment two weeks ahead." },
+      { date: "2027-03-30", approx: true, hot: true, tag: "On sale", who: "all", link: "#sh-train",
+        title: "The train to Shanghai goes on sale: book that day", short: "Train tickets on sale",
+        line: "Wednesday 14 April, Beijing South <span class=\"zh\" lang=\"zh-Hans\">北京南站</span> to Hongqiao <span class=\"zh\" lang=\"zh-Hans\">上海虹桥站</span>, all six on one 12306 or Trip.com account; add the passports now. New timetable from 28 December: pick the train again then." },
+      { date: "2027-03-30", tag: "From", who: "all", link: "#sh-going",
+        title: "Flair rooftop table for Wednesday 14 April", short: "Flair table",
+        line: "Only if we want to sit: email the Ritz-Carlton once the train is booked." },
+      { date: "2027-04-02", tag: "Set up by", who: "each", link: "#apps",
+        title: "Payment apps, phone data and DiDi", short: "Payment apps and phone data",
+        line: "Alipay <span class=\"zh\" lang=\"zh-Hans\">支付宝</span> and WeChat Pay <span class=\"zh\" lang=\"zh-Hans\">微信支付</span> with a US card, an eSIM or US roaming, and DiDi <span class=\"zh\" lang=\"zh-Hans\">滴滴</span>. Register WeChat at least a week before flying." },
+      { date: "2027-04-04", tag: "On sale", who: "all", link: "#bj-book",
+        title: "Forbidden City tickets, 7:00 AM Chicago time", short: "Forbidden City tickets",
+        line: "Only if we go without a guide: on the museum&rsquo;s own site, with a passport number on each ticket. Spring dates sell out fast." },
+      { date: "2027-04-05", tag: "Opens", who: "all", link: "#bj-book",
+        title: "Lama Temple <span class=\"zh\" lang=\"zh-Hans\">雍和宫</span> slot for Monday 12 April", short: "Lama Temple slot",
+        line: "Up to 7 days ahead, on Trip.com or the temple&rsquo;s WeChat account." },
+      { date: "2027-04-06", tag: "On sale", who: "two", link: "#tc-pandas",
+        title: "Panda base tickets for Tuesday 20 April", short: "Panda base tickets",
+        line: "Real-name tickets 14 days ahead; without a Chinese phone number, on Trip.com." },
+      { date: "2027-04-08", tag: "Do by", who: "all", link: "#ht-stay",
+        title: "Airport cars and the arrival card", short: "Airport cars and arrival card",
+        line: "Book the Klook airport cars with the flight numbers, and fill in the arrival card online. The card is free: skip any site that charges." },
+      { date: "2027-04-09", trip: true, tag: "We fly", link: "#flights",
+        title: "Fly to Beijing <span class=\"zh\" lang=\"zh-Hans\">北京</span>",
+        line: "Korean Air via Seoul. All six land at Capital Airport <span class=\"zh\" lang=\"zh-Hans\">首都机场</span> at 9:30 PM on Saturday." },
+      { when: "trip", show: "Trip", tag: "In China", who: "all", link: "#restaurants",
+        title: "Dinners and the red pandas, a few days ahead",
+        line: "Book the dinners for six a few days ahead (the hotel desk can phone) and the red panda tickets on Trip.com." }
+    ]
+  },
+
   /* Draft eight-night Beijing plan, built from the day cards below (dayCards.beijing). The Wall and the Summer Palace
      go together on the Tuesday, the private guided day the group chose on 12 December 2026 (card
      bj-trip-wall-summer-palace-private-day); the Forbidden City goes on the Sunday, and the Lama Temple on the Monday,
@@ -970,7 +1040,7 @@ window.TRIP = {
      anchor, wander, eat and note are inserted as HTML. */
   days: [
     { n: "1", when: "Sat", title: "Arrive in Beijing", chips: [["Book the airport van", "warn"]],
-      anchor: "Land at Capital Airport 首都机场 at about 9:30 PM and allow about 1.5 hours to the kerb. A pre-booked 15-seat van takes all six and the bags to the hotel ($90 for six).",
+      anchor: "Land at Capital Airport 首都机场 at about 9:30 PM and allow about 1.5 hours to the kerb. Klook's 13-seat van, booked ahead with the flight number (KE 863), takes all six and the bags to the hotel: $86.09, about $14 each. The driver meets you with a name sign and waits 90 minutes from landing for free, then CNY 100 ($15) an hour.",
       wander: "A short walk near the hotel, or straight to bed.", eat: "",
       note: "Hotels scan every passport at check-in, so all six go to the desk together." },
     { n: "2", when: "Sun", title: "The Forbidden City with a guide", chips: [["Tickets 7 days ahead", "warn"], ["About 3.5 km on foot", ""]],
@@ -984,7 +1054,7 @@ window.TRIP = {
       eat: "Dinner on Guijie 簋街, where most restaurants stay open until 3:00: Huda 胡大 for crayfish, or Hua's 花家怡园, which takes bookings and serves duck.",
       note: "Book the Lama Temple slot up to 7 days ahead on Trip.com or the temple's WeChat account. Monday is the day for a temple and lanes that stay open, since the Forbidden City, the National Museum and the Drum Tower are shut, and it is a lighter day before the long Wall day." },
     { n: "4", when: "Tue", title: "The Great Wall and the Summer Palace, with a private guide", chips: [["Long day", "warn"], ["Book by early March", "warn"]],
-      anchor: "Mutianyu 慕田峪 with a private guide and van leaving the hotel at 8:30: the cable car up about 10:30, about an hour and a half on a level stretch of wall, lunch near the gate, then the Summer Palace 颐和园 from about 15:00 for a ferry across Kunming Lake and the Long Corridor. About $620 to $840 for six with the lift, lunch and both entries; Discover Beijing Tours is $732.",
+      anchor: "Mutianyu 慕田峪 with a private guide and van leaving the hotel at 8:30: the cable car up about 10:30, about an hour and a half on a level stretch of wall, lunch near the gate, then the Summer Palace 颐和园 from about 15:00 for a ferry across Kunming Lake and the Long Corridor. About $620 to $840 for six with the lift, lunch and both entries; our pick, Leo's Private Tour, is $760.",
       wander: "Back at the hotel in Sanlitun 三里屯 at about 18:30, in time for Taikoo Li's shops until 22:00.",
       eat: "Lunch is in the package; ask the guide to name the restaurant first. Dinner at Tao Tao Ju 陶陶居 in Taikoo Li West for dim sum, or duck at Sheng Yong Xing 晟永兴 (ask the hotel to phone).",
       note: "Tuesday suits both sights, since the Summer Palace's halls close on Mondays. Ask two or three companies for the same written terms in January and book by early March; Mutianyu tickets are in each traveler's name, so send the six passport numbers by mid-March. The full plan, the booking steps and what travelers say are on the card at the top of this page." },

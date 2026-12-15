@@ -415,6 +415,7 @@ window.TRIP_LINKS = [
   {k:"viator",en:["Viator"],city:"cn",url:"https://www.viator.com/Beijing/d321-ttd",from:["viator.com"]},
   {k:"mubus",en:["MuBus","Mu Bus"],city:"bj",url:"https://beijingmubus.com/",from:["beijingmubus.com"]},
   {k:"discoverbj",en:["Discover Beijing Tours","Discover Beijing"],city:"cn",url:"https://www.discoverbeijingtour.com/",from:["discoverbeijingtour.com"]},
+  {k:"leos",en:["Leo's Private China Tours","Leo's Private Tour"],city:"bj",url:"https://us.trip.com/things-to-do/detail/20791585"},
   {k:"cathay",en:["Cathay Pacific"],city:"cn",url:"https://www.cathaypacific.com/cx/en_US/baggage/extra-baggage-charges.html",cell:1},
   {k:"gyg",en:["GetYourGuide"],city:"cn",from:["getyourguide.com"]},
   {k:"kkday",en:["KKday"],city:"cn",url:"https://www.kkday.com/en/product/182783",from:["kkday.com"]},
