@@ -16,6 +16,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function usd(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }   // $417.20
   function won(n) { return "&#8361;" + n.toLocaleString("en-US"); }
   function zh(s) { return " <span class=\"zh\" lang=\"zh-Hans\">" + s + "</span>"; }
   function city(k) { return CITY[k].en + zh(CITY[k].zh); }
@@ -93,7 +94,8 @@
       var go = C.hops.filter(function (o) { return num(o.leave) === w.day; })[0];
       if (!go) return;
       out += "<p class=\"fp-alt\"><b>" + (i ? "Or on " + DAYS[day(go.leave).split(" ")[0]] : many ? "Getting there, our pick" : "Getting there") + ":</b> " + go.air + " " + go.no + " from " + port(go.from) +
-        " at " + time(go.leave) + " on " + longDay(go.leave) + ", landing at " + port(go.to) + " at " + time(go.land) + " (" + usd(go.price) +
+        " at " + time(go.leave) + " on " + longDay(go.leave) + ", landing at " + port(go.to) + " at " + time(go.land) + " (" +
+        (go.booked ? "booked on " + esc(go.booked.on) + " on the " + esc(go.booked.fare) + " fare, " + money(go.booked.paid) + " for both" : usd(go.price)) +
         ", a ticket of its own; a checked bag " + (go.bag ? "included" : "costs extra") + "), " + esc(w.short) + ". " + link(L[go.link], "Live search") + "</p>";
     });
     return out + "<p class=\"fp-alt\"><a href=\"#flights-two\">" + (many ? "Both days, with the other flights" : "The other flights that day") + "</a> &middot; <a href=\"#tc-days\">the days in Chengdu</a></p>";
@@ -436,7 +438,8 @@
       (hops.length ? "The two fly to " + city("cd") + " at midday on " + longDay(hops[0].day) + (hops[1] ? " (or on " + longDay(hops[1].day) + ")" : "") +
         " and home from there late on " + h2.night + " night (" + time(h2.leave) + " on " + longDay(day(h2.leave)) + "). " : "") +
       (homeB ? (twoB ? "The four&rsquo;s flights are booked (" + esc(B.on) + "), and so are the two&rsquo;s Korean Air tickets (" + esc(B2.on) + ")" +
-        (hops.length ? "; their flight to Chengdu is not booked yet" : "") + ". " : "The four&rsquo;s flights are booked; the two&rsquo;s are not yet. ") : B ? notBooked(B) : "") +
+        (hops.length ? (hops[0].booked ? " and their flight to Chengdu (" + esc(hops[0].booked) + ")" : "; their flight to Chengdu is not booked yet") : "") + ". " :
+        "The four&rsquo;s flights are booked; the two&rsquo;s are not yet. ") : B ? notBooked(B) : "") +
       "Times are local: in April, Seoul is 14 hours ahead of Chicago, and " + (hops.length ? "Beijing, Shanghai and Chengdu are" : "Beijing and Shanghai are") + " 13. " +
       "Flight details as Google Flights showed them on 7 December 2026" + (hops.length && seen ? " (the two&rsquo;s on " + esc(seen) + ")" : "") +
       "; airlines can change times before April." +
@@ -468,7 +471,7 @@
         "</span>, " + H2.time + ") leaves " + place(H2.from) + " at " + H2.leave + " and lands at " + place(H2.to) + " at " + H2.land + ".</p>" : "";
       more.innerHTML =
         card("The two fly to Chengdu", esc(H1.day), "<span class=\"xl-no\">" + prose(F.airports[H1.from][0]) + "</span> to Chengdu, nonstop, a ticket of its own",
-          [F.flights.hop[0]], H1.day, "", "", footMon) +
+          [F.flights.hop[0]], H1.day, "", "", footMon, H1.booked ? "Booked" : "") +
         card("The two fly home", esc(day(h2.leave)), "Chengdu to Chicago O&rsquo;Hare, one change in Seoul", twoHome, day(h2.leave),
           "Late on " + h2.night + " night: the last evening ends at the airport", DAYS[day(h2.land).split(" ")[0]] + " morning, local time", footNy, twoB ? "Booked" : "") +
         good(true);
@@ -512,6 +515,7 @@
   function prose(s) { return esc(s).replace(/'/g, "&rsquo;"); }
   function zhb(s) { return prose(s).replace(/\{([^}]+)\}/g, function (m, z) { return zh(z); }); }      // data.js prose with Chinese in braces
   function usd(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }   // $417.20
   function zh(s) { return " <span class=\"zh\" lang=\"zh-Hans\">" + s + "</span>"; }
   function link(href, text) { return "<a href=\"" + esc(href) + "\" target=\"_blank\" rel=\"noopener\">" + text + "</a>"; }
   function port(code) { var a = F.airports[code]; return a[0] + (a[1] ? zh(a[1]) : ""); }      // "TFU" -> Chengdu Tianfu 天府机场
@@ -698,6 +702,7 @@
     var vers = P.ways.map(function (w) { return { w: w, go: C.hops.filter(function (o) { return num(o.leave) === w.day; })[0] }; })
       .filter(function (v) { return v.go; });
     var settled = P.decided && vers.length === 1;
+    var gb = settled && vers[0].go.booked;      // the flight to Chengdu as booked (ctu.hops[].booked), 14 December 2026
     lede.innerHTML = (settled ?
       "<b>Settled on " + esc(P.decided) + ": the two end the trip in Chengdu" + zh(C.zh) + ".</b> They fly there at midday on " +
         longDay(vers[0].go.leave) + ", " + prose(vers[0].w.short) + ", for " + word(vers[0].w.nights) + " nights. They keep the room on " + K.chi.night +
@@ -710,7 +715,9 @@
       "both land on " + DAYS[K.chi.land.split(" ")[0]] + " morning. " + (bk2 ?
         "The tickets from the US (out with the group on " + longDay(F.out.bj.leave) + ", home from Chengdu) were booked on " + esc(B2.on) + ": " + usd(B2.chi) + " from Chicago" +
           (B2.nyc ? " and " + usd(B2.nyc) + " from New York" : "; from New York, Korean Air&rsquo;s price for it that day was " + usd(K.nyc.price)) +
-          ". The flight to Chengdu is a ticket of its own and is not booked yet; its prices are for one adult, taxes in, as shown on " + esc(P.checked) + "." :
+          (gb ? ". The flight to Chengdu, a ticket of its own, was booked on " + esc(gb.on) + " on " + prose(gb.via) + ": " + money(gb.paid) + " for both, " +
+            money(gb.each) + " each and a " + money(gb.fee) + " payment fee; the other flights that day are priced for one adult, taxes in, as shown on " + esc(P.checked) + "." :
+            ". The flight to Chengdu is a ticket of its own and is not booked yet; its prices are for one adult, taxes in, as shown on " + esc(P.checked) + ".") :
         "Korean Air is the only airline priced for the flight home. Prices are for one adult in economy, taxes in, as shown on " +
           esc(P.checked) + ". The ticket from the US (out with the group on " + longDay(F.out.bj.leave) + ", home from Chengdu) is " + usd(K.chi.price) + " from Chicago and " +
           usd(K.nyc.price) + " from New York; the flight to Chengdu is a ticket of its own.") +
@@ -718,7 +725,8 @@
 
     var goCards = vers.map(function (v, i) {
       var g = v.go, more = g.other || [];
-      return card(0, (i ? "Or fly on " : "Fly to Chengdu on ") + longDay(g.leave), (v.w.pick ? [{ t: settled ? "the plan" : "our pick", c: "pick" }] : []).concat([word(v.w.nights) + " nights in Chengdu"]),
+      return card(0, (i ? "Or fly on " : "Fly to Chengdu on ") + longDay(g.leave), (v.w.pick ? [{ t: settled ? "the plan" : "our pick", c: "pick" }] : [])
+        .concat(g.booked ? [{ t: "Booked", c: "ok" }] : [], [word(v.w.nights) + " nights in Chengdu"]),
         prose(g.air) + " from " + port(g.from) + "; a ticket of its own",
         hopRow("Both, to Chengdu", g, "ft-all") + (more.length ? sub("Other flights that day") + more.map(function (x) { return hopRow("To Chengdu, " + x.what, x); }).join("") : ""),
         [v.w.why ? zhb(v.w.why) : "",
@@ -737,7 +745,8 @@
       "<b>Visas:</b> the two need tourist visas, our suggestion for all six under Visa or visa-free transit on the <a href=\"#decide\">Start page</a>: " +
         "from landing on 10 April to the flight on " + longDay(K.chi.leave) + " is longer than the 10 days visa-free transit allows.",
       bk2 ? "<b>Booking:</b> the US tickets were booked on " + esc(B2.on) + ", one multi-city ticket each on Korean Air&rsquo;s flights (out to Beijing" + zh("北京") +
-          " with the group, home from Chengdu). The flight to Chengdu is still to buy, as a ticket of its own; check its price again first." :
+          " with the group, home from Chengdu)" + (gb ? ", and the flight to Chengdu on " + esc(gb.on) + ", a ticket of its own, on " + prose(gb.via) + " (" + esc(gb.fare) + ")." :
+          ". The flight to Chengdu is still to buy, as a ticket of its own; check its price again first.") :
         "<b>Booking:</b> buy the US ticket as one multi-city ticket on Korean Air&rsquo;s flights (out to Beijing" + zh("北京") + " with the group, home from Chengdu), " +
         "and the flight to Chengdu as a ticket of its own" + (settled ? "" : " once the two pick the day") + ". Check each price again first."]).map(li).join("");
   }

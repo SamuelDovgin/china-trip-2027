@@ -278,8 +278,8 @@ window.TRIP = {
       full: { bj: { fixed: 285, perDay: 385, pairShare: 0.85 }, sh: { fixed: 165, perDay: 385, pairShare: 0.85 }, transfersIncluded: true }
     },
     train: { value: 100, mid: 160, splurge: 300 },      // Beijing South to Shanghai Hongqiao, one way, second, first or business class, with booking fee [stay]
-    flightCd: 209,                        // path D's two, Shanghai Hongqiao to Chengdu Tianfu on Spring Airlines 9C 6747 at 12:45 PM on Monday 19 April, $209 on Trip.com with a 20 kg checked bag, 12 December [chengdu_flights_hotels.md]
-    flightCdLabel: "Flight from Shanghai to Chengdu, with a checked bag",
+    flightCd: 208.6,                      // path D's two, Shanghai Hongqiao to Chengdu Tianfu on Spring Airlines 9C 6747 at 12:45 PM on Monday 19 April, booked 14 December 2026 on Spring's own site: SpringPlus with a 20 kg checked bag, $417.20 for both ($202.50 each and a $12.20 payment fee) [chengdu: "14 December 2026: the flight to Chengdu booked"]
+    flightCdLabel: "Flight from Shanghai to Chengdu, booked, with a checked bag",
     airportRun: 15,                                     // per person each way: pre-booked 15-seat van from Capital, $90 for six [stay]
     airportRunHk: 15,                                   // per person each way: Airport Express group ticket or a share of two taxis [hk]
     /* Hong Kong West Kowloon to Beijing West by fast train, one way: second, first or business class [hk]. */
@@ -438,10 +438,10 @@ window.TRIP = {
         how: "A pre-booked 15-seat van from Capital Airport for six and their bags is $90; two metered taxis would be about $8 each. Left out when a guide option already includes the runs.", seen: "2 Dec 2026",
         url: "https://www.tour-beijing.com/airport/",
         dir: "archive/snapshots/tour-beijing.com/airport-76d05db1/20261202T192134Z" },
-      { line: "ground", what: "Path D: the two's flight, Shanghai Hongqiao to Chengdu Tianfu, Monday 19 April", value: "$209 each, checked bag included",
-        how: "Spring Airlines 9C 6747 at 12:45 PM on Trip.com, one adult, taxes in; its fare panel shows a 20 kg (44 lb) checked bag. Korean Air does not fly inside China, so this is a ticket of its own. The full-service airlines start at $348 (China Southern from Pudong) and $422 (China Eastern, Hongqiao to Shuangliu).", seen: "12 Dec 2026",
-        url: "https://www.trip.com/chinaflights/ShowFareFirst?dcity=SHA&acity=CTU&ddate=2027-04-19&triptype=ow&class=y&quantity=1&lang=en-US&curr=USD",
-        dir: "archive/snapshots/trip.com/chinaflights-showfarefirst-dcity-sha-acity-ctu-ddate-2027-04-19-tripty-d7b6d95f/20261212T161134Z" },
+      { line: "ground", what: "Path D: the two's flight, Shanghai Hongqiao to Chengdu Tianfu, Monday 19 April", value: "$209 each, as booked, checked bag included",
+        how: "Booked by the organizer on 14 December 2026 on Spring Airlines' own site: 9C 6747 at 12:45 PM on the SpringPlus fare, $202.50 each with taxes (a $172.80 fare, a $7.40 airport fee and a $22.30 fuel surcharge) and a $12.20 payment fee on the order, $417.20 for both. SpringPlus includes a 20 kg (44 lb) checked bag, a 10 kg (22 lb) cabin bag, a front-row seat and a meal; the link is the fare panel the organizer pasted that day. Korean Air does not fly inside China, so this is a ticket of its own. The full-service airlines started at $348 (China Southern from Pudong) and $422 (China Eastern, Hongqiao to Shuangliu).", seen: "14 Dec 2026",
+        url: "https://en.ch.com/",
+        dir: "archive/snapshots/en.ch.com/home-a8809998/20261214T214645Z" },
       { line: "ground", what: "Path E: fast train, Hong Kong West Kowloon to Beijing West, one way", value: "Second $187; first $275; business $531",
         how: "Published fares of CNY 1,248, 1,832 and 3,539 (HK$1,458, 2,140 and 4,133 when bought in Hong Kong dollars), on the one daytime train, G382 (11:19 to 19:30 in the operator's timetable).", seen: "3 Dec 2026",
         url: "https://www.highspeed.mtr.com.hk/res/pdf/rmb-implemented-fare-chart.pdf",
@@ -558,8 +558,9 @@ window.TRIP = {
       KE174: { no: "KE 174", from: "TFU", to: "ICN", leave: "12:10 AM", land: "5:10 AM", time: "4 h", plane: "Airbus A321neo", legroom: 31 },     // 12 December 2026
       KE83: { no: "KE 83", from: "ICN", to: "JFK", leave: "8:25 AM", land: "10:00 AM", time: "14 h 35 min", plane: "Boeing 777" },
       /* The two's flight to Chengdu on Monday 19 April, the organizer's final plan of 13 December 2026, a ticket of its
-         own (flights.hop), as Trip.com showed it on 12 December 2026 [chengdu_flights_hotels.md]. */
-      CD19: { no: "9C 6747", air: "Spring Airlines", from: "SHA", to: "TFU", leave: "12:45 PM", land: "3:50 PM", time: "3 h 5 min", day: "Mon 19 Apr" },
+         own (flights.hop), as Trip.com showed it on 12 December 2026 [chengdu_flights_hotels.md]; booked: the day the
+         organizer booked it (14 December 2026, on Spring's own site), which marks it booked on the Flights page. */
+      CD19: { no: "9C 6747", air: "Spring Airlines", from: "SHA", to: "TFU", leave: "12:45 PM", land: "3:50 PM", time: "3 h 5 min", day: "Mon 19 Apr", booked: "14 December" },
       KE82: { no: "KE 82", from: "JFK", to: "ICN", leave: "1:20 PM", land: "5:50 PM", next: true, time: "15 h 30 min", plane: "Airbus A380", legroom: 33, late: true }
     },
     /* The flights on each ticket, by city; nyc meets the flight out in Seoul. Into Shanghai its change is only 1 h 5 min. */
@@ -804,7 +805,7 @@ window.TRIP = {
        settled; checked: the day the prices were read. */
     plan: { checked: "12 and 13 December 2026", decided: "13 December 2026",
       ways: [
-        { id: "mon", day: 19, nights: 5, pick: true, short: "after one more night in Shanghai", why: "Spring Airlines' 12:45 PM flight is the cheapest around midday, and its fare on Trip.com includes a 20 kg checked bag. It leaves from Terminal 1 at Hongqiao Airport{虹桥机场}, which Line 2 does not reach, so take a taxi from the Jing'an Temple hotel by about 10:30 AM, after breakfast; Spring closes check-in 25 minutes before. It lands at Tianfu{天府机场} at 3:50 PM, an hour to an hour and a half from the hotel by Tianfu Square{天府广场} by taxi." }] },
+        { id: "mon", day: 19, nights: 5, pick: true, short: "after one more night in Shanghai", why: "Spring Airlines' 12:45 PM flight, the cheapest around midday, booked on its SpringPlus fare: a 20 kg checked bag, a 10 kg cabin bag, a front-row seat and a meal. It leaves from Terminal 1 at Hongqiao Airport{虹桥机场}, which Line 2 does not reach, so take a taxi from the Jing'an Temple hotel by about 10:30 AM, after breakfast. Spring asks travelers who check in online and have a bag to check to be at its counter an hour before, by 11:45 AM; check-in closes 25 minutes before, at 12:20 PM. It lands at Tianfu{天府机场} at 3:50 PM, an hour to an hour and a half from the hotel by Tianfu Square{天府广场} by taxi." }] },
     four: {
       checked: "7 December 2026",
       chi: 1016, nyc: 1017,
@@ -847,8 +848,9 @@ window.TRIP = {
     ctu: {
       city: "Chengdu", zh: "成都", from: "TFU",
       hops: [
-        { air: "Spring Airlines", no: "9C 6747", from: "SHA", to: "TFU", price: 209, bag: true, leave: "Mon 19 Apr, 12:45 PM", land: "Mon 19 Apr, 3:50 PM", time: "3 h 5 min", link: "sha-ctu-19",
-          note: "from Terminal 1, which Line 2 does not reach; to cancel, from $54",
+        { air: "Spring Airlines", no: "9C 6747", from: "SHA", to: "TFU", price: 208.6, bag: true, leave: "Mon 19 Apr, 12:45 PM", land: "Mon 19 Apr, 3:50 PM", time: "3 h 5 min", link: "sha-ctu-19",
+          booked: { on: "14 December", via: "Spring Airlines' own site", fare: "SpringPlus", each: 202.5, fee: 12.2, paid: 417.2 },
+          note: "SpringPlus, with a 10 kg cabin bag, a front-row seat and a meal; from Terminal 1, which Line 2 does not reach; to cancel, about $52 each a month or more ahead",
           other: [
             { what: "full service", air: "China Eastern", no: "MU 5409", from: "SHA", to: "CTU", price: 422, bag: true, leave: "Mon 19 Apr, 12:30 PM", land: "Mon 19 Apr, 3:40 PM", time: "3 h 10 min",
               note: "from Terminal 2, on Line 2 from Jing'an Temple, to Shuangliu, the nearer airport; free to change or cancel" },
@@ -862,7 +864,7 @@ window.TRIP = {
             "Booked on 13 December, both in Economy Saver: $1,136.79 from Chicago and $1,137.79 from New York. Saver includes the first checked bag; a second costs $200 each way."],
       notes: [
         { b: "Korean Air only", t: "the flight home is Korean Air's, as asked. Korean Air does not fly inside China, so the flight from Shanghai to Chengdu is a ticket of its own on a Chinese airline." },
-        { b: "Bags", t: "the Korean Air ticket includes the first checked bag. Spring's fare on Trip.com includes a 20 kg (44 lb) checked bag and one cabin bag of up to 15 lb (7 kg); Google Flights shows Spring for about $25 less, perhaps without the bag, so check what the fare includes before paying." },
+        { b: "Bags", t: "the Korean Air ticket includes the first checked bag, up to 23 kg (50 lb). The SpringPlus fare booked to Chengdu includes one checked bag of 20 kg (44 lb), up to 100 by 60 by 40 cm with the wheels, and one cabin bag of 10 kg (22 lb), up to 55 by 40 by 20 cm, with no second item, so a purse goes inside the cabin bag. A suitcase packed to 23 kg is 3 kg over on Spring: pay at the counter, CNY 17 a kilo (CNY 51, about $8), rather than buying 5 kg ahead, which is not refunded once any of it is used." },
         { b: "Power banks", t: "on the flight to Chengdu, as on every domestic flight in China, a power bank needs a clear 3C mark and goes in the cabin bag." }]
     },
     vn: {
@@ -944,13 +946,13 @@ window.TRIP = {
     title: "China, spring 2027: what we need to decide",
     summary: "Six of us start with four nights in Beijing 北京, then take the fast train to Shanghai 上海. Four fly home after four nights in Shanghai and a last day there, landing in Chicago on Monday morning. The other two stay one more night in Shanghai, fly on to Chengdu 成都 at midday on Monday for five nights and fly home late on Friday night. The suggested picks are mid-April, economy via Seoul, tourist visas, comfortable twin rooms, a private guided Great Wall and Summer Palace day on Tuesday 13 April, and a guide for the Forbidden City.",
     timeline: [
-      { when: "Mid-December", what: "The four's flights are booked (10 December) and the two's (13 December, home from Chengdu), all on Korean Air via Seoul, so all six need visas." },
+      { when: "Mid-December", what: "The four's flights are booked (10 December), the two's (13 December, home from Chengdu, and 14 December, Shanghai to Chengdu) and every hotel night (8 to 14 December). The flights from the US are all on Korean Air via Seoul, so all six need visas." },
       { when: "By 22 December", what: "Buy travel insurance; cover for pre-existing conditions or cancel-for-any-reason must be bought within 14 to 21 days of the first trip payment (the first hotel, on 8 December)." },
-      { when: "Late December", what: "Check that the US visa office has posted the 2027 visa fee notice ($140 was extended on 10 December)." },
+      { when: "Late December", what: "New train timetable from 28 December: pick the train again. Check that the US visa office has posted the 2027 visa fee notice ($140 was extended on 10 December)." },
       { when: "From 10 January", what: "File visas: the online form opens 90 days before arrival, then passports go to the Chicago consulate for about four business days." },
-      { when: "January", what: "Book hotels (most cancel free), including the two's extra night in Shanghai, and the two's Monday flight to Chengdu; ask guide companies to quote for six." },
+      { when: "January", what: "Ask guide companies to quote for six." },
       { when: "Early March", what: "Book the private Great Wall and Summer Palace day for Tuesday 13 April, and send the six passport names by mid-March, when Mutianyu tickets open (15 to 30 days ahead)." },
-      { when: "From 30 March", what: "Train tickets to Shanghai go on sale; Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
+      { when: "From 30 March", what: "Book the train to Shanghai (not booked yet; on sale about 30 March). Forbidden City tickets open seven days ahead at 07:00 Chicago time." },
       { when: "Before flying", what: "Set up Alipay and WeChat Pay with a US card, an eSIM and DiDi on three phones; fill in the arrival card online (free)." }
     ],
     open: [
