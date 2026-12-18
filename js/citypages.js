@@ -8,6 +8,10 @@
                                                                                its [data-maybe-sec] and [data-maybe-link] hide while the city has none
      <div data-going-strip></div>                                              the same, both cities, short, maybes in a row of their own
                                                                                (its [data-going-sec] hides when there are neither)
+     <div data-eat-going></div>                                                food and drink the group suggested ("going" with "page":
+                                                                               "restaurants"), by city, at the top of the Restaurants tab; those
+                                                                               cards stay off the city pages and the Start strip; its
+                                                                               [data-eat-sec] and [data-eat-link] hide while there are none
    Needs js/icons.js, js/planner-data.js and js/planner.js (for the card dialog and "add to a day") first. */
 (function () {
   "use strict";
@@ -184,8 +188,12 @@
 
   /* ---------- what the group has decided to do ---------- */
   var MOOD = { good: ["check", "is-good"], mixed: ["info", "is-mixed"], bad: ["warn", "is-bad"] };
-  function goingCards(city, maybe) {
-    return P.cards.filter(function (c) { return c.going && isMaybe(c) === maybe && (!city || c.city === city) && (!Settings || Settings.showCity(c.city)); })
+  /* food and drink the group suggested ("page": "restaurants" in the going block) shows on the Restaurants tab only */
+  function onEatPage(c) { return !!(c.going && c.going.page === "restaurants"); }
+  function goingCards(city, maybe, eat) {
+    return P.cards.filter(function (c) {
+      return c.going && isMaybe(c) === maybe && onEatPage(c) === !!eat && (!city || c.city === city) && (!Settings || Settings.showCity(c.city));
+    })
       .sort(function (a, b) {
         return (a.going.order || 99) - (b.going.order || 99) || String(a.going.added).localeCompare(String(b.going.added)) || a.title.localeCompare(b.title);
       });
@@ -194,6 +202,18 @@
   function maybes(city) { return goingCards(city, true); }
   function goingFact(ic, label, html) { return html ? "<div><dt>" + icon(ic) + label + "</dt><dd>" + html + "</dd></div>" : ""; }
   function small(s) { return s ? "<small>" + esc(s) + "</small>" : ""; }
+  /* the card's own pages, not shown: links.js sends a publisher named on the card ("SmartShanghai", "Trip.com") to
+     the card's own source rather than the first one of that site elsewhere on the page */
+  function goingSrcs(c) {
+    var seen = {}, urls = list(c.links).concat(list(c.sources)).map(function (s) { return s && s.url; }).filter(function (u) {
+      if (!/^https?:\/\//.test(u || "") || seen[u]) return false;
+      seen[u] = true;
+      return true;
+    });
+    return urls.length ? "<div class=\"srcs\" hidden style=\"display:none\">" + urls.map(function (u) {
+      return "<a href=\"" + esc(u) + "\" tabindex=\"-1\">" + esc(u) + "</a>";
+    }).join("") + "</div>" : "";
+  }
   /* the timed plan on the card itself; the detail view adds each step's note (planner.js) */
   function goingSchedule(g) {
     var steps = list(g.schedule);
@@ -226,7 +246,7 @@
       goingFact("ticket", "Book", book ? esc(book.what) + small(book.when) : "") + "</dl>" +
       (say.verdict ? "<div class=\"going-say\"><h4>" + icon("people") + "What people say</h4><p>" + esc(say.verdict) + "</p>" + (themes ? "<ul>" + themes + "</ul>" : "") + "</div>" : "") +
       "<div class=\"mag-act\"><button type=\"button\" class=\"btn\" data-card-open=\"" + esc(c.id) + "\">" + icon("info") + "The plan, all the photos and what people say</button></div>" +
-      "</div></article>";
+      "</div>" + goingSrcs(c) + "</article>";
   }
   function goingList(el) {
     var key = el.getAttribute("data-city-going"), city = P.cities[key];
@@ -259,6 +279,24 @@
     el.innerHTML = (cards.length ? "<div class=\"going-strip\">" + cards.map(mini).join("") + "</div>" : "") +
       (maybe.length ? "<h3 class=\"going-sub\">" + icon("chat") + "<span>Maybes, suggested by one of us</span></h3>" +
         "<div class=\"going-strip\">" + maybe.map(mini).join("") + "</div>" : "");
+  }
+  /* the top of the Restaurants tab: food and drink the group suggested ("page": "restaurants"), by city, decided
+     ones first; the section and its chip hide while there are none */
+  function eatGoing(el) {
+    var groups = Object.keys(P.cities).map(function (key) {
+      return [key, goingCards(key, false, true).concat(goingCards(key, true, true))];
+    }).filter(function (g) { return g[1].length; });
+    var total = groups.reduce(function (n, g) { return n + g[1].length; }, 0), section = el.closest("[data-eat-sec]");
+    if (section) section.hidden = !total;
+    each("[data-eat-link]", function (link) { link.hidden = !total; });
+    el.innerHTML = groups.map(function (g) {
+      var city = P.cities[g[0]];
+      return "<h3 class=\"going-sub eat-going-city c-" + g[0] + "\">" + icon(CITY_ICON[g[0]] || "pin") + "<span>" + esc(city.name) + zh(city.zh, g[0]) +
+        "</span><small>" + g[1].length + (g[1].length === 1 ? " place" : " places") + "</small></h3>" +
+        "<div class=\"going-list\">" + g[1].map(goingCard).join("") + "</div>";
+    }).join("");
+    var planner = api();
+    if (planner && planner.bindPhotoCarousels) planner.bindPhotoCarousels(el);
   }
   function pickGroup(label, cards) {
     return cards.length ? "<section class=\"mag-pick-group\"><h3>" + esc(label) + "</h3><div class=\"mag-grid\">" + cards.map(magCard).join("") + "</div></section>" : "";
@@ -406,6 +444,7 @@
     each("[data-city-going]", goingList);
     each("[data-city-maybe]", maybeList);
     each("[data-going-strip]", goingStrip);
+    each("[data-eat-going]", eatGoing);
   }
   document.addEventListener("click", function (e) {
     var el, a = api();

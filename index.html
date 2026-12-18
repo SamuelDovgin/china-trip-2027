@@ -4514,8 +4514,21 @@
     <div><dt>Prices</dt><dd>A head, in yuan and dollars</dd></div>
     <div><dt>Exchange rate</dt><dd>1 USD = 6.662 CNY</dd></div>
   </dl>
-  <nav class="chips r-toc" aria-label="Sections on this page"><a class="chip" href="#eat-how">How we ranked and how to book</a><a class="chip c-beijing" href="#eat-bj-dinner">Beijing dinner</a><a class="chip c-beijing" href="#eat-bj-casual">Beijing casual</a><a class="chip c-shanghai" href="#eat-sh-dinner">Shanghai dinner</a><a class="chip c-shanghai" href="#eat-sh-casual">Shanghai casual</a></nav>
+  <nav class="chips r-toc" aria-label="Sections on this page"><a class="chip" href="#eat-suggested" data-eat-link hidden>Suggested by one of us</a><a class="chip" href="#eat-how">How we ranked and how to book</a><a class="chip c-beijing" href="#eat-bj-dinner">Beijing dinner</a><a class="chip c-beijing" href="#eat-bj-casual">Beijing casual</a><a class="chip c-shanghai" href="#eat-sh-dinner">Shanghai dinner</a><a class="chip c-shanghai" href="#eat-sh-casual">Shanghai casual</a></nav>
 </header>
+
+<!-- The top of the Restaurants tab: food and drink someone in the group suggested. The cards are planner cards in
+     data/cards/<city>/ with a "going" block that has "page": "restaurants" (and "maybe": true while it is one person's
+     suggestion); see the group-request skill. build_restaurants.py puts this file at the top of the tab unchanged;
+     js/citypages.js draws the cards into [data-eat-going], by city, and hides the section and its chip at the top of
+     the tab while there are none. Those cards stay off the city pages and the Start page strip. -->
+<section id="eat-suggested" data-eat-sec hidden>
+  <div class="section-head">
+    <h2 data-icon="chat">Suggested by one of us</h2>
+    <p>Places people in the group sent us from TikTok. They're maybes, not booked: each card says where it is and how to get there from our hotels, what to order, how the queue works, what it costs, when it fits our days and what people who have been there say.</p>
+  </div>
+  <div data-eat-going></div>
+</section>
 
 <!-- The "how we ranked and how to book" section of the Restaurants tab. build_restaurants.py puts this file
      in front of the two city sections unchanged, so write it as finished HTML. Plain sentences, yuan with dollars. -->

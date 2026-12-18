@@ -65,6 +65,14 @@ section[data-going-sec][hidden] + section { margin-top: 0; }
 .pl-kicker > span.pl-top.is-maybe .ic { color: var(--amber); }
 .going-card.is-maybe .going-asked { background: color-mix(in srgb, var(--amber) 9%, var(--surface)); }
 .going-sub { display: flex; gap: 0.4rem; align-items: center; margin: 0.9rem 0 0.5rem; font-size: var(--step--1); font-weight: 800; }
+
+/* ---------- the top of the Restaurants tab: food and drink the group suggested ("page": "restaurants") ---------- */
+[data-eat-link][hidden] { display: none !important; }
+.going-sub.eat-going-city { gap: 0.5rem; align-items: baseline; font-size: var(--step-1); }
+.going-sub.eat-going-city:first-child { margin-top: 0; }
+.going-sub.eat-going-city .ic { align-self: center; color: var(--city, var(--seal)); }
+.going-sub.eat-going-city .zh { font-weight: 500; color: var(--muted); }
+.going-sub.eat-going-city small { font-size: var(--step--1); font-weight: 600; color: var(--muted); }
 .pl-going-band.is-maybe { border-left-color: var(--amber); background: color-mix(in srgb, var(--amber) 9%, var(--surface)); }
 .pl-going-band.is-maybe .ic { color: var(--amber); }
 
